@@ -145,15 +145,40 @@
     }
 
     #laddu-img {
-      opacity: 0.85;
-      transform: scale(0.92);
-      transition: transform 0.35s ease, opacity 0.35s ease;
+      opacity: 0.9;
+      transform: scale(0.95);
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
     #laddu-img.laddu-active {
       opacity: 1;
-      transform: scale(1.1);
+      transform: scale(1.08);
       box-shadow: 0 0 16px rgba(255, 183, 50, 0.7);
+    }
+
+    /* Udta hua laddu jo Balaji image par jaakar gayab hota hai */
+    .flying-laddu {
+      position: fixed;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #ffd166;
+      box-shadow: 0 0 18px rgba(255, 183, 50, 0.9);
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      opacity: 1;
+      transition:
+        left 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.75s ease;
+    }
+
+    .flying-laddu.arrived {
+      transform: translate(-50%, -50%) scale(0.2) rotate(360deg);
+      opacity: 0;
     }
 
     .bell-btn {
@@ -309,12 +334,47 @@
     const ladduImg = document.getElementById("laddu-img");
     const bhajanAudio = document.getElementById("bhajan-audio");
 
+    function flyLadduToTarget() {
+      if (!ladduImg || !imgElement) return;
+
+      const startRect = ladduImg.getBoundingClientRect();
+      const targetRect = imgElement.getBoundingClientRect();
+
+      const startX = startRect.left + startRect.width / 2;
+      const startY = startRect.top + startRect.height / 2;
+      const targetX = targetRect.left + targetRect.width / 2;
+      const targetY = targetRect.top + targetRect.height / 2;
+
+      const flyer = document.createElement("img");
+      flyer.src = ladduImg.currentSrc || ladduImg.src;
+      flyer.alt = "Laddu";
+      flyer.className = "flying-laddu";
+      flyer.style.left = startX + "px";
+      flyer.style.top = startY + "px";
+      document.body.appendChild(flyer);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          flyer.style.left = targetX + "px";
+          flyer.style.top = targetY + "px";
+          flyer.classList.add("arrived");
+        });
+      });
+
+      setTimeout(() => {
+        flyer.remove();
+      }, 800);
+    }
+
     function triggerBhajanAndLaddu() {
       if (ladduImg) {
         ladduImg.classList.remove("laddu-active");
         void ladduImg.offsetWidth;
         ladduImg.classList.add("laddu-active");
       }
+
+      flyLadduToTarget();
+
       if (bhajanAudio) {
         bhajanAudio.currentTime = 0;
         bhajanAudio.play().catch(() => {});
