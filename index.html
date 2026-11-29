@@ -122,6 +122,25 @@
       border-radius: 10px;
     }
 
+    .yt-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .yt-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
     /* Offerings & Bell Section */
     .offerings-grid {
       display: grid;
@@ -198,58 +217,3 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 20px;
-      margin: 25px 0;
-    }
-
-    .video-card {
-      background: rgba(22, 14, 10, 0.85);
-      border: 1px solid rgba(255, 185, 70, 0.25);
-      padding: 16px;
-      border-radius: 14px;
-    }
-
-    /* Footer */
-    .footer-section {
-      background: rgba(18, 11, 8, 0.92);
-      border: 1px solid rgba(255, 185, 70, 0.28);
-      padding: 20px;
-      border-radius: 12px;
-      margin-top: 32px;
-      font-size: 1.05rem;
-    }
-
-    .footer-section a {
-      color: #ffb84d;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-section a:hover {
-      text-decoration: underline;
-    }
-  </style>
-</head>
-<body>
-
-  <header class="site-header">
-    <nav>
-      <ul>
-        <li><a href="#c">Home</a></li>
-        <li><a href="bageshwardham.html">Bageshwar Dham Location</a></li>
-        <li><a href="#a">Darbar Video</a></li>
-        <li><a href="#d">Bhajan</a></li>
-        <li><a href="#e">Katha</a></li>
-        <li><a href="#b">Photos</a></li>
-        <li><a href="#f">Information</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <div class="card-box" id="c">
-    <p class="main-title">SADHU G SITA RAM<br>BALA JI SITA RAM</p>
-    <hr class="gold-line">
-    <h2 class="section-title">Bageshwar Dham Bala Ji</h2>
-    <hr class="gold-line">
-
-    <div id="b">
-      <img id="slide-img" src="Dhirendra_Krishna_Shastri.jpg" class="responsive-img" alt="Dhirendra Krishna Shastri">
