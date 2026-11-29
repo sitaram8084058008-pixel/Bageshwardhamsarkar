@@ -288,6 +288,7 @@
         <img id="bell-img" src="Ghanti.jpg" alt="Bell">
         <p><strong>Bell</strong></p>
         <button type="button" class="bell-btn" id="ring-bell-btn">Ghanti Bajayein</button>
+        <audio id="bell-audio" src="ghanti.mp3" preload="auto"></audio>
       </div>
     </div>
   </div>
@@ -367,9 +368,10 @@
     prasadBtn.addEventListener("click", triggerBhajanAndLaddu);
     ladduImg.addEventListener("click", triggerBhajanAndLaddu);
 
-    // Mandir Ghanti animation + sound
+    // Mandir Ghanti animation + hidden audio file + fallback tone
     const bellBtn = document.getElementById("ring-bell-btn");
     const bellImg = document.getElementById("bell-img");
+    const bellAudio = document.getElementById("bell-audio");
 
     function playBellTone() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -387,17 +389,4 @@
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(now);
-        osc.stop(now + 1.4);
-      });
-    }
-
-    bellBtn.addEventListener("click", () => {
-      bellImg.classList.remove("ringing");
-      void bellImg.offsetWidth;
-      bellImg.classList.add("ringing");
-      playBellTone();
-    });
-  </script>
-
-</body>
-</html>
+        osc.
