@@ -113,48 +113,6 @@
       border: 2px solid rgba(255, 196, 84, 0.35);
     }
 
-    /* Video-like motion effect for Shastri Ji photo */
-    .motion-frame {
-      width: 100%;
-      max-width: 520px;
-      margin: 14px auto 8px;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 196, 84, 0.45);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      background: #120a06;
-    }
-
-    .motion-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      transform-origin: center center;
-      animation: kenBurnsMotion 14s ease-in-out infinite alternate;
-      will-change: transform;
-    }
-
-    .motion-img.paused {
-      animation-play-state: paused;
-    }
-
-    @keyframes kenBurnsMotion {
-      0% {
-        transform: scale(1) translate3d(0%, 0%, 0);
-      }
-      50% {
-        transform: scale(1.12) translate3d(-2%, -1.5%, 0);
-      }
-      100% {
-        transform: scale(1.08) translate3d(2%, 1%, 0);
-      }
-    }
-
-    .motion-controls {
-      text-align: center;
-      margin-top: 8px;
-    }
-
     .responsive-video {
       max-width: 100%;
       width: 800px;
@@ -167,7 +125,7 @@
     /* Offerings & Bell Section */
     .offerings-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 18px;
       margin-top: 20px;
     }
@@ -186,7 +144,7 @@
       border-color: #ffb732;
     }
 
-    .offering-card > img {
+    .offering-card img {
       width: 110px;
       height: 110px;
       object-fit: cover;
@@ -273,4 +231,33 @@
 </head>
 <body>
 
-  <header
+  <header class="site-header">
+    <nav>
+      <ul>
+        <li><a href="#c">Home</a></li>
+        <li><a href="bageshwardham.html">Bageshwar Dham Location</a></li>
+        <li><a href="#a">Darbar Video</a></li>
+        <li><a href="#d">Bhajan</a></li>
+        <li><a href="#e">Katha</a></li>
+        <li><a href="#b">Photos</a></li>
+        <li><a href="#f">Information</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="card-box" id="c">
+    <p class="main-title">SADHU G SITA RAM<br>BALA JI SITA RAM</p>
+    <hr class="gold-line">
+    <h2 class="section-title">Bageshwar Dham Bala Ji</h2>
+    <hr class="gold-line">
+
+    <div id="b">
+      <img id="slide-img" src="wp15648808.jpg" class="responsive-img" alt="Bageshwar Dham Bala Ji">
+    </div>
+
+    <div class="offerings-grid">
+      <div class="offering-card" id="laddu-card">
+        <h3>Prasad</h3>
+        <img id="laddu-img" src="sweets.jpg" alt="Laddu">
+        <p><strong>Laddu</strong></p>
+        <button type
