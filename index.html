@@ -122,25 +122,6 @@
       border-radius: 10px;
     }
 
-    .yt-box {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-
-    .yt-box iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     /* Offerings & Bell Section */
     .offerings-grid {
       display: grid;
@@ -288,7 +269,6 @@
         <img id="bell-img" src="Ghanti.jpg" alt="Bell">
         <p><strong>Bell</strong></p>
         <button type="button" class="bell-btn" id="ring-bell-btn">Ghanti Bajayein</button>
-        <audio id="bell-audio" src="ghanti.mp3" preload="auto"></audio>
       </div>
     </div>
   </div>
@@ -309,10 +289,8 @@
       <p>Bageshwar Dham Sarkar</p>
     </div>
     <div class="video-card" id="d">
-      <div class="yt-box">
-        <iframe src="https://www.youtube.com/embed/N-XHv7wJ0Dk?si=hoMUjFaclNdtvVFc" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      </div>
-      <p>Bageshwar Dham Sarkar Bhajan</p>
+      <video src="Record_2026-09-29-10-45-28.mp4" class="responsive-video" controls></video>
+      <p>Bageshwar Dham Sarkar</p>
     </div>
   </div>
 
@@ -361,32 +339,4 @@
         bhajanAudio.play().catch(() => {});
       } else {
         bhajanAudio.currentTime = 0;
-        bhajanAudio.play().catch(() => {});
-      }
-    }
-
-    prasadBtn.addEventListener("click", triggerBhajanAndLaddu);
-    ladduImg.addEventListener("click", triggerBhajanAndLaddu);
-
-    // Mandir Ghanti animation + hidden audio file + fallback tone
-    const bellBtn = document.getElementById("ring-bell-btn");
-    const bellImg = document.getElementById("bell-img");
-    const bellAudio = document.getElementById("bell-audio");
-
-    function playBellTone() {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      const now = ctx.currentTime;
-
-      [587.33, 880, 1174.66].forEach((freq, idx) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.12 / (idx + 1), now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.
+        bhajan
