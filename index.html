@@ -113,6 +113,47 @@
       border: 2px solid rgba(255, 196, 84, 0.35);
     }
 
+    /* Video-like motion effect for Shastri Ji photo */
+    .motion-frame {
+      max-width: 900px;
+      margin: 20px auto 8px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 196, 84, 0.45);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      background: #120a06;
+    }
+
+    .motion-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform-origin: center center;
+      animation: kenBurnsMotion 14s ease-in-out infinite alternate;
+      will-change: transform;
+    }
+
+    .motion-img.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes kenBurnsMotion {
+      0% {
+        transform: scale(1) translate3d(0%, 0%, 0);
+      }
+      50% {
+        transform: scale(1.12) translate3d(-2%, -1.5%, 0);
+      }
+      100% {
+        transform: scale(1.08) translate3d(2%, 1%, 0);
+      }
+    }
+
+    .motion-controls {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
     .responsive-video {
       max-width: 100%;
       width: 800px;
@@ -125,7 +166,7 @@
     /* Offerings & Bell Section */
     .offerings-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: 1fr;
       gap: 18px;
       margin-top: 20px;
     }
@@ -255,8 +296,6 @@
       <img id="slide-img" src="wp15648808.jpg" class="responsive-img" alt="Bageshwar Dham Bala Ji">
     </div>
 
-    <img src="Dhirendra_Krishna_Shastri.jpg" class="responsive-img" alt="Dhirendra Krishna Shastri">
-
     <div class="offerings-grid">
       <div class="offering-card" id="laddu-card">
         <h3>Prasad</h3>
@@ -272,6 +311,13 @@
         <p><strong>Bell</strong></p>
         <button type="button" class="bell-btn" id="ring-bell-btn">Ghanti Bajayein</button>
       </div>
+    </div>
+
+    <div class="motion-frame">
+      <img id="shastri-motion-img" src="Dhirendra_Krishna_Shastri.jpg" class="motion-img" alt="Dhirendra Krishna Shastri">
+    </div>
+    <div class="motion-controls">
+      <button type="button" class="bell-btn" id="toggle-motion-btn">Pause Motion</button>
     </div>
   </div>
 
@@ -370,6 +416,15 @@
       void bellImg.offsetWidth;
       bellImg.classList.add("ringing");
       playBellTone();
+    });
+
+    // Video-like motion toggle for Dhirendra Krishna Shastri image
+    const motionImg = document.getElementById("shastri-motion-img");
+    const toggleMotionBtn = document.getElementById("toggle-motion-btn");
+
+    toggleMotionBtn.addEventListener("click", () => {
+      const isPaused = motionImg.classList.toggle("paused");
+      toggleMotionBtn.textContent = isPaused ? "Play Motion" : "Pause Motion";
     });
   </script>
 
