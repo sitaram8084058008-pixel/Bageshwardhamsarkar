@@ -2,12 +2,16 @@
 <html lang="hi">
 <head>
   <meta name="google-site-verification" content="rr9WxTco2FeWw20Nn5KriMHjZa-qPp-J0V0wmRN6Pr4" />
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bageshwar Dham</title>
   <style>
     * {
       box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
@@ -33,7 +37,7 @@
       margin: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px 18px;
+      gap: 10px 16px;
       align-items: center;
     }
 
@@ -43,23 +47,27 @@
       font-weight: 600;
       padding: 6px 10px;
       border-radius: 6px;
+      display: inline-block;
     }
 
-    nav a:hover {
-      background: rgba(255, 215, 115, 0.18);
+    nav a:hover,
+    nav a:focus-visible {
+      background: rgba(255, 215, 115, 0.2);
       color: #ffffff;
+      outline: none;
     }
 
     .main-title {
       color: #ff9d2e;
-      font-size: 2.2rem;
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
       font-weight: 800;
       margin: 6px 0 10px;
+      line-height: 1.25;
     }
 
     .section-title {
       color: #ffd166;
-      font-size: 1.65rem;
+      font-size: clamp(1.3rem, 2.5vw, 1.65rem);
       margin: 14px 0 10px;
       border-left: 4px solid #ff8c1a;
       padding-left: 12px;
@@ -80,6 +88,10 @@
       margin: 22px 0;
     }
 
+    .media-figure {
+      margin: 0;
+    }
+
     .responsive-img {
       max-width: 100%;
       width: 900px;
@@ -97,6 +109,7 @@
       display: block;
       margin: 10px auto 0;
       border-radius: 10px;
+      background: #120905;
     }
 
     .yt-box {
@@ -111,8 +124,7 @@
 
     .yt-box iframe {
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
       border: 0;
@@ -145,9 +157,9 @@
     }
 
     #laddu-img {
-      opacity: 0.9;
-      transform: scale(0.95);
-      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0.92;
+      transform: scale(0.96);
+      transition: transform 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
     }
 
     #laddu-img.laddu-active {
@@ -156,7 +168,6 @@
       box-shadow: 0 0 16px rgba(255, 183, 50, 0.7);
     }
 
-    /* Udta hua laddu jo Balaji image par jaakar gayab hota hai */
     .flying-laddu {
       position: fixed;
       width: 72px;
@@ -192,6 +203,13 @@
       margin-top: 8px;
     }
 
+    .bell-btn:hover,
+    .bell-btn:focus-visible {
+      filter: brightness(1.08);
+      outline: 2px solid #ffd166;
+      outline-offset: 2px;
+    }
+
     .ringing {
       animation: bellShake 0.5s ease-in-out 2;
     }
@@ -216,6 +234,13 @@
       border-radius: 14px;
     }
 
+    .status-note {
+      font-size: 0.85rem;
+      color: #f3d5a5;
+      min-height: 1.2em;
+      margin: 6px 0 0;
+    }
+
     .footer-section {
       background: #1a0f0a;
       border: 1px solid rgba(255, 185, 70, 0.28);
@@ -229,203 +254,313 @@
       text-decoration: none;
       font-weight: 600;
     }
+
+    .footer-section a:hover,
+    .footer-section a:focus-visible {
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .flying-laddu,
+      #laddu-img {
+        transition: none;
+      }
+
+      .ringing {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
 
   <header class="site-header">
-    <nav>
+    <nav aria-label="Primary Navigation">
       <ul>
-        <li><a href="#c">Home</a></li>
-        <li><a href="bageshwardham.html">Bageshwar Dham Location</a></li>
-        <li><a href="#a">Darbar Video</a></li>
-        <li><a href="#d">Bhajan</a></li>
-        <li><a href="#e">Katha</a></li>
-        <li><a href="#b">Photos</a></li>
-        <li><a href="#f">Information</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="B.html">Bageshwar Dham Location</a></li>
+        <li><a href="#darbar">Darbar Video</a></li>
+        <li><a href="#bhajan">Bhajan</a></li>
+        <li><a href="#katha">Katha</a></li>
+        <li><a href="#photos">Photos</a></li>
+        <li><a href="#info">Information</a></li>
       </ul>
     </nav>
   </header>
 
-  <div class="card-box" id="c">
-    <p class="main-title">SADHU G SITA RAM<br>BALA JI SITA RAM</p>
-    <hr class="gold-line">
-    <h2 class="section-title">Bageshwar Dham Bala Ji</h2>
-    <hr class="gold-line">
+  <main>
+    <section class="card-box" id="home">
+      <h1 class="main-title">SADHU G SITA RAM<br>BALA JI SITA RAM</h1>
+      <hr class="gold-line" />
+      <h2 class="section-title">Bageshwar Dham Bala Ji</h2>
+      <hr class="gold-line" />
 
-    <div id="b">
-      <img id="slide-img" src="Dhirendra_Krishna_Shastri.jpg" class="responsive-img" alt="Dhirendra Krishna Shastri">
-    </div>
+      <figure class="media-figure" id="photos">
+        <img
+          id="slide-img"
+          src="Dhirendra_Krishna_Shastri.jpg"
+          class="responsive-img"
+          alt="Dhirendra Krishna Shastri"
+        />
+      </figure>
 
-    <div class="offerings-grid">
-      <div class="offering-card" id="laddu-card">
-        <h3>Prasad</h3>
-        <img id="laddu-img" src="sweets.jpg" alt="Laddu">
-        <p><strong>Laddu</strong></p>
-        <button type="button" class="bell-btn" id="prasad-btn">Bhajan & Laddu Prasad</button>
-        <audio id="bhajan-audio" src="rec.m4a"></audio>
+      <div class="offerings-grid">
+        <div class="offering-card" id="laddu-card">
+          <h3>Prasad</h3>
+          <img
+            id="laddu-img"
+            src="sweets.jpg"
+            alt="Laddu prasad — click to offer and play bhajan"
+            role="button"
+            tabindex="0"
+          />
+          <p><strong>Laddu</strong></p>
+          <button type="button" class="bell-btn" id="prasad-btn">Bhajan &amp; Laddu Prasad</button>
+          <p class="status-note" id="audio-status" aria-live="polite"></p>
+          <audio id="bhajan-audio" src="rec.m4a" preload="none"></audio>
+        </div>
+
+        <div class="offering-card">
+          <h3>Mandir Ghanti</h3>
+          <img
+            id="bell-img"
+            src="Ghanti.jpg"
+            alt="Mandir bell — click to ring"
+            role="button"
+            tabindex="0"
+          />
+          <p><strong>Bell</strong></p>
+          <button type="button" class="bell-btn" id="ring-bell-btn">Ghanti Bajayein</button>
+        </div>
       </div>
+    </section>
 
-      <div class="offering-card">
-        <h3>Mandir Ghanti</h3>
-        <img id="bell-img" src="Ghanti.jpg" alt="Bell">
-        <p><strong>Bell</strong></p>
-        <button type="button" class="bell-btn" id="ring-bell-btn">Ghanti Bajayein</button>
+    <section class="card-box">
+      <figure class="media-figure">
+        <img src="sitaram (2).jpg" class="responsive-img" alt="Bageshwar Dham Baba Ji" />
+      </figure>
+      <h2 class="section-title">Bageshwar Dham Baba Ji</h2>
+    </section>
+
+    <section class="card-box" id="darbar">
+      <video
+        src="Record_2026-09-29-09-55-36.mp4"
+        class="responsive-video"
+        controls
+        preload="metadata"
+      ></video>
+      <p>Bageshwar Dham Sarkar</p>
+    </section>
+
+    <section class="video-grid" aria-label="Darbar Clips">
+      <div class="video-card">
+        <video
+          src="Record_2026-09-29-10-25-35.mp4"
+          class="responsive-video"
+          controls
+          preload="metadata"
+        ></video>
+        <p>Bageshwar Dham Sarkar</p>
       </div>
-    </div>
-  </div>
+      <div class="video-card">
+        <video
+          src="Record_2026-09-29-10-45-28.mp4"
+          class="responsive-video"
+          controls
+          preload="metadata"
+        ></video>
+        <p>Bageshwar Dham Sarkar</p>
+      </div>
+    </section>
 
-  <div class="card-box">
-    <img src="sitaram (2).jpg" class="responsive-img" alt="Bageshwar Dham Baba Ji">
-    <h2 class="section-title">Bageshwar Dham Baba Ji</h2>
-  </div>
+    <section class="card-box" id="bhajan">
+      <h2 class="section-title">Bageshwar Dham Sarkar Bhajan</h2>
+      <div class="yt-box">
+        <iframe
+          width="560"
+          height="315"
+          src="https://www.youtube.com/embed/N-XHv7wJ0Dk?si=hoMUjFaclNdtvVFc"
+          title="Bageshwar Dham Sarkar Bhajan video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
 
-  <div class="card-box" id="a">
-    <video src="Record_2026-09-29-09-55-36.mp4" class="responsive-video" controls></video>
-    <p>Bageshwar Dham Sarkar</p>
-  </div>
-
-  <div class="video-grid">
-    <div class="video-card">
-      <video src="Record_2026-09-29-10-25-35.mp4" class="responsive-video" controls></video>
+    <section class="card-box" id="katha">
+      <video
+        src="Record_2026-10-02-10-31-37.mp4"
+        class="responsive-video"
+        controls
+        preload="metadata"
+      ></video>
       <p>Bageshwar Dham Sarkar</p>
-    </div>
-    <div class="video-card">
-      <video src="Record_2026-09-29-10-45-28.mp4" class="responsive-video" controls></video>
-      <p>Bageshwar Dham Sarkar</p>
-    </div>
-  </div>
+    </section>
+  </main>
 
-  <div class="card-box" id="d">
-    <h2 class="section-title">Bageshwar Dham Sarkar Bhajan</h2>
-    <div class="yt-box">
-      <iframe width="560" height="315" src="https://www.youtube.com/embed/N-XHv7wJ0Dk?si=hoMUjFaclNdtvVFc" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
-  </div>
-
-  <div class="card-box" id="e">
-    <video src="Record_2026-10-02-10-31-37.mp4" class="responsive-video" controls></video>
-    <p>Bageshwar Dham Sarkar</p>
-  </div>
-
-  <div class="footer-section">
+  <footer class="footer-section" id="info">
     <p><strong>CONTACT US:</strong> <a href="mailto:sitaram9471606484@gmail.com">E-MAIL</a></p>
-    <p id="f"><a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener">OUR DETAILS</a></p>
-  </div>
+    <p>
+      <a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener noreferrer">
+        OUR DETAILS
+      </a>
+    </p>
+  </footer>
 
   <script>
-    const images = [
-      { src: "Dhirendra_Krishna_Shastri.jpg", alt: "Dhirendra Krishna Shastri" },
-      { src: "Bageshwar%20dham%20sarkar.jpg", alt: "Bageshwar Dham Sarkar" },
-      { src: "wp15648808.jpg", alt: "Bageshwar Dham Bala Ji" }
-    ];
-    let index = 0;
-    const imgElement = document.getElementById("slide-img");
+    (() => {
+      const slides = [
+        { src: "Dhirendra_Krishna_Shastri.jpg", alt: "Dhirendra Krishna Shastri" },
+        { src: "Bageshwar%20dham%20sarkar.jpg", alt: "Bageshwar Dham Sarkar" },
+        { src: "wp15648808.jpg", alt: "Bageshwar Dham Bala Ji" }
+      ];
+      let slideIndex = 0;
+      const slideImg = document.getElementById("slide-img");
 
-    if (imgElement) {
-      setInterval(() => {
-        index = (index + 1) % images.length;
-        imgElement.src = images[index].src;
-        imgElement.alt = images[index].alt;
-      }, 3000);
-    }
+      if (slideImg && slides.length > 1) {
+        window.setInterval(() => {
+          slideIndex = (slideIndex + 1) % slides.length;
+          slideImg.src = slides[slideIndex].src;
+          slideImg.alt = slides[slideIndex].alt;
+        }, 3000);
+      }
 
-    const prasadBtn = document.getElementById("prasad-btn");
-    const ladduImg = document.getElementById("laddu-img");
-    const bhajanAudio = document.getElementById("bhajan-audio");
+      const prasadBtn = document.getElementById("prasad-btn");
+      const ladduImg = document.getElementById("laddu-img");
+      const bhajanAudio = document.getElementById("bhajan-audio");
+      const audioStatus = document.getElementById("audio-status");
 
-    function flyLadduToTarget() {
-      if (!ladduImg || !imgElement) return;
+      function flyLadduToTarget() {
+        if (!ladduImg || !slideImg) return;
 
-      const startRect = ladduImg.getBoundingClientRect();
-      const targetRect = imgElement.getBoundingClientRect();
+        const startRect = ladduImg.getBoundingClientRect();
+        const targetRect = slideImg.getBoundingClientRect();
 
-      const startX = startRect.left + startRect.width / 2;
-      const startY = startRect.top + startRect.height / 2;
-      const targetX = targetRect.left + targetRect.width / 2;
-      const targetY = targetRect.top + targetRect.height / 2;
+        if (startRect.width === 0 || targetRect.width === 0) return;
 
-      const flyer = document.createElement("img");
-      flyer.src = ladduImg.currentSrc || ladduImg.src;
-      flyer.alt = "Laddu";
-      flyer.className = "flying-laddu";
-      flyer.style.left = startX + "px";
-      flyer.style.top = startY + "px";
-      document.body.appendChild(flyer);
+        const startX = startRect.left + startRect.width / 2;
+        const startY = startRect.top + startRect.height / 2;
+        const targetX = targetRect.left + targetRect.width / 2;
+        const targetY = targetRect.top + targetRect.height / 2;
 
-      requestAnimationFrame(() => {
+        const flyer = document.createElement("img");
+        flyer.src = ladduImg.currentSrc || ladduImg.src;
+        flyer.alt = "";
+        flyer.setAttribute("aria-hidden", "true");
+        flyer.className = "flying-laddu";
+        flyer.style.left = `${startX}px`;
+        flyer.style.top = `${startY}px`;
+        document.body.appendChild(flyer);
+
         requestAnimationFrame(() => {
-          flyer.style.left = targetX + "px";
-          flyer.style.top = targetY + "px";
-          flyer.classList.add("arrived");
+          requestAnimationFrame(() => {
+            flyer.style.left = `${targetX}px`;
+            flyer.style.top = `${targetY}px`;
+            flyer.classList.add("arrived");
+          });
         });
-      });
 
-      setTimeout(() => {
-        flyer.remove();
-      }, 800);
-    }
+        window.setTimeout(() => {
+          flyer.remove();
+        }, 800);
+      }
 
-    function triggerBhajanAndLaddu() {
+      function triggerBhajanAndLaddu() {
+        if (ladduImg) {
+          ladduImg.classList.remove("laddu-active");
+          void ladduImg.offsetWidth;
+          ladduImg.classList.add("laddu-active");
+        }
+
+        flyLadduToTarget();
+
+        if (bhajanAudio) {
+          bhajanAudio.currentTime = 0;
+          bhajanAudio
+            .play()
+            .then(() => {
+              if (audioStatus) audioStatus.textContent = "";
+            })
+            .catch(() => {
+              if (audioStatus) {
+                audioStatus.textContent = "Bhajan audio (rec.m4a) could not be played.";
+              }
+            });
+        }
+      }
+
+      if (prasadBtn) {
+        prasadBtn.addEventListener("click", triggerBhajanAndLaddu);
+      }
       if (ladduImg) {
-        ladduImg.classList.remove("laddu-active");
-        void ladduImg.offsetWidth;
-        ladduImg.classList.add("laddu-active");
+        ladduImg.addEventListener("click", triggerBhajanAndLaddu);
+        ladduImg.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            triggerBhajanAndLaddu();
+          }
+        });
       }
 
-      flyLadduToTarget();
+      const bellBtn = document.getElementById("ring-bell-btn");
+      const bellImg = document.getElementById("bell-img");
+      let audioCtx = null;
 
-      if (bhajanAudio) {
-        bhajanAudio.currentTime = 0;
-        bhajanAudio.play().catch(() => {});
+      function playBellTone() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+
+        const now = audioCtx.currentTime;
+        [587.33, 880, 1174.66].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.22 / (idx + 1), now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        });
       }
-    }
 
-    if (prasadBtn) prasadBtn.addEventListener("click", triggerBhajanAndLaddu);
-    if (ladduImg) ladduImg.addEventListener("click", triggerBhajanAndLaddu);
-
-    const bellBtn = document.getElementById("ring-bell-btn");
-    const bellImg = document.getElementById("bell-img");
-    let audioCtx = null;
-
-    function playBellTone() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
+      function ringMandirBell() {
+        if (bellImg) {
+          bellImg.classList.remove("ringing");
+          void bellImg.offsetWidth;
+          bellImg.classList.add("ringing");
+        }
+        playBellTone();
       }
 
-      const now = audioCtx.currentTime;
-      [587.33, 880, 1174.66].forEach((freq, idx) => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.22 / (idx + 1), now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(now);
-        osc.stop(now + 1.5);
-      });
-    }
-
-    function ringMandirBell() {
+      if (bellBtn) {
+        bellBtn.addEventListener("click", ringMandirBell);
+      }
       if (bellImg) {
-        bellImg.classList.remove("ringing");
-        void bellImg.offsetWidth;
-        bellImg.classList.add("ringing");
+        bellImg.addEventListener("click", ringMandirBell);
+        bellImg.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            ringMandirBell();
+          }
+        });
       }
-      playBellTone();
-    }
-
-    if (bellBtn) bellBtn.addEventListener("click", ringMandirBell);
-    if (bellImg) bellImg.addEventListener("click", ringMandirBell);
+    })();
   </script>
 
 </body>
 </html>
+
