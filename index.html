@@ -232,6 +232,436 @@
         src="Dhirendra_Krishna_Shastri.jpg"
         alt="Dhirendra Krishna Shastri"
       >
+      <p>
+        <a href="Online_viewer_net.html">Bageshwar dham location</a>
+      </p>
+    </section>
+
+    <section class="card-box">
+      <h2 class="section-title">Darshan & Offerings</h2>
+      <hr class="gold-line">
+
+      <div class="offerings-grid">
+        <div class="offering-card">
+          <h3>Prasad & Bhajan</h3>
+          <img
+            id="laddu-img"
+            src="laddu.jpg"
+            alt="Prasad Laddu"
+            tabindex="0"
+          >
+          <button id="prasad-btn" class="action-btn" type="button">Offer Prasad</button>
+          <audio id="bhajan-audio" src="rec.m4a" preload="none"></audio>
+          <p id="audio-status"></p>
+        </div>
+
+        <div class="offering-card">
+          <h3>Mandir Bell</h3>
+          <img
+            id="bell-img"
+            src="bell.jpg"
+            alt="Mandir Bell"
+            tabindex="0"
+          >
+          <button id="ring-bell-btn" class="action-btn" type="button">Ring Bell</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener noreferrer">
+        OUR DETAILS
+      </a>
+    </p>
+  </footer>
+
+  <script>
+    (() => {
+      const slides = [
+        { src: "Dhirendra_Krishna_Shastri.jpg", alt: "Dhirendra Krishna Shastri" },
+        { src: "Bageshwar%20dham%20sarkar.jpg", alt: "Bageshwar Dham Sarkar" },
+        { src: "wp15648808.jpg", alt: "Bageshwar Dham Bala Ji" }
+      ];
+      let slideIndex = 0;
+      const slideImg = document.getElementById("slide-img");
+
+      if (slideImg && slides.length > 1) {
+        window.setInterval(() => {
+          slideIndex = (slideIndex + 1) % slides.length;
+          slideImg.src = slides[slideIndex].src;
+          slideImg.alt = slides[slideIndex].alt;
+        }, 3000);
+      }
+
+      const prasadBtn = document.getElementById("prasad-btn");
+      const ladduImg = document.getElementById("laddu-img");
+      const bhajanAudio = document.getElementById("bhajan-audio");
+      const audioStatus = document.getElementById("audio-status");
+
+      function flyLadduToTarget() {
+        if (!ladduImg || !slideImg) return;
+
+        const startRect = ladduImg.getBoundingClientRect();
+        const targetRect = slideImg.getBoundingClientRect();
+
+        if (startRect.width === 0 || targetRect.width === 0) return;
+
+        const startX = startRect.left + startRect.width / 2;
+        const startY = startRect.top + startRect.height / 2;
+        const targetX = targetRect.left + targetRect.width / 2;
+        const targetY = targetRect.top + targetRect.height / 2;
+
+        const flyer = document.createElement("img");
+        flyer.src = ladduImg.currentSrc || ladduImg.src;
+        flyer.alt = "";
+        flyer.setAttribute("aria-hidden", "true");
+        flyer.className = "flying-laddu";
+        flyer.style.left = `${startX}px`;
+        flyer.style.top = `${startY}px`;
+        document.body.appendChild(flyer);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            flyer.style.left = `${targetX}px`;
+            flyer.style.top = `${targetY}px`;
+            flyer.classList.add("arrived");
+          });
+        });
+
+        window.setTimeout(() => {
+          flyer.remove();
+        }, 800);
+      }
+
+      function triggerBhajanAndLaddu() {
+        if (ladduImg) {
+          ladduImg.classList.remove("laddu-active");
+          void ladduImg.offsetWidth;
+          ladduImg.classList.add("laddu-active");
+        }
+
+        flyLadduToTarget();
+
+        if (bhajanAudio) {
+          bhajanAudio.currentTime = 0;
+          bhajanAudio
+            .play()
+            .then(() => {
+              if (audioStatus) audioStatus.textContent = "";
+            })
+            .catch(() => {
+              if (audioStatus) {
+                audioStatus.textContent = "Bhajan audio (rec.m4a) could not be played.";
+              }
+            });
+        }
+      }
+
+      if (prasadBtn) {
+        prasadBtn.addEventListener("click", triggerBhajanAndLaddu);
+      }
+      if (ladduImg) {
+        ladduImg.addEventListener("click", triggerBhajanAndLaddu);
+        ladduImg.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            triggerBhajanAndLaddu();
+          }
+        });
+      }
+
+      const bellBtn = document.getElementById("ring-bell-btn");
+      const bellImg = document.getElementById("bell-img");
+      let audioCtx = null;
+
+      function playBellTone() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+
+        const now = audioCtx.currentTime;
+        [587.33, 880, 1174.66].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.22 / (idx + 1), now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        });
+      }
+
+      function ringMandirBell() {
+        if (bellImg) {
+          bellImg.classList.remove("ringing");
+          void bellImg.offsetWidth;
+          bellImg.classList.add("ringing");
+        }
+        playBellTone();
+      }
+
+      if (bellBtn) {
+        bellBtn.addEventListener("click", ringMandirBell);
+      }
+      if (bellImg) {
+        bellImg.addEventListener("click", ringMandirBell);
+        bellImg.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            ringMandirBell();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta name="google-site-verification" content="rr9WxTco2FeWw20Nn5KriMHjZa-qPp-J0V0wmRN6Pr4" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bageshwar Dham</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #180d07;
+      color: #fff8ee;
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .site-header {
+      background: linear-gradient(90deg, #78190a, #b94b0c);
+      border: 1px solid rgba(255, 193, 77, 0.45);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #ffe6a3;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background: rgba(255, 215, 115, 0.18);
+      color: #ffffff;
+    }
+
+    .main-title {
+      color: #ff9d2e;
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+
+    .section-title {
+      color: #ffd166;
+      font-size: 1.65rem;
+      margin: 14px 0 10px;
+      border-left: 4px solid #ff8c1a;
+      padding-left: 12px;
+    }
+
+    hr.gold-line {
+      border: none;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #ff9d2e, transparent);
+      margin: 14px 0;
+    }
+
+    .card-box {
+      background: #22140e;
+      border: 1px solid rgba(255, 185, 70, 0.25);
+      padding: 20px;
+      border-radius: 14px;
+      margin: 22px 0;
+    }
+
+    .responsive-img {
+      max-width: 100%;
+      width: 900px;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+      margin: 18px auto;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 196, 84, 0.35);
+    }
+
+    .responsive-video {
+      max-width: 100%;
+      width: 800px;
+      height: auto;
+      display: block;
+      margin: 10px auto 0;
+      border-radius: 10px;
+    }
+
+    .yt-box {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .yt-box iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .offerings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .offering-card {
+      background: #2d190f;
+      border: 1px solid rgba(255, 193, 77, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .offering-card img {
+      width: 110px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin: 10px auto;
+      border: 2px solid rgba(255, 193, 77, 0.35);
+    }
+
+    .action-btn {
+      background: linear-gradient(90deg, #ff8c1a, #e05a00);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .action-btn:hover {
+      opacity: 0.92;
+    }
+
+    .laddu-active {
+      transform: scale(1.08);
+      transition: transform 0.25s ease;
+    }
+
+    .flying-laddu {
+      position: fixed;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      transition: left 0.75s ease-in-out, top 0.75s ease-in-out, transform 0.75s ease-in-out, opacity 0.75s ease-in-out;
+      z-index: 9999;
+      pointer-events: none;
+    }
+
+    .flying-laddu.arrived {
+      transform: translate(-50%, -50%) scale(0.35);
+      opacity: 0;
+    }
+
+    .ringing {
+      animation: bellSwing 0.7s ease-in-out 2;
+      transform-origin: top center;
+    }
+
+    @keyframes bellSwing {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(14deg); }
+      75% { transform: rotate(-14deg); }
+    }
+
+    #audio-status {
+      color: #ffd166;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding: 14px;
+      text-align: center;
+      border-top: 1px solid rgba(255, 193, 77, 0.25);
+    }
+
+    footer a {
+      color: #ff9d2e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <ul>
+        <li><a href="Online_viewer_net.html">Bageshwar dham location</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card-box">
+      <h1 class="main-title">Bageshwar Dham</h1>
+      <hr class="gold-line">
+      <img
+        id="slide-img"
+        class="responsive-img"
+        src="Dhirendra_Krishna_Shastri.jpg"
+        alt="Dhirendra Krishna Shastri"
+      >
     </section>
 
     <section class="card-box">
