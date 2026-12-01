@@ -83,8 +83,7 @@
     .responsive-img {
       max-width: 100%;
       width: 900px;
-      max-height: 460px;
-      object-fit: cover;
+      height: auto;
       display: block;
       margin: 18px auto;
       border-radius: 10px;
@@ -141,137 +140,8 @@
       border-radius: 10px;
       display: block;
       margin: 10px auto;
-      border: 2px solid rgba(255, 193, 77, 0.35);
-    }
-
-    .action-btn {
-      background: linear-gradient(90deg, #ff8c1a, #e05a00);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 16px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .action-btn:hover {
-      opacity: 0.92;
-    }
-
-    .laddu-active {
-      transform: scale(1.08);
-      transition: transform 0.25s ease;
-    }
-
-    .flying-laddu {
-      position: fixed;
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%) scale(1);
-      transition: left 0.75s ease-in-out, top 0.75s ease-in-out, transform 0.75s ease-in-out, opacity 0.75s ease-in-out;
-      z-index: 9999;
-      pointer-events: none;
-    }
-
-    .flying-laddu.arrived {
-      transform: translate(-50%, -50%) scale(0.35);
-      opacity: 0;
-    }
-
-    .ringing {
-      animation: bellSwing 0.7s ease-in-out 2;
-      transform-origin: top center;
-    }
-
-    @keyframes bellSwing {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(14deg); }
-      75% { transform: rotate(-14deg); }
-    }
-
-    #audio-status {
-      color: #ffd166;
-      font-size: 0.9rem;
-      margin-top: 8px;
-      min-height: 20px;
-    }
-
-    footer {
-      margin-top: 24px;
-      padding: 14px;
-      text-align: center;
-      border-top: 1px solid rgba(255, 193, 77, 0.25);
-    }
-
-    footer a {
-      color: #ff9d2e;
-      text-decoration: none;
-      font-weight: 600;
-    }
-  </style>
-</head>
-<body>
-  <header class="site-header">
-    <nav>
-      <ul>
-        <li><a href="Online_viewer_net.html">Bageshwar dham location</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <section class="card-box">
-      <h1 class="main-title">Bageshwar Dham</h1>
-      <hr class="gold-line">
-      <img
-        id="slide-img"
-        class="responsive-img"
-        src="Dhirendra_Krishna_Shastri.jpg"
-        alt="Dhirendra Krishna Shastri"
-      >
-      <p>
-        <a href="Online_viewer_net.html">Bageshwar dham location</a>
-      </p>
-    </section>
-
-    <section class="card-box">
-      <h2 class="section-title">Darshan & Offerings</h2>
-      <hr class="gold-line">
-
-      <div class="offerings-grid">
-        <div class="offering-card">
-          <h3>Prasad & Bhajan</h3>
-          <img
-            id="laddu-img"
-            src="laddu.jpg"
-            alt="Prasad Laddu"
-            tabindex="0"
-          >
-          <button id="prasad-btn" class="action-btn" type="button">Offer Prasad</button>
-          <audio id="bhajan-audio" src="rec.m4a" preload="none"></audio>
-          <p id="audio-status"></p>
-        </div>
-
-        <div class="offering-card">
-          <h3>Mandir Bell</h3>
-          <img
-            id="bell-img"
-            src="bell.jpg"
-            alt="Mandir Bell"
-            tabindex="0"
-          >
-          <button id="ring-bell-btn" class="action-btn" type="button">Ring Bell</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>
-      <a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener noreferrer">
+      border:
+        a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener noreferrer">
         OUR DETAILS
       </a>
     </p>
@@ -425,26 +295,6 @@
       }
     })();
   </script>
-</body>
-</html>h;
-          bellImg.classList.add("ringing");
-        }
-        playBellTone();
-      }
 
-      if (bellBtn) {
-        bellBtn.addEventListener("click", ringMandirBell);
-      }
-      if (bellImg) {
-        bellImg.addEventListener("click", ringMandirBell);
-        bellImg.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            ringMandirBell();
-          }
-        });
-      }
-    })();
-  </script>
 </body>
-</html>
+        </html>
