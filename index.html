@@ -264,15 +264,6 @@
         </div>
       </div>
     </section>
-
-    <section class="card-box">
-      <h2 class="section-title">Videos</h2>
-      <hr class="gold-line">
-      <video class="responsive-video" src="video.mp4" controls></video>
-      <div class="yt-box">
-        <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen></iframe>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -286,46 +277,116 @@
   <script>
     (() => {
       const slides = [
-        { src: "Dhirendra_Krishna_Shastri.jpg", alt: "Dhirendra Krishna Shastri
-          or();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.22 / (idx + 1), now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 1.5);
+        { src: "Dhirendra_Krishna_Shastri.jpg", alt: "Dhirendra Krishna Shastri" },
+        { src: "Bageshwar%20dham%20sarkar.jpg", alt: "Bageshwar Dham Sarkar" },
+        { src: "wp15648808.jpg", alt: "Bageshwar Dham Bala Ji" }
+      ];
+      let slideIndex = 0;
+      const slideImg = document.getElementById("slide-img");
+
+      if (slideImg && slides.length > 1) {
+        window.setInterval(() => {
+          slideIndex = (slideIndex + 1) % slides.length;
+          slideImg.src = slides[slideIndex].src;
+          slideImg.alt = slides[slideIndex].alt;
+        }, 3000);
+      }
+
+      const prasadBtn = document.getElementById("prasad-btn");
+      const ladduImg = document.getElementById("laddu-img");
+      const bhajanAudio = document.getElementById("bhajan-audio");
+      const audioStatus = document.getElementById("audio-status");
+
+      function flyLadduToTarget() {
+        if (!ladduImg || !slideImg) return;
+
+        const startRect = ladduImg.getBoundingClientRect();
+        const targetRect = slideImg.getBoundingClientRect();
+
+        if (startRect.width === 0 || targetRect.width === 0) return;
+
+        const startX = startRect.left + startRect.width / 2;
+        const startY = startRect.top + startRect.height / 2;
+        const targetX = targetRect.left + targetRect.width / 2;
+        const targetY = targetRect.top + targetRect.height / 2;
+
+        const flyer = document.createElement("img");
+        flyer.src = ladduImg.currentSrc || ladduImg.src;
+        flyer.alt = "";
+        flyer.setAttribute("aria-hidden", "true");
+        flyer.className = "flying-laddu";
+        flyer.style.left = `${startX}px`;
+        flyer.style.top = `${startY}px`;
+        document.body.appendChild(flyer);
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            flyer.style.left = `${targetX}px`;
+            flyer.style.top = `${targetY}px`;
+            flyer.classList.add("arrived");
+          });
         });
+
+        window.setTimeout(() => {
+          flyer.remove();
+        }, 800);
       }
 
-      function ringMandirBell() {
-        if (bellImg) {
-          bellImg.classList.remove("ringing");
-          void bellImg.offsetWidth;
-          bellImg.classList.add("ringing");
+      function triggerBhajanAndLaddu() {
+        if (ladduImg) {
+          ladduImg.classList.remove("laddu-active");
+          void ladduImg.offsetWidth;
+          ladduImg.classList.add("laddu-active");
         }
-        playBellTone();
+
+        flyLadduToTarget();
+
+        if (bhajanAudio) {
+          bhajanAudio.currentTime = 0;
+          bhajanAudio
+            .play()
+            .then(() => {
+              if (audioStatus) audioStatus.textContent = "";
+            })
+            .catch(() => {
+              if (audioStatus) {
+                audioStatus.textContent = "Bhajan audio (rec.m4a) could not be played.";
+              }
+            });
+        }
       }
 
-      if (bellBtn) {
-        bellBtn.addEventListener("click", ringMandirBell);
+      if (prasadBtn) {
+        prasadBtn.addEventListener("click", triggerBhajanAndLaddu);
       }
-      if (bellImg) {
-        bellImg.addEventListener("click", ringMandirBell);
-        bellImg.addEventListener("keydown", (event) => {
+      if (ladduImg) {
+        ladduImg.addEventListener("click", triggerBhajanAndLaddu);
+        ladduImg.addEventListener("keydown", (event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            ringMandirBell();
+            triggerBhajanAndLaddu();
           }
         });
       }
-    })();
-  </script>
-</body>
-</html>
-or();
+
+      const bellBtn = document.getElementById("ring-bell-btn");
+      const bellImg = document.getElementById("bell-img");
+      let audioCtx = null;
+
+      function playBellTone() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+
+        const now = audioCtx.currentTime;
+        [587.33, 880, 1174.66].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
           osc.type = "sine";
           osc.frequency.setValueAtTime(freq, now);
