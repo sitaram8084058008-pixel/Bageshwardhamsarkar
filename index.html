@@ -194,14 +194,14 @@
       animation: ringBell 0.7s ease-in-out;
     }
 
-    /* बालाजी की मुख्य फोटो */
-    .balaji-frame {
+    /* भोग वाली मुख्य फोटो (wp15648808.jpg) */
+    .bhog-target-frame {
       position: relative;
       margin-top: 15px;
       text-align: center;
     }
 
-    .balaji-frame img {
+    .bhog-target-frame img {
       max-width: 300px;
       max-height: 320px;
       width: auto;
@@ -320,8 +320,9 @@
     </ul>
   </nav>
 
-  <!-- मेन्यू के ठीक नीचे ऑटोमैटिक फोटो स्लाइडशो -->
+  <!-- मेन्यू के ठीक नीचे ऑटोमैटिक फोटो स्लाइडशो (wp15648808.jpg शामिल) -->
   <div class="slideshow-container">
+    <div class="slide"><img src="wp15648808.jpg" alt="WP Image"></div>
     <div class="slide"><img src="Bageshwar dham sarkar.jpg" alt="Bageshwar Dham Sarkar"></div>
     <div class="slide"><img src="Dhirendra_Krishna_Shastri.jpg" alt="Dhirendra Krishna Shastri"></div>
     <div class="slide"><img src="sitaram (2).jpg" alt="Sitaram"></div>
@@ -346,9 +347,9 @@
         </div>
       </div>
 
-      <!-- बालाजी की तस्वीर -->
-      <div class="balaji-frame">
-        <img id="balaji-img" src="Bageshwar dham sarkar.jpg" alt="Bageshwar Dham Sarkar">
+      <!-- भोग वाली तस्वीर (wp15648808.jpg) -->
+      <div class="bhog-target-frame">
+        <img id="bhog-target-img" src="wp15648808.jpg" alt="Bhog Target Image">
       </div>
 
       <div id="bhog-msg"></div>
@@ -447,15 +448,15 @@
       });
     }
 
-    // 3. लड्डू को बालाजी के मुख तक ले जाने का एनिमेशन
+    // 3. लड्डू को wp15648808.jpg वाली फोटो तक ले जाने का एनिमेशन
     function bhogLagao() {
       const ladduBtn = document.getElementById("laddu-btn");
-      const balajiImg = document.getElementById("balaji-img");
+      const targetImg = document.getElementById("bhog-target-img");
       const flyingLaddu = document.getElementById("flying-laddu");
       const msg = document.getElementById("bhog-msg");
 
       const startRect = ladduBtn.getBoundingClientRect();
-      const targetRect = balajiImg.getBoundingClientRect();
+      const targetRect = targetImg.getBoundingClientRect();
 
       flyingLaddu.style.transition = "none";
       flyingLaddu.style.display = "block";
@@ -476,7 +477,7 @@
 
       setTimeout(() => {
         flyingLaddu.style.display = "none";
-        msg.textContent = "🙏 जय श्री बालाजी! लड्डू का भोग स्वीकार हुआ।";
+        msg.textContent = "🙏 लड्डू का भोग स्वीकार हुआ।";
       }, 900);
     }
   </script>
