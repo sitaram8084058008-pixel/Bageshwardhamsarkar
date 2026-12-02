@@ -43,8 +43,8 @@
     }
 
     .logo img {
-      height: 40px;
-      width: 40px;
+      height: 44px;
+      width: 44px;
       border-radius: 50%;
       object-fit: contain;
       object-position: center top;
@@ -237,25 +237,40 @@
       min-height: 24px;
     }
 
-    /* वीडियो ग्रिड */
-    .video-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+    /* बड़ा वीडियो लेआउट (अलग-अलग सेक्शन में) */
+    .video-list-large {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
       margin-top: 15px;
     }
 
-    .video-card video {
-      width: 100%;
-      border-radius: 8px;
-      background: #000;
+    .large-video-card {
+      background: #fffaf4;
+      border: 1px solid #ffd8a8;
+      border-radius: 10px;
+      padding: 14px;
     }
 
-    .video-card p {
-      font-size: 13px;
-      color: #555;
-      margin-top: 6px;
+    .large-video-card video {
+      width: 100%;
+      max-height: 520px;
+      border-radius: 8px;
+      background: #000;
+      display: block;
+    }
+
+    .large-video-card p {
+      font-size: 14px;
+      color: #444;
+      margin-top: 8px;
+      font-weight: bold;
       word-break: break-all;
+    }
+
+    .katha-note {
+      margin-bottom: 14px;
+      color: #333;
     }
 
     /* फुटर */
@@ -294,6 +309,9 @@
       .slide img {
         max-height: 280px;
       }
+      .large-video-card video {
+        max-height: 300px;
+      }
     }
   </style>
 </head>
@@ -305,7 +323,7 @@
   <!-- नेविगेशन मेन्यू -->
   <nav class="navbar" id="home">
     <a href="#home" class="logo">
-      <img src="sitaram.png" alt="Sitaram Logo">
+      <img src="1796204973725.jpg" alt="बागेश्वर धाम सरकार लोगो">
       <span>बागेश्वर धाम</span>
     </a>
 
@@ -320,7 +338,7 @@
     </ul>
   </nav>
 
-  <!-- मेन्यू के ठीक नीचे ऑटोमैटिक फोटो स्लाइडशो (wp15648808.jpg शामिल) -->
+  <!-- मेन्यू के ठीक नीचे ऑटोमैटिक फोटो स्लाइडशो -->
   <div class="slideshow-container">
     <div class="slide"><img src="wp15648808.jpg" alt="WP Image"></div>
     <div class="slide"><img src="Bageshwar dham sarkar.jpg" alt="Bageshwar Dham Sarkar"></div>
@@ -356,25 +374,17 @@
     </div>
   </section>
 
-  <!-- दरबार वीडियो सेक्शन -->
+  <!-- दरबार वीडियो सेक्शन (बड़े साइज के वीडियो) -->
   <section class="section" id="darbar-video">
     <h2>Darbar Video</h2>
-    <div class="video-grid">
-      <div class="video-card">
+    <div class="video-list-large">
+      <div class="large-video-card">
         <video controls src="Record_2026-09-29-09-55-36.mp4"></video>
         <p>Record_2026-09-29-09-55-36.mp4</p>
       </div>
-      <div class="video-card">
+      <div class="large-video-card">
         <video controls src="Record_2026-09-29-10-25-35.mp4"></video>
         <p>Record_2026-09-29-10-25-35.mp4</p>
-      </div>
-      <div class="video-card">
-        <video controls src="Record_2026-09-29-10-45-28.mp4"></video>
-        <p>Record_2026-09-29-10-45-28.mp4</p>
-      </div>
-      <div class="video-card">
-        <video controls src="Record_2026-10-02-10-31-37.mp4"></video>
-        <p>Record_2026-10-02-10-31-37.mp4</p>
       </div>
     </div>
   </section>
@@ -385,13 +395,23 @@
     <p>श्री बागेश्वर धाम के भजन एवं भक्ति संध्या से जुड़ी जानकारी यहाँ देखें।</p>
   </section>
 
-  <!-- कथा जानकारी सेक्शन -->
+  <!-- कथा जानकारी सेक्शन (अलग जानकारी और अलग बड़े वीडियो) -->
   <section class="section" id="katha-info">
     <h2>Katha Information</h2>
-    <p>
-      यहाँ बागेश्वर धाम से जुड़ी आगामी कथाओं और आयोजनों की जानकारी दी गई है।
+    <p class="katha-note">
+      यहाँ बागेश्वर धाम से जुड़ी कथाओं और आयोजनों की अलग जानकारी दी गई है।
       लोकेशन देखने के लिए मेन्यू में <strong>Bageshwar Dham Location</strong> पर क्लिक करें।
     </p>
+    <div class="video-list-large">
+      <div class="large-video-card">
+        <video controls src="Record_2026-09-29-10-45-28.mp4"></video>
+        <p>Record_2026-09-29-10-45-28.mp4</p>
+      </div>
+      <div class="large-video-card">
+        <video controls src="Record_2026-10-02-10-31-37.mp4"></video>
+        <p>Record_2026-10-02-10-31-37.mp4</p>
+      </div>
+    </div>
   </section>
 
   <!-- फुटर -->
