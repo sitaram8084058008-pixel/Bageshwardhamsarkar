@@ -46,7 +46,9 @@
       height: 40px;
       width: 40px;
       border-radius: 50%;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center top;
+      background: #fff;
       border: 2px solid #fff;
     }
 
@@ -80,19 +82,25 @@
       border-radius: 12px;
       overflow: hidden;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      background-color: #000;
+      background-color: #1a120b;
+      padding: 10px 0;
     }
 
     .slide {
       display: none;
       width: 100%;
+      text-align: center;
     }
 
     .slide img {
-      width: 100%;
-      height: 360px;
-      object-fit: cover;
-      display: block;
+      max-width: 100%;
+      max-height: 420px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center top;
+      display: inline-block;
+      border-radius: 8px;
       animation: fadeEffect 0.8s;
     }
 
@@ -151,7 +159,9 @@
     .clickable-item img {
       width: 110px;
       height: 110px;
-      object-fit: cover;
+      object-fit: contain;
+      object-position: center top;
+      background: #fff;
       border-radius: 50%;
       border: 3px solid #ff6600;
       box-shadow: 0 4px 10px rgba(0,0,0,0.2);
@@ -192,9 +202,13 @@
     }
 
     .balaji-frame img {
-      width: 240px;
-      height: 240px;
-      object-fit: cover;
+      max-width: 300px;
+      max-height: 320px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: center top;
+      background: #fff;
       border-radius: 14px;
       border: 4px solid #d94e00;
       box-shadow: 0 6px 15px rgba(0,0,0,0.25);
@@ -206,7 +220,8 @@
       width: 65px;
       height: 65px;
       border-radius: 50%;
-      object-fit: cover;
+      object-fit: contain;
+      background: #fff;
       border: 2px solid #ff6600;
       pointer-events: none;
       z-index: 999;
@@ -277,7 +292,7 @@
         width: 100%;
       }
       .slide img {
-        height: 230px;
+        max-height: 280px;
       }
     }
   </style>
@@ -310,7 +325,6 @@
     <div class="slide"><img src="Bageshwar dham sarkar.jpg" alt="Bageshwar Dham Sarkar"></div>
     <div class="slide"><img src="Dhirendra_Krishna_Shastri.jpg" alt="Dhirendra Krishna Shastri"></div>
     <div class="slide"><img src="sitaram (2).jpg" alt="Sitaram"></div>
-    <div class="slide"><img src="wp15648808.jpg" alt="Wallpaper"></div>
     <div class="slide"><img src="157fdd59d6f3d4e605f9cdb1c8da8a67.jpg" alt="Devotional"></div>
   </div>
 
@@ -404,17 +418,16 @@
       setTimeout(showSlides, 3000);
     }
 
-    // 2. घंटी बजाने का फंक्शन (Web Audio API से असली घंटी जैसी ध्वनि)
+    // 2. घंटी बजाने का फंक्शन
     function bajaoGhanti() {
       const ghanti = document.getElementById("ghanti-img");
       ghanti.classList.remove("ringing");
-      void ghanti.offsetWidth; // री-ट्रिगर एनिमेशन
+      void ghanti.offsetWidth;
       ghanti.classList.add("ringing");
 
       const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       const now = audioCtx.currentTime;
 
-      // मंदिर की घंटी जैसी गूंज बनाने के लिए मल्टीपल फ्रीक्वेंसी
       const frequencies = [880, 1320, 1760, 2450];
       frequencies.forEach((freq, index) => {
         const osc = audioCtx.createOscillator();
@@ -444,7 +457,6 @@
       const startRect = ladduBtn.getBoundingClientRect();
       const targetRect = balajiImg.getBoundingClientRect();
 
-      // लड्डू की शुरुआती स्थिति सेट करें
       flyingLaddu.style.transition = "none";
       flyingLaddu.style.display = "block";
       flyingLaddu.style.left = (startRect.left + startRect.width / 2 - 32) + "px";
@@ -452,7 +464,6 @@
       flyingLaddu.style.transform = "scale(1)";
       flyingLaddu.style.opacity = "1";
 
-      // थोड़ा रुककर बालाजी के मुख (ऊपरी-मध्य भाग) की ओर उड़ाएं
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           flyingLaddu.style.transition = "all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1)";
