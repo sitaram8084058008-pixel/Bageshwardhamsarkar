@@ -1,61 +1,124 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bageshwar Dham Sarkar - जानकारी</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hamari Location | Google Maps</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      background-color: #fff8f0;
-      color: #2c2c2c;
-      margin: 0;
-      padding: 20px;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 720px;
-      margin: auto;
-      background: #ffffff;
-      border-left: 6px solid #e65100;
-      border-radius: 8px;
+      background-color: #f4f6f8;
+      color: #222;
       padding: 24px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
+
+    .location-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
     h1 {
-      color: #bf360c;
-      margin-top: 0;
+      font-size: 1.6rem;
+      margin-bottom: 8px;
     }
-    ul {
-      padding-left: 20px;
+
+    .address {
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.5;
     }
-    li {
-      margin-bottom: 10px;
+
+    .map-box {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #ddd;
+      margin-bottom: 20px;
     }
-    .note {
-      background-color: #fff3e0;
-      padding: 12px;
-      border-radius: 6px;
-      font-size: 0.95em;
-      margin-top: 16px;
+
+    .map-box iframe {
+      display: block;
+      width: 100%;
+      height: 380px;
+      border: 0;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: bold;
+      background-color: #1a73e8;
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      background-color: #1558b0;
+    }
+
+    .btn-secondary {
+      background-color: #e8eaed;
+      color: #202124;
+    }
+
+    .btn-secondary:hover {
+      background-color: #dadce0;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Bageshwar Dham Sarkar</h1>
-    <p>
-      बागेश्वर धाम सरकार मध्य प्रदेश के छतरपुर जिले में स्थित एक प्रसिद्ध धार्मिक स्थल और बालाजी मंदिर है, जहाँ दर्शन व धार्मिक आयोजनों के लिए बड़ी संख्या में श्रद्धालु पहुँचते हैं।
+  <section class="location-card">
+    <h1>Hamari Location</h1>
+    <p class="address">
+      Yahan apna poora address likhein (City, State, PIN code).
     </p>
-    <ul>
-      <li><strong>पता:</strong> गढ़ा (Gadha), पोस्ट गंज, तहसील राजनगर, जिला छतरपुर, मध्य प्रदेश – 471105</li>
-      <li><strong>सामान्य समय:</strong> प्रतिदिन सुबह 5:00 बजे से रात 9:00 बजे तक (विशेष आयोजनों में समय बदल सकता है)</li>
-      <li><strong>निकटतम केंद्र:</strong> छतरपुर और खजुराहो के पास स्थित; सड़क, रेल और खजुराहो हवाई अड्डे से जुड़ा हुआ</li>
-      <li><strong>दर्शन सुझाव:</strong> मंगलवार, शनिवार और प्रमुख पर्वों पर भीड़ अधिक रहती है; सामान्य दिनों में सुबह का समय अपेक्षाकृत शांत रहता है</li>
-    </ul>
-    <div class="note">
-      <strong>नोट:</strong> यात्रा से पहले विशेष आयोजनों या दर्शन समय की ताज़ा स्थिति की पुष्टि कर लें।
+
+    <!-- Embedded Google Map -->
+    <div class="map-box">
+      <iframe
+        src="https://www.google.com/maps?q=28.6139,77.2090&z=15&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Google Map Location">
+      </iframe>
     </div>
-  </div>
+
+    <!-- Direct Google Maps Buttons -->
+    <div class="btn-group">
+      <a
+        class="btn"
+        href="https://www.google.com/maps?q=28.6139,77.2090"
+        target="_blank"
+        rel="noopener noreferrer">
+        Google Maps mein kholein
+      </a>
+
+      <a
+        class="btn btn-secondary"
+        href="https://www.google.com/maps/dir/?api=1&destination=28.6139,77.2090"
+        target="_blank"
+        rel="noopener noreferrer">
+        Directions dekhein
+      </a>
+    </div>
+  </section>
 </body>
 </html>
