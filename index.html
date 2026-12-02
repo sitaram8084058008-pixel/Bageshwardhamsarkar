@@ -1,404 +1,474 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta name="google-site-verification" content="rr9WxTco2FeWw20Nn5KriMHjZa-qPp-J0V0wmRN6Pr4" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bageshwar Dham</title>
+  <title>Bageshwar Dham - Sitaram</title>
   <style>
     * {
+      margin: 0;
+      padding: 0;
       box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: #180d07;
-      color: #fff8ee;
-      font-family: "Segoe UI", Arial, sans-serif;
-      margin: 0;
-      padding: 16px;
+      background-color: #fff8f0;
+      color: #222;
       line-height: 1.6;
     }
 
-    .site-header {
-      background: linear-gradient(90deg, #78190a, #b94b0c);
-      border: 1px solid rgba(255, 193, 77, 0.45);
-      border-radius: 12px;
-      padding: 14px 18px;
-      margin-bottom: 20px;
+    /* नेविगेशन मेन्यू */
+    .navbar {
+      background-color: #ff6600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 100;
     }
 
-    nav ul {
-      list-style: none;
-      padding: 0;
-      margin: 0;
+    .logo {
       display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .logo img {
+      height: 40px;
+      width: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 12px 18px;
       align-items: center;
     }
 
-    nav a {
-      color: #ffe6a3;
+    .nav-links a {
+      color: #fff;
       text-decoration: none;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 7px 11px;
+      border-radius: 5px;
+      transition: background 0.3s;
     }
 
-    nav a:hover {
-      background: rgba(255, 215, 115, 0.18);
-      color: #ffffff;
+    .nav-links a:hover {
+      background-color: #cc5200;
     }
 
-    .main-title {
-      color: #ff9d2e;
-      font-size: 2.2rem;
-      font-weight: 800;
-      margin: 6px 0 10px;
-    }
-
-    .section-title {
-      color: #ffd166;
-      font-size: 1.65rem;
-      margin: 14px 0 10px;
-      border-left: 4px solid #ff8c1a;
-      padding-left: 12px;
-    }
-
-    hr.gold-line {
-      border: none;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #ff9d2e, transparent);
-      margin: 14px 0;
-    }
-
-    .card-box {
-      background: #22140e;
-      border: 1px solid rgba(255, 185, 70, 0.25);
-      padding: 20px;
-      border-radius: 14px;
-      margin: 22px 0;
-    }
-
-    .responsive-img {
-      max-width: 100%;
-      width: 900px;
-      height: auto;
-      display: block;
-      margin: 18px auto;
-      border-radius: 10px;
-      border: 2px solid rgba(255, 196, 84, 0.35);
-    }
-
-    .responsive-video {
-      max-width: 100%;
-      width: 800px;
-      height: auto;
-      display: block;
-      margin: 10px auto 0;
-      border-radius: 10px;
-    }
-
-    .yt-box {
+    /* ऑटोमैटिक फोटो स्लाइडशो */
+    .slideshow-container {
+      max-width: 900px;
+      margin: 20px auto;
       position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-
-    .yt-box iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .offerings-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-top: 20px;
-    }
-
-    .offering-card {
-      background: #2d190f;
-      border: 1px solid rgba(255, 193, 77, 0.3);
       border-radius: 12px;
-      padding: 16px;
-      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      background-color: #000;
     }
 
-    .offering-card img {
+    .slide {
+      display: none;
+      width: 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+      animation: fadeEffect 0.8s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    /* सामान्य सेक्शन स्टाइल */
+    .section {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .section h2 {
+      color: #d94e00;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #ff6600;
+      padding-bottom: 6px;
+      display: inline-block;
+    }
+
+    /* इंटरैक्टिव पूजा (घंटी और लड्डू भोग) सेक्शन */
+    .pooja-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(to bottom, #fff3e0, #ffe0b2);
+      border: 2px solid #ff9800;
+      border-radius: 12px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pooja-top-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      max-width: 600px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .clickable-item {
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .clickable-item img {
       width: 110px;
       height: 110px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 50%;
+      border: 3px solid #ff6600;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+    }
+
+    .clickable-item img:active {
+      transform: scale(0.92);
+    }
+
+    .clickable-item span {
       display: block;
-      margin: 10px auto;
-      border: 2px solid rgba(255, 193, 77, 0.35);
-      cursor: pointer;
+      margin-top: 8px;
+      font-weight: bold;
+      color: #b33c00;
+      font-size: 14px;
     }
 
-    button {
-      background: #b94b0c;
-      color: #fff8ee;
-      border: 1px solid rgba(255, 193, 77, 0.5);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #d45910;
-    }
-
-    .laddu-active {
-      transform: scale(1.12);
-      transition: transform 0.25s ease;
+    /* घंटी हिलने का एनिमेशन */
+    @keyframes ringBell {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(22deg); }
+      40% { transform: rotate(-20deg); }
+      60% { transform: rotate(15deg); }
+      80% { transform: rotate(-12deg); }
+      100% { transform: rotate(0deg); }
     }
 
     .ringing {
-      transform: rotate(12deg);
-      transition: transform 0.2s ease;
+      animation: ringBell 0.7s ease-in-out;
     }
 
-    .flying-laddu {
-      position: fixed;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      object-fit: cover;
-      transform: translate(-50%, -50%) scale(1);
-      transition: left 0.75s ease-in-out, top 0.75s ease-in-out, transform 0.75s ease-in-out, opacity 0.75s ease-in-out;
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    .flying-laddu.arrived {
-      transform: translate(-50%, -50%) scale(0.4);
-      opacity: 0;
-    }
-
-    #audio-status {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      color: #ffd166;
-      min-height: 1.2em;
-    }
-
-    footer {
-      margin-top: 28px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 193, 77, 0.25);
+    /* बालाजी की मुख्य फोटो */
+    .balaji-frame {
+      position: relative;
+      margin-top: 15px;
       text-align: center;
     }
 
+    .balaji-frame img {
+      width: 240px;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 4px solid #d94e00;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+
+    /* उड़ता हुआ लड्डू (भोग एनिमेशन) */
+    #flying-laddu {
+      position: fixed;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ff6600;
+      pointer-events: none;
+      z-index: 999;
+      display: none;
+      transition: all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    #bhog-msg {
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #1b5e20;
+      min-height: 24px;
+    }
+
+    /* वीडियो ग्रिड */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-top: 15px;
+    }
+
+    .video-card video {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+    }
+
+    .video-card p {
+      font-size: 13px;
+      color: #555;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+
+    /* फुटर */
+    footer {
+      background-color: #2b1d14;
+      color: #fff;
+      text-align: center;
+      padding: 25px 15px;
+      margin-top: 40px;
+    }
+
     footer a {
-      color: #ffd166;
-      font-weight: 600;
+      color: #ffa366;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 700px) {
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 6px;
+      }
+      .nav-links a {
+        display: block;
+        width: 100%;
+      }
+      .slide img {
+        height: 230px;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <nav>
-      <ul>
-        <li><a href="#darshan">Darshan</a></li>
-        <li><a href="#offerings">Offerings</a></li>
-      </ul>
-    </nav>
-  </header>
 
-  <main>
-    <h1 class="main-title">Bageshwar Dham</h1>
-    <hr class="gold-line">
+  <!-- उड़ते हुए लड्डू के लिए इमेज -->
+  <img id="flying-laddu" src="sweets.jpg" alt="Flying Laddu">
 
-    <section id="darshan" class="card-box">
-      <h2 class="section-title">Darshan</h2>
-      <img id="slide-img" class="responsive-img" src="Dhirendra_Krishna_Shastri.jpg" alt="Dhirendra Krishna Shastri">
-    </section>
+  <!-- नेविगेशन मेन्यू -->
+  <nav class="navbar" id="home">
+    <a href="#home" class="logo">
+      <img src="sitaram.png" alt="Sitaram Logo">
+      <span>बागेश्वर धाम</span>
+    </a>
 
-    <section id="offerings" class="card-box">
-      <h2 class="section-title">Offerings</h2>
-      <div class="offerings-grid">
-        <div class="offering-card">
-          <h3>Prasad &amp; Bhajan</h3>
-          <img id="laddu-img" src="laddu.jpg" alt="Prasad Laddu" tabindex="0">
-          <button id="prasad-btn" type="button">Offer Prasad</button>
-          <audio id="bhajan-audio" src="rec.m4a" preload="none"></audio>
-          <p id="audio-status"></p>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="online_viewer_net.html">Bageshwar Dham Location</a></li>
+      <li><a href="#darbar-video">Darbar Video</a></li>
+      <li><a href="#bhajan">Bhajan</a></li>
+      <li><a href="#katha-info">Katha Information</a></li>
+      <li><a href="https://bageshwardham.co.in/" target="_blank" rel="noopener noreferrer">Contact us</a></li>
+      <li><a href="mailto:info@bageshwardham.co.in">Email us</a></li>
+    </ul>
+  </nav>
+
+  <!-- मेन्यू के ठीक नीचे ऑटोमैटिक फोटो स्लाइडशो -->
+  <div class="slideshow-container">
+    <div class="slide"><img src="Bageshwar dham sarkar.jpg" alt="Bageshwar Dham Sarkar"></div>
+    <div class="slide"><img src="Dhirendra_Krishna_Shastri.jpg" alt="Dhirendra Krishna Shastri"></div>
+    <div class="slide"><img src="sitaram (2).jpg" alt="Sitaram"></div>
+    <div class="slide"><img src="wp15648808.jpg" alt="Wallpaper"></div>
+    <div class="slide"><img src="157fdd59d6f3d4e605f9cdb1c8da8a67.jpg" alt="Devotional"></div>
+  </div>
+
+  <!-- घंटी और लड्डू भोग सेक्शन -->
+  <section class="section">
+    <h2>श्री बालाजी दर्शन एवं भोग</h2>
+    <div class="pooja-box">
+      <div class="pooja-top-row">
+        <!-- घंटी बटन -->
+        <div class="clickable-item" onclick="bajaoGhanti()">
+          <img id="ghanti-img" src="Ghanti.jpg" alt="Ghanti">
+          <span>🔔 घंटी बजाएं (क्लिक करें)</span>
         </div>
 
-        <div class="offering-card">
-          <h3>Mandir Bell</h3>
-          <img id="bell-img" src="bell.jpg" alt="Mandir Bell" tabindex="0">
-          <button id="ring-bell-btn" type="button">Ring Bell</button>
+        <!-- लड्डू बटन -->
+        <div class="clickable-item" onclick="bhogLagao()">
+          <img id="laddu-btn" src="sweets.jpg" alt="Laddu">
+          <span>🍬 लड्डू भोग लगाएं (क्लिक करें)</span>
         </div>
       </div>
-    </section>
-  </main>
 
-  <footer>
+      <!-- बालाजी की तस्वीर -->
+      <div class="balaji-frame">
+        <img id="balaji-img" src="Bageshwar dham sarkar.jpg" alt="Bageshwar Dham Sarkar">
+      </div>
+
+      <div id="bhog-msg"></div>
+    </div>
+  </section>
+
+  <!-- दरबार वीडियो सेक्शन -->
+  <section class="section" id="darbar-video">
+    <h2>Darbar Video</h2>
+    <div class="video-grid">
+      <div class="video-card">
+        <video controls src="Record_2026-09-29-09-55-36.mp4"></video>
+        <p>Record_2026-09-29-09-55-36.mp4</p>
+      </div>
+      <div class="video-card">
+        <video controls src="Record_2026-09-29-10-25-35.mp4"></video>
+        <p>Record_2026-09-29-10-25-35.mp4</p>
+      </div>
+      <div class="video-card">
+        <video controls src="Record_2026-09-29-10-45-28.mp4"></video>
+        <p>Record_2026-09-29-10-45-28.mp4</p>
+      </div>
+      <div class="video-card">
+        <video controls src="Record_2026-10-02-10-31-37.mp4"></video>
+        <p>Record_2026-10-02-10-31-37.mp4</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- भजन सेक्शन -->
+  <section class="section" id="bhajan">
+    <h2>Bhajan</h2>
+    <p>श्री बागेश्वर धाम के भजन एवं भक्ति संध्या से जुड़ी जानकारी यहाँ देखें।</p>
+  </section>
+
+  <!-- कथा जानकारी सेक्शन -->
+  <section class="section" id="katha-info">
+    <h2>Katha Information</h2>
     <p>
-      <a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener noreferrer">
-        OUR DETAILS
-      </a>
+      यहाँ बागेश्वर धाम से जुड़ी आगामी कथाओं और आयोजनों की जानकारी दी गई है।
+      लोकेशन देखने के लिए मेन्यू में <strong>Bageshwar Dham Location</strong> पर क्लिक करें।
     </p>
+  </section>
+
+  <!-- फुटर -->
+  <footer>
+    <h3>बागेश्वर धाम सरकार</h3>
+    <p>वेबसाइट: <a href="https://bageshwardham.co.in/" target="_blank" rel="noopener noreferrer">bageshwardham.co.in</a></p>
+    <p>ईमेल: <a href="mailto:info@bageshwardham.co.in">info@bageshwardham.co.in</a></p>
   </footer>
 
   <script>
-    (() => {
-      const slides = [
-        { src: "Dhirendra_Krishna_Shastri.jpg", alt: "Dhirendra Krishna Shastri" },
-        { src: "Bageshwar%20dham%20sarkar.jpg", alt: "Bageshwar Dham Sarkar" },
-        { src: "wp15648808.jpg", alt: "Bageshwar Dham Bala Ji" }
-      ];
-      let slideIndex = 0;
-      const slideImg = document.getElementById("slide-img");
+    // 1. ऑटोमैटिक स्लाइडशो
+    let slideIndex = 0;
+    showSlides();
 
-      if (slideImg && slides.length > 1) {
-        window.setInterval(() => {
-          slideIndex = (slideIndex + 1) % slides.length;
-          slideImg.src = slides[slideIndex].src;
-          slideImg.alt = slides[slideIndex].alt;
-        }, 3000);
+    function showSlides() {
+      const slides = document.getElementsByClassName("slide");
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
       }
+      slideIndex++;
+      if (slideIndex > slides.length) {
+        slideIndex = 1;
+      }
+      slides[slideIndex - 1].style.display = "block";
+      setTimeout(showSlides, 3000);
+    }
 
-      const prasadBtn = document.getElementById("prasad-btn");
-      const ladduImg = document.getElementById("laddu-img");
-      const bhajanAudio = document.getElementById("bhajan-audio");
-      const audioStatus = document.getElementById("audio-status");
+    // 2. घंटी बजाने का फंक्शन (Web Audio API से असली घंटी जैसी ध्वनि)
+    function bajaoGhanti() {
+      const ghanti = document.getElementById("ghanti-img");
+      ghanti.classList.remove("ringing");
+      void ghanti.offsetWidth; // री-ट्रिगर एनिमेशन
+      ghanti.classList.add("ringing");
 
-      function flyLadduToTarget() {
-        if (!ladduImg || !slideImg) return;
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const now = audioCtx.currentTime;
 
-        const startRect = ladduImg.getBoundingClientRect();
-        const targetRect = slideImg.getBoundingClientRect();
+      // मंदिर की घंटी जैसी गूंज बनाने के लिए मल्टीपल फ्रीक्वेंसी
+      const frequencies = [880, 1320, 1760, 2450];
+      frequencies.forEach((freq, index) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
 
-        if (startRect.width === 0 || targetRect.width === 0) return;
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
 
-        const startX = startRect.left + startRect.width / 2;
-        const startY = startRect.top + startRect.height / 2;
-        const targetX = targetRect.left + targetRect.width / 2;
-        const targetY = targetRect.top + targetRect.height / 2;
+        gain.gain.setValueAtTime(0.25 / (index + 1), now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
 
-        const flyer = document.createElement("img");
-        flyer.src = ladduImg.currentSrc || ladduImg.src;
-        flyer.alt = "";
-        flyer.setAttribute("aria-hidden", "true");
-        flyer.className = "flying-laddu";
-        flyer.style.left = `${startX}px`;
-        flyer.style.top = `${startY}px`;
-        document.body.appendChild(flyer);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
 
+        osc.start(now);
+        osc.stop(now + 2.2);
+      });
+    }
+
+    // 3. लड्डू को बालाजी के मुख तक ले जाने का एनिमेशन
+    function bhogLagao() {
+      const ladduBtn = document.getElementById("laddu-btn");
+      const balajiImg = document.getElementById("balaji-img");
+      const flyingLaddu = document.getElementById("flying-laddu");
+      const msg = document.getElementById("bhog-msg");
+
+      const startRect = ladduBtn.getBoundingClientRect();
+      const targetRect = balajiImg.getBoundingClientRect();
+
+      // लड्डू की शुरुआती स्थिति सेट करें
+      flyingLaddu.style.transition = "none";
+      flyingLaddu.style.display = "block";
+      flyingLaddu.style.left = (startRect.left + startRect.width / 2 - 32) + "px";
+      flyingLaddu.style.top = (startRect.top + startRect.height / 2 - 32) + "px";
+      flyingLaddu.style.transform = "scale(1)";
+      flyingLaddu.style.opacity = "1";
+
+      // थोड़ा रुककर बालाजी के मुख (ऊपरी-मध्य भाग) की ओर उड़ाएं
+      requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            flyer.style.left = `${targetX}px`;
-            flyer.style.top = `${targetY}px`;
-            flyer.classList.add("arrived");
-          });
+          flyingLaddu.style.transition = "all 0.9s cubic-bezier(0.25, 0.8, 0.25, 1)";
+          flyingLaddu.style.left = (targetRect.left + targetRect.width / 2 - 20) + "px";
+          flyingLaddu.style.top = (targetRect.top + targetRect.height * 0.38) + "px";
+          flyingLaddu.style.transform = "scale(0.25)";
+          flyingLaddu.style.opacity = "0";
         });
+      });
 
-        window.setTimeout(() => {
-          flyer.remove();
-        }, 800);
-      }
-
-      function triggerBhajanAndLaddu() {
-        if (ladduImg) {
-          ladduImg.classList.remove("laddu-active");
-          void ladduImg.offsetWidth;
-          ladduImg.classList.add("laddu-active");
-        }
-
-        flyLadduToTarget();
-
-        if (bhajanAudio) {
-          bhajanAudio.currentTime = 0;
-          bhajanAudio
-            .play()
-            .then(() => {
-              if (audioStatus) audioStatus.textContent = "";
-            })
-            .catch(() => {
-              if (audioStatus) {
-                audioStatus.textContent = "Bhajan audio (rec.m4a) could not be played.";
-              }
-            });
-        }
-      }
-
-      if (prasadBtn) {
-        prasadBtn.addEventListener("click", triggerBhajanAndLaddu);
-      }
-      if (ladduImg) {
-        ladduImg.addEventListener("click", triggerBhajanAndLaddu);
-        ladduImg.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            triggerBhajanAndLaddu();
-          }
-        });
-      }
-
-      const bellBtn = document.getElementById("ring-bell-btn");
-      const bellImg = document.getElementById("bell-img");
-      let audioCtx = null;
-
-      function playBellTone() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-        }
-        if (audioCtx.state === "suspended") {
-          audioCtx.resume().catch(() => {});
-        }
-
-        const now = audioCtx.currentTime;
-        [587.33, 880, 1174.66].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, now);
-          gain.gain.setValueAtTime(0.22 / (idx + 1), now);
-          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start(now);
-          osc.stop(now + 1.5);
-        });
-      }
-
-      function ringMandirBell() {
-        if (bellImg) {
-          bellImg.classList.remove("ringing");
-          void bellImg.offsetWidth;
-          bellImg.classList.add("ringing");
-        }
-        playBellTone();
-      }
-
-      if (bellBtn) {
-        bellBtn.addEventListener("click", ringMandirBell);
-      }
-      if (bellImg) {
-        bellImg.addEventListener("click", ringMandirBell);
-        bellImg.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            ringMandirBell();
-          }
-        });
-      }
-    })();
+      setTimeout(() => {
+        flyingLaddu.style.display = "none";
+        msg.textContent = "🙏 जय श्री बालाजी! लड्डू का भोग स्वीकार हुआ।";
+      }, 900);
+    }
   </script>
+
 </body>
 </html>
