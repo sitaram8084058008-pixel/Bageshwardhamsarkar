@@ -90,34 +90,6 @@
       border: 2px solid rgba(255, 196, 84, 0.35);
     }
 
-    .responsive-video {
-      max-width: 100%;
-      width: 800px;
-      height: auto;
-      display: block;
-      margin: 10px auto 0;
-      border-radius: 10px;
-    }
-
-    .yt-box {
-      position: relative;
-      width: 100%;
-      padding-bottom: 56.25%;
-      height: 0;
-      overflow: hidden;
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-
-    .yt-box iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
     .offerings-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -140,8 +112,106 @@
       border-radius: 10px;
       display: block;
       margin: 10px auto;
-      border:
-        a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener noreferrer">
+      border: 2px solid rgba(255, 193, 77, 0.35);
+      cursor: pointer;
+    }
+
+    button {
+      background: #b94b0c;
+      color: #fff8ee;
+      border: 1px solid rgba(255, 193, 77, 0.5);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #d45910;
+    }
+
+    .laddu-active {
+      transform: scale(1.12);
+      transition: transform 0.25s ease;
+    }
+
+    .ringing {
+      transform: rotate(12deg);
+      transition: transform 0.2s ease;
+    }
+
+    .flying-laddu {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      transform: translate(-50%, -50%) scale(1);
+      transition: left 0.75s ease-in-out, top 0.75s ease-in-out, transform 0.75s ease-in-out, opacity 0.75s ease-in-out;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    .flying-laddu.arrived {
+      transform: translate(-50%, -50%) scale(0.4);
+      opacity: 0;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 193, 77, 0.25);
+      text-align: center;
+    }
+
+    footer a {
+      color: #ffd166;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav>
+      <ul>
+        <li><a href="#darshan">Darshan</a></li>
+        <li><a href="#offerings">Offerings</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="main-title">Bageshwar Dham</h1>
+    <hr class="gold-line">
+
+    <section id="darshan" class="card-box">
+      <h2 class="section-title">Darshan Gallery</h2>
+      <img id="slide-img" class="responsive-img" src="Dhirendra_Krishna_Shastri.jpg" alt="Dhirendra Krishna Shastri">
+    </section>
+
+    <section id="offerings" class="card-box">
+      <h2 class="section-title">Offerings</h2>
+      <div class="offerings-grid">
+        <div class="offering-card">
+          <h3>Prasad &amp; Bhajan</h3>
+          <img id="laddu-img" src="laddu.jpg" alt="Prasad Laddu" tabindex="0">
+          <button id="prasad-btn" type="button">Offer Prasad</button>
+          <audio id="bhajan-audio" src="rec.m4a" preload="none"></audio>
+          <p id="audio-status"></p>
+        </div>
+
+        <div class="offering-card">
+          <h3>Mandir Bell</h3>
+          <img id="bell-img" src="bell.jpg" alt="Mandir Bell" tabindex="0">
+          <button id="ring-bell-btn" type="button">Ring Bell</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <a href="https://www.bageshwardham.co.in" target="_blank" rel="noopener noreferrer">
         OUR DETAILS
       </a>
     </p>
@@ -295,6 +365,5 @@
       }
     })();
   </script>
-
 </body>
-          </html>
+</html>
