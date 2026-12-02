@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamari Location | Google Maps</title>
+  <title>लोकेशन और बागेश्वर धाम मैप</title>
   <style>
     * {
       box-sizing: border-box;
@@ -18,23 +18,30 @@
       padding: 24px;
     }
 
-    .location-card {
+    .card {
       max-width: 800px;
-      margin: 0 auto;
+      margin: 0 auto 24px;
       background: #ffffff;
       border-radius: 12px;
       padding: 24px;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
+    h1, h2 {
+      margin-bottom: 10px;
+    }
+
     h1 {
       font-size: 1.6rem;
-      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
     }
 
     .address {
       color: #555;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       line-height: 1.5;
     }
 
@@ -43,13 +50,13 @@
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid #ddd;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .map-box iframe {
       display: block;
       width: 100%;
-      height: 380px;
+      height: 360px;
       border: 0;
     }
 
@@ -62,7 +69,7 @@
     .btn {
       display: inline-block;
       text-decoration: none;
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 8px;
       font-weight: bold;
       background-color: #1a73e8;
@@ -84,31 +91,31 @@
   </style>
 </head>
 <body>
-  <section class="location-card">
-    <h1>Hamari Location</h1>
+
+  <!-- मौजूदा / पहला सेक्शन -->
+  <section class="card" id="main-location">
+    <h1>मुख्य लोकेशन</h1>
     <p class="address">
-      Yahan apna poora address likhein (City, State, PIN code).
+      यहाँ अपना मौजूदा पता या विवरण रखें।
     </p>
 
-    <!-- Embedded Google Map -->
     <div class="map-box">
       <iframe
         src="https://www.google.com/maps?q=28.6139,77.2090&z=15&output=embed"
         allowfullscreen=""
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"
-        title="Google Map Location">
+        title="मुख्य लोकेशन Google Map">
       </iframe>
     </div>
 
-    <!-- Direct Google Maps Buttons -->
     <div class="btn-group">
       <a
         class="btn"
         href="https://www.google.com/maps?q=28.6139,77.2090"
         target="_blank"
         rel="noopener noreferrer">
-        Google Maps mein kholein
+        Google Maps में खोलें
       </a>
 
       <a
@@ -116,9 +123,46 @@
         href="https://www.google.com/maps/dir/?api=1&destination=28.6139,77.2090"
         target="_blank"
         rel="noopener noreferrer">
-        Directions dekhein
+        दिशा-निर्देश देखें
       </a>
     </div>
   </section>
+
+  <!-- एक्स्ट्रा सेक्शन: बागेश्वर धाम -->
+  <section class="card" id="bageshwar-dham">
+    <h2>बागेश्वर धाम लोकेशन</h2>
+    <p class="address">
+      गढा, सदना, जिला छतरपुर, मध्य प्रदेश 471105
+    </p>
+
+    <div class="map-box">
+      <iframe
+        src="https://www.google.com/maps?q=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105&output=embed"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="बागेश्वर धाम Google Map">
+      </iframe>
+    </div>
+
+    <div class="btn-group">
+      <a
+        class="btn"
+        href="https://www.google.com/maps/search/?api=1&query=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105"
+        target="_blank"
+        rel="noopener noreferrer">
+        बागेश्वर धाम Maps में खोलें
+      </a>
+
+      <a
+        class="btn btn-secondary"
+        href="https://www.google.com/maps/dir/?api=1&destination=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105"
+        target="_blank"
+        rel="noopener noreferrer">
+        दिशा-निर्देश देखें
+      </a>
+    </div>
+  </section>
+
 </body>
 </html>
