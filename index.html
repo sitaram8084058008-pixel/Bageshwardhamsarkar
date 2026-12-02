@@ -1,8 +1,4 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-  <meta name="google-site-verification" content="rr9WxTco2FeWw20Nn5KriMHjZa-qPp-J0V0wmRN6Pr4" />
-  <metआपने जो कोड भेजा था, बिना किसी एक्स्ट्रा चीज़ या बदलाव के और Online_viewer_net.html लिंक के साथ बिल्कुल वैसा ही यहाँ है:
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -387,6 +383,50 @@
         }
         if (audioCtx.state === "suspended") {
           audioCtx.resume().catch(() => {});
+        }
+
+        const now = audioCtx.currentTime;
+        [587.33, 880, 1174.66].forEach((freq, idx) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.22 / (idx + 1), now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 1.5);
+        });
+      }
+
+      function ringMandirBell() {
+        if (bellImg) {
+          bellImg.classList.remove("ringing");
+          void bellImg.offsetWidth;
+          bellImg.classList.add("ringing");
+        }
+        playBellTone();
+      }
+
+      if (bellBtn) {
+        bellBtn.addEventListener("click", ringMandirBell);
+      }
+      if (bellImg) {
+        bellImg.addEventListener("click", ringMandirBell);
+        bellImg.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            ringMandirBell();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
+
+().catch(() => {});
         }
 
         const now = audioCtx.currentTime;
