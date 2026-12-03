@@ -260,12 +260,29 @@
       display: block;
     }
 
+    /* रिस्पॉन्सिव YouTube एम्बेड */
+    .youtube-embed-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .youtube-embed-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .large-video-card p {
       font-size: 14px;
       color: #444;
       margin-top: 8px;
       font-weight: bold;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     .katha-note {
@@ -389,10 +406,24 @@
     </div>
   </section>
 
-  <!-- भजन सेक्शन -->
+  <!-- भजन सेक्शन (YouTube वीडियो एम्बेड सहित) -->
   <section class="section" id="bhajan">
     <h2>Bhajan</h2>
     <p>श्री बागेश्वर धाम के भजन एवं भक्ति संध्या से जुड़ी जानकारी यहाँ देखें।</p>
+    <div class="video-list-large">
+      <div class="large-video-card">
+        <div class="youtube-embed-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/0-_8bUZBsZE"
+            title="तेरा दरबार निराला बिन मांगे देने वाला | Tera Darbar Nirala | बागेश्वर धाम सरकार के भजन"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p>तेरा दरबार निराला बिन मांगे देने वाला | Tera Darbar Nirala | बागेश्वर धाम सरकार के भजन</p>
+      </div>
+    </div>
   </section>
 
   <!-- कथा जानकारी सेक्शन (अलग जानकारी और अलग बड़े वीडियो) -->
