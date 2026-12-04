@@ -3,8 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>लोकेशन और बागेश्वर धाम मैप</title>
+  <title>बागेश्वर धाम लोकेशन और यात्रा मार्गदर्शिका</title>
   <style>
+    :root {
+      --primary: #d9531e;
+      --primary-dark: #b33e10;
+      --accent: #1a73e8;
+      --accent-dark: #1558b0;
+      --bg: #f6f4f0;
+      --card-bg: #ffffff;
+      --text: #1f2328;
+      --muted: #57606a;
+      --border: #e5e7eb;
+      --soft-bg: #fff7ed;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,51 +25,72 @@
     }
 
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f8;
-      color: #222;
-      padding: 24px;
+      font-family: "Noto Sans Devanagari", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
     }
 
     .card {
-      max-width: 800px;
-      margin: 0 auto 24px;
-      background: #ffffff;
-      border-radius: 12px;
+      background: var(--card-bg);
+      border-radius: 14px;
       padding: 24px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      margin-bottom: 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
     }
 
-    h1, h2 {
+    .badge {
+      display: inline-block;
+      background: var(--soft-bg);
+      color: var(--primary-dark);
+      border: 1px solid #fed7aa;
+      font-size: 0.85rem;
+      font-weight: bold;
+      padding: 4px 12px;
+      border-radius: 999px;
       margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 1.6rem;
+      font-size: 1.75rem;
+      margin-bottom: 8px;
+      color: #111827;
     }
 
     h2 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .address {
-      color: #555;
+      color: var(--muted);
       margin-bottom: 18px;
-      line-height: 1.5;
+      font-size: 1rem;
     }
 
     .map-box {
       width: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
-      border: 1px solid #ddd;
+      border: 1px solid var(--border);
       margin-bottom: 18px;
     }
 
     .map-box iframe {
       display: block;
       width: 100%;
-      height: 360px;
+      height: 380px;
       border: 0;
     }
 
@@ -70,99 +104,308 @@
       display: inline-block;
       text-decoration: none;
       padding: 11px 18px;
-      border-radius: 8px;
+      border-radius: 9px;
       font-weight: bold;
-      background-color: #1a73e8;
+      font-size: 0.95rem;
+      background-color: var(--accent);
       color: #ffffff;
+      transition: background-color 0.2s ease;
     }
 
     .btn:hover {
-      background-color: #1558b0;
+      background-color: var(--accent-dark);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
     }
 
     .btn-secondary {
-      background-color: #e8eaed;
-      color: #202124;
+      background-color: #eef1f4;
+      color: #1f2328;
     }
 
     .btn-secondary:hover {
-      background-color: #dadce0;
+      background-color: #e2e6ea;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .filter-btn {
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-weight: bold;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .station-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .station-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+      background: #fafafa;
+    }
+
+    .station-name {
+      font-weight: bold;
+      font-size: 1.02rem;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .station-meta {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .station-note {
+      font-size: 0.88rem;
+      color: #374151;
+    }
+
+    .route-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .route-list li {
+      background: var(--soft-bg);
+      border-left: 4px solid var(--primary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .tip-box {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      color: #0c4a6e;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      h1 {
+        font-size: 1.4rem;
+      }
+
+      .map-box iframe {
+        height: 260px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <!-- मुख्य सेक्शन: बागेश्वर धाम मैप -->
+    <section class="card" id="bageshwar-dham">
+      <span class="badge">मध्य प्रदेश • छतरपुर</span>
+      <h1>बागेश्वर धाम लोकेशन</h1>
+      <p class="address">
+        ग्राम गढ़ा, पोस्ट गंज, तहसील राजनगर, जिला छतरपुर, मध्य प्रदेश - 471105
+      </p>
 
-  <!-- मौजूदा / पहला सेक्शन -->
-  <section class="card" id="main-location">
-    <h1>मुख्य लोकेशन</h1>
-    <p class="address">
-      यहाँ अपना मौजूदा पता या विवरण रखें।
-    </p>
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps?q=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105&output=embed"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="बागेश्वर धाम Google Map">
+        </iframe>
+      </div>
 
-    <div class="map-box">
-      <iframe
-        src="https://www.google.com/maps?q=28.6139,77.2090&z=15&output=embed"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="मुख्य लोकेशन Google Map">
-      </iframe>
-    </div>
+      <div class="btn-group">
+        <a
+          class="btn btn-primary"
+          href="https://www.google.com/maps/search/?api=1&query=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105"
+          target="_blank"
+          rel="noopener noreferrer">
+          Google Maps में खोलें
+        </a>
 
-    <div class="btn-group">
-      <a
-        class="btn"
-        href="https://www.google.com/maps?q=28.6139,77.2090"
-        target="_blank"
-        rel="noopener noreferrer">
-        Google Maps में खोलें
-      </a>
+        <a
+          class="btn btn-secondary"
+          href="https://www.google.com/maps/dir/?api=1&destination=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105"
+          target="_blank"
+          rel="noopener noreferrer">
+          दिशा-निर्देश देखें
+        </a>
+      </div>
+    </section>
 
-      <a
-        class="btn btn-secondary"
-        href="https://www.google.com/maps/dir/?api=1&destination=28.6139,77.2090"
-        target="_blank"
-        rel="noopener noreferrer">
-        दिशा-निर्देश देखें
-      </a>
-    </div>
-  </section>
+    <!-- नज़दीकी रेलवे स्टेशन और कनेक्टिविटी -->
+    <section class="card" id="nearest-stations">
+      <h2>नज़दीकी रेलवे स्टेशन और एयरपोर्ट</h2>
 
-  <!-- एक्स्ट्रा सेक्शन: बागेश्वर धाम -->
-  <section class="card" id="bageshwar-dham">
-    <h2>बागेश्वर धाम लोकेशन</h2>
-    <p class="address">
-      गढा, सदना, जिला छतरपुर, मध्य प्रदेश 471105
-    </p>
+      <div class="controls-row">
+        <input
+          type="text"
+          id="stationSearch"
+          class="search-input"
+          placeholder="स्टेशन, कोड या शहर खोजें (जैसे: खजुराहो, छतरपुर, झाँसी)..."
+          aria-label="स्टेशन खोजें"
+        />
+        <button type="button" class="filter-btn active" data-filter="all">सभी</button>
+        <button type="button" class="filter-btn" data-filter="nearest">नज़दीकी स्टेशन</button>
+        <button type="button" class="filter-btn" data-filter="junction">बड़े जंक्शन</button>
+      </div>
 
-    <div class="map-box">
-      <iframe
-        src="https://www.google.com/maps?q=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105&output=embed"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="बागेश्वर धाम Google Map">
-      </iframe>
-    </div>
+      <div class="station-grid" id="stationGrid">
+        <div class="station-item" data-category="nearest" data-keywords="खजुराहो kurj khajuraho station">
+          <div class="station-name">खजुराहो रेलवे स्टेशन (KURJ)</div>
+          <div class="station-meta">लगभग 20–35 किमी दूर</div>
+          <div class="station-note">
+            टैक्सी और ऑटो आसानी से मिलते हैं; बाहर से आने वाले यात्रियों के लिए सुविधाजनक विकल्प।
+          </div>
+        </div>
 
-    <div class="btn-group">
-      <a
-        class="btn"
-        href="https://www.google.com/maps/search/?api=1&query=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105"
-        target="_blank"
-        rel="noopener noreferrer">
-        बागेश्वर धाम Maps में खोलें
-      </a>
+        <div class="station-item" data-category="nearest" data-keywords="छतरपुर maharaja chhatrasal chhatarpur station">
+          <div class="station-name">महाराजा छत्रसाल छतरपुर स्टेशन</div>
+          <div class="station-meta">लगभग 20–35 किमी दूर</div>
+          <div class="station-note">
+            ज़िला मुख्यालय के पास; यहाँ से बस, शेयर टैक्सी और कैब से गढ़ा पहुँचा जा सकता है।
+          </div>
+        </div>
 
-      <a
-        class="btn btn-secondary"
-        href="https://www.google.com/maps/dir/?api=1&destination=Bageshwar+Dham,+Gadha,+Madhya+Pradesh+471105"
-        target="_blank"
-        rel="noopener noreferrer">
-        दिशा-निर्देश देखें
-      </a>
-    </div>
-  </section>
+        <div class="station-item" data-category="nearest" data-keywords="महोबा mahoba station">
+          <div class="station-name">महोबा रेलवे स्टेशन</div>
+          <div class="station-meta">लगभग 55–70 किमी दूर</div>
+          <div class="station-note">
+            उत्तर प्रदेश की तरफ़ से आने वालों के लिए वैकल्पिक स्टेशन; आगे सड़क मार्ग से यात्रा होती है।
+          </div>
+        </div>
 
+        <div class="station-item" data-category="junction" data-keywords="झाँसी jhansi virangana lakshmibai junction">
+          <div class="station-name">वीरांगना लक्ष्मीबाई झाँसी जंक्शन</div>
+          <div class="station-meta">लगभग 125–190 किमी दूर</div>
+          <div class="station-note">
+            देश के कई हिस्सों से सीधी ट्रेनों के लिए प्रमुख जंक्शन; यहाँ से बस या टैक्सी लें।
+          </div>
+        </div>
+
+        <div class="station-item" data-category="junction" data-keywords="सतना satna junction">
+          <div class="station-name">सतना जंक्शन</div>
+          <div class="station-meta">लगभग 140 किमी दूर</div>
+          <div class="station-note">
+            पूर्वी व मध्य भारत की कई ट्रेनों के लिए बड़ा जंक्शन; आगे सड़क मार्ग से छतरपुर/गढ़ा जा सकते हैं।
+          </div>
+        </div>
+
+        <div class="station-item" data-category="nearest" data-keywords="खजुराहो एयरपोर्ट airport hjr">
+          <div class="station-name">खजुराहो एयरपोर्ट (HJR)</div>
+          <div class="station-meta">लगभग 23–45 किमी दूर</div>
+          <div class="station-note">
+            सबसे नज़दीकी हवाई अड्डा; उड़ानों की उपलब्धता सीमित हो सकती है, इसलिए पहले शेड्यूल जाँचें।
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>सुझाव:</strong> ट्रेन के समय और उपलब्धता के लिए हमेशा IRCTC / भारतीय रेलवे पर जाँच करें, और भीड़भाड़ वाले दिनों (जैसे मंगलवार, शनिवार या विशेष आयोजनों) में टैक्सी/आवास पहले से तय रखें।
+      </div>
+    </section>
+
+    <!-- कैसे पहुँचें: ट्रेन, सड़क और हवाई मार्ग -->
+    <section class="card" id="how-to-reach">
+      <h2>बागेश्वर धाम कैसे पहुँचें</h2>
+      <ul class="route-list">
+        <li>
+          <strong>ट्रेन से:</strong> खजुराहो या छतरपुर स्टेशन उतरकर आगे टैक्सी, ऑटो या बस से ग्राम गढ़ा पहुँचें। यदि आपके शहर से सीधी ट्रेन वहाँ नहीं है, तो झाँसी या सतना जंक्शन उतरकर सड़क मार्ग अपनाएँ।
+        </li>
+        <li>
+          <strong>सड़क मार्ग से:</strong> यह छतरपुर ज़िले में खजुराहो–पन्ना मार्ग के पास ग्राम गढ़ा में स्थित है। छतरपुर, नौगांव, खजुराहो और आस-पास के शहरों से बस व निजी वाहन उपलब्ध रहते हैं।
+        </li>
+        <li>
+          <strong>हवाई मार्ग से:</strong> नज़दीकी हवाई अड्डा खजुराहो है, जहाँ से कैब या टैक्सी लेकर धाम पहुँचा जा सकता है।
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("stationSearch");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const stationItems = document.querySelectorAll(".station-item");
+
+    let activeFilter = "all";
+
+    function updateStations() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      stationItems.forEach((item) => {
+        const category = item.dataset.category;
+        const text = (item.textContent + " " + (item.dataset.keywords || "")).toLowerCase();
+
+        const matchesCategory = activeFilter === "all" || category === activeFilter;
+        const matchesSearch = !query || text.includes(query);
+
+        item.style.display = matchesCategory && matchesSearch ? "" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", updateStations);
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        updateStations();
+      });
+    });
+  </script>
 </body>
 </html>
