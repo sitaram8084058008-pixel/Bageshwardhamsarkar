@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bageshwar Dham Cancer Hospital - Balaji Sarkar Cancer Institute</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fffaf5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: linear-gradient(135deg, #e65100, #ff8f00);
+            color: white;
+            padding: 20px 10%;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        nav {
+            background-color: #bf360c;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Photo Motion Slide Section */
+        .hero-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .motion-viewport {
+            position: relative;
+            width: 100%;
+            max-height: 500px;
+            height: 420px;
+            overflow: hidden;
+            background: #1a120b;
+        }
+
+        .motion-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+
+        .motion-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .motion-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transform: scale(1);
+            animation: none;
+        }
+
+        .motion-slide.active.motion-zoom-in img {
+            animation: kenBurnsZoomIn 7s ease-in-out infinite alternate;
+        }
+
+        .motion-slide.active.motion-pan-left img {
+            transform: scale(1.14);
+            animation: kenBurnsPanLeft 7s ease-in-out infinite alternate;
+        }
+
+        .motion-slide.active.motion-zoom-out img {
+            animation: kenBurnsZoomOut 7s ease-in-out infinite alternate;
+        }
+
+        .paused .motion-slide.active img {
+            animation-play-state: paused;
+        }
+
+        @keyframes kenBurnsZoomIn {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            100% {
+                transform: scale(1.15) translate(-1.5%, -1%);
+            }
+        }
+
+        @keyframes kenBurnsPanLeft {
+            0% {
+                transform: scale(1.14) translate(2%, 0);
+            }
+            100% {
+                transform: scale(1.14) translate(-2%, -1%);
+            }
+        }
+
+        @keyframes kenBurnsZoomOut {
+            0% {
+                transform: scale(1.15) translate(-1%, 1%);
+            }
+            100% {
+                transform: scale(1.02) translate(1%, -0.5%);
+            }
+        }
+
+        .slide-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .slide-arrow:hover {
+            background: #e65100;
+        }
+
+        .slide-arrow.prev {
+            left: 14px;
+        }
+
+        .slide-arrow.next {
+            right: 14px;
+        }
+
+        .hero-caption {
+            padding: 15px;
+            background-color: #fff3e0;
+            color: #e65100;
+            font-weight: bold;
+            font-size: 1.05rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slide-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .slide-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            background: #ffcc80;
+            cursor: pointer;
+        }
+
+        .slide-dot.active {
+            background: #e65100;
+            transform: scale(1.2);
+        }
+
+        .toggle-motion-btn {
+            background: #e65100;
+            color: #fff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toggle-motion-btn:hover {
+            background: #bf360c;
+        }
+
+        /* Sections */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid #ff6f00;
+        }
+
+        .section h2 {
+            color: #d84315;
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .feature-box {
+            background: #fff8e1;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid #ffe082;
+        }
+
+        .feature-box h3 {
+            color: #e65100;
+            margin-bottom: 8px;
+            font-size: 1.15rem;
+        }
+
+        /* Quote Box */
+        .quote {
+            background-color: #fbe9e7;
+            padding: 20px;
+            border-radius: 8px;
+            font-style: italic;
+            text-align: center;
+            color: #bf360c;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #3e2723;
+            color: #d7ccc8;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .motion-viewport {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट</h1>
+        <p>Bageshwar Dham Medical &amp; Science Research Institute, Chhatarpur (M.P.)</p>
+    </header>
+
+    <nav>
+        <a href="#about">परियोजना परिचय</a>
+        <a href="#facilities">प्रमुख सुविधाएं</a>
+        <a href="#location">पता और संपर्क</a>
+    </nav>
+
+    <div class="container">
+
+        <!-- Same Photo Motion Slide Section -->
+        <div class="hero-card" id="photoSlideCard">
+            <div class="motion-viewport">
+                <div class="motion-slide motion-zoom-in active" data-caption="बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Zoom View">
+                    <img
+                        src="https://akm-img-a-in.tosshub.com/aajtak/images/story/202502/67ac508b725d0-20250212-124053777-16x9.jpg?size=948:533"
+                        alt="Bageshwar Dham Cancer Hospital 3D Design"
+                    >
+                </div>
+
+                <div class="motion-slide motion-pan-left" data-caption="बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Pan View">
+                    <img
+                        src="https://akm-img-a-in.tosshub.com/aajtak/images/story/202502/67ac508b725d0-20250212-124053777-16x9.jpg?size=948:533"
+                        alt="Bageshwar Dham Cancer Hospital 3D Design Pan"
+                    >
+                </div>
+
+                <div class="motion-slide motion-zoom-out" data-caption="बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Wide View">
+                    <img
+                        src="https://akm-img-a-in.tosshub.com/aajtak/images/story/202502/67ac508b725d0-20250212-124053777-16x9.jpg?size=948:533"
+                        alt="Bageshwar Dham Cancer Hospital 3D Design Wide"
+                    >
+                </div>
+
+                <button class="slide-arrow prev" type="button" aria-label="Previous slide">&#10094;</button>
+                <button class="slide-arrow next" type="button" aria-label="Next slide">&#10095;</button>
+            </div>
+
+            <div class="hero-caption">
+                <div id="slideCaptionText">
+                    बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Zoom View
+                </div>
+                <div class="slide-controls">
+                    <div class="slide-dots">
+                        <button class="slide-dot active" type="button" aria-label="Slide 1"></button>
+                        <button class="slide-dot" type="button" aria-label="Slide 2"></button>
+                        <button class="slide-dot" type="button" aria-label="Slide 3"></button>
+                    </div>
+                    <button class="toggle-motion-btn" type="button" id="toggleMotionBtn">Pause</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="quote">
+            "अब तक हमने अस्पतालों में मंदिर देखे हैं, लेकिन अब बागेश्वर धाम में दुनिया मंदिर के अंदर अस्पताल देखेगी — जहाँ दवा और दुआ दोनों मिलेंगी।"
+        </div>
+
+        <!-- About Section -->
+        <div class="section" id="about">
+            <h2>अस्पताल के बारे में</h2>
+            <p>
+                मध्य प्रदेश के छतरपुर जिले स्थित ग्राम गढ़ा (बागेश्वर धाम) में गरीब और जरूरतमंद कैंसर मरीजों के निशुल्क और आधुनिक उपचार के लिए <strong>बालाजी सरकार कैंसर इंस्टीट्यूट</strong> का निर्माण किया जा रहा है। लगभग 25 एकड़ भूमि पर बन रहा यह संस्थान आधुनिक चिकित्सा विज्ञान और आध्यात्मिक सेवा का अनूठा केंद्र होगा।
+            </p>
+        </div>
+
+        <!-- Facilities Section -->
+        <div class="section" id="facilities">
+            <h2>प्रमुख सुविधाएं और विशेषताएं</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>100 बेड की क्षमता</h3>
+                    <p>पहले चरण में 100 बेड (50 कैंसर उपचार और 50 जनरल मेडिसिन के लिए) और अत्याधुनिक ऑपरेशन थिएटर।</p>
+                </div>
+                <div class="feature-box">
+                    <h3>आधुनिक कैंसर इलाज</h3>
+                    <p>रेडिएशन थेरेपी, कीमोथेरेपी, डायग्नोस्टिक सेंटर और विशेषज्ञ डॉक्टरों की टीम।</p>
+                </div>
+                <div class="feature-box">
+                    <h3>धर्मशाला और सात्विक भोजन</h3>
+                    <p>मरीजों के परिजनों के ठहरने के लिए विशाल धर्मशाला और शुद्ध सात्विक भोजन की व्यवस्था।</p>
+                </div>
+                <div class="feature-box">
+                    <h3>रिसर्च सेंटर</h3>
+                    <p>भविष्य में मेडिकल कॉलेज और कैंसर अनुसंधान केंद्र का भी विस्तार किया जाएगा।</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Location Section -->
+        <div class="section" id="location">
+            <h2>पता और पहुँचने का मार्ग</h2>
+            <p><strong>स्थान:</strong> ग्राम गढ़ा, पोस्ट गंज, जिला छतरपुर, मध्य प्रदेश - 471105</p>
+            <p><strong>नजदीकी रेलवे स्टेशन:</strong> छतरपुर (MCSC) एवं खजुराहो (KURJ)</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 बागेश्वर धाम जनसेवा एवं चिकित्सा संकल्प | ग्राम गढ़ा, छतरपुर (म.प्र.)</p>
+    </footer>
+
+    <script>
+        (function () {
+            const card = document.getElementById("photoSlideCard");
+            const slides = Array.from(card.querySelectorAll(".motion-slide"));
+            const dots = Array.from(card.querySelectorAll(".slide-dot"));
+            const prevBtn = card.querySelector(".prev");
+            const nextBtn = card.querySelector(".next");
+            const captionEl = document.getElementById("slideCaptionText");
+            const toggleBtn = document.getElementById("toggleMotionBtn");
+
+            let current = 0;
+            let isPlaying = true;
+            let timer = null;
+
+            function goToSlide(index) {
+                current = (index + slides.length) % slides.length;
+                slides.forEach((slide, idx) => {
+                    slide.classList.toggle("active", idx === current);
+                });
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle("active", idx === current);
+                });
+                captionEl.textContent = slides[current].getAttribute("data-caption") || "";
+            }
+
+            function startTimer() {
+                stopTimer();
+                if (!isPlaying) return;
+                timer = setInterval(() => goToSlide(current + 1), 5000);
+            }
+
+            function stopTimer() {
+                if (timer) clearInterval(timer);
+            }
+
+            prevBtn.addEventListener("click", () => {
+                goToSlide(current - 1);
+                startTimer();
+            });
+
+            nextBtn.addEventListener("click", () => {
+                goToSlide(current + 1);
+                startTimer();
+            });
+
+            dots.forEach((dot, idx) => {
+                dot.addEventListener("click", () => {
+                    goToSlide(idx);
+                    startTimer();
+                });
+            });
+
+            toggleBtn.addEventListener("click", () => {
+                isPlaying = !isPlaying;
+                card.classList.toggle("paused", !isPlaying);
+                toggleBtn.textContent = isPlaying ? "Pause" : "Play";
+                if (isPlaying) {
+                    startTimer();
+                } else {
+                    stopTimer();
+                }
+            });
+
+            startTimer();
+        })();
+    </script>
+
+</body>
+</html>
