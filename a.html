@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>अन्नपूर्णा भंडारा — निःशुल्क सात्विक भोजन सेवा</title>
+  <style>
+    :root {
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --accent: #ea580c;
+      --bg: #fffaf5;
+      --surface: #ffffff;
+      --surface-alt: #fff7ed;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #fed7aa;
+      --shadow: 0 10px 25px -5px rgba(154, 52, 18, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+      --radius: 14px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* नेविगेशन बार */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* मुख्य कंटेनर */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+
+    /* हीरो सेक्शन */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.3;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #ffedd5;
+    }
+
+    /* स्लाइड-आउट / स्लाइड-इन कैरोसेल (बिना डॉट इंडिकेटर के) */
+    .slideshow {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #1c1917;
+    }
+
+    .slides-viewport {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .slides-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-bar {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slide-caption {
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .slide-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn,
+    .toggle-btn {
+      background: var(--surface);
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover,
+    .toggle-btn:hover {
+      background: #ffedd5;
+    }
+
+    /* सेक्शन */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      margin-bottom: 18px;
+    }
+
+    .section-header h2 {
+      font-size: 1.5rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-panel p + p {
+      margin-top: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 22px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .slides-viewport {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#">अन्नपूर्णा भंडारा सेवा</a>
+      <nav class="nav-links" aria-label="मुख्य नेविगेशन">
+        <a href="#about">परिचय</a>
+        <a href="#sewa">सेवा और थाली</a>
+        <a href="#timings">समय और नियम</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="about">
+      <div>
+        <span class="badge">निःशुल्क सात्विक भोजन सेवा</span>
+        <h1>अन्नपूर्णा भंडारा — शुद्ध और सात्विक रसोई</h1>
+        <p>
+          उपचार के लिए आने वाले मरीज़ों, उनके परिजनों और श्रद्धालुओं के लिए स्वच्छ,
+          गरमा-गरम और सात्विक भोजन की व्यवस्थित सुविधा।
+        </p>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="#sewa">सेवा विवरण देखें</a>
+          <a class="btn btn-secondary" href="#timings">समय और नियम</a>
+        </div>
+      </div>
+
+      <!-- स्लाइड-आउट / स्लाइड-इन कैरोसेल -->
+      <div class="slideshow" id="bhandaraSlideshow" aria-label="अन्नपूर्णा भंडारा फ़ोटो स्लाइड">
+        <div class="slides-viewport">
+          <div class="slides-track" id="bhandaraTrack">
+            <div class="slide" data-caption="स्लाइड 1: शुद्ध और स्वच्छ भंडारा रसोई व्यवस्था">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRFjzTXncuBnQ-6wLu1iXI-e_z_iUE0sfxaTfketpMpXy6dtg6-K7_Q4M6sSo9CyBpJJtnPrtbjwRo_4fs"
+                alt="भंडारा रसोई में भोजन तैयार करते स्वयंसेवक"
+              />
+            </div>
+
+            <div class="slide" data-caption="स्लाइड 2: सात्विक थाली और पौष्टिक भोजन परोसने की सेवा">
+              <img
+                src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRgzs_e5hjeUEMTYvABpNBtAHSuBi1UFO7Xv_gQ07JNZUlLxSdkW4hdmYkolIoQ9VwuNCanDWvXtBwrwok"
+                alt="पारंपरिक सात्विक भोजन थाली"
+              />
+            </div>
+
+            <div class="slide" data-caption="स्लाइड 3: मरीज़ों और परिजनों के लिए नियमित भोजन सेवा">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRFjzTXncuBnQ-6wLu1iXI-e_z_iUE0sfxaTfketpMpXy6dtg6-K7_Q4M6sSo9CyBpJJtnPrtbjwRo_4fs"
+                alt="भंडारा भोजन वितरण दृश्य"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-bar">
+          <span class="slide-caption" id="bhandaraCaption">स्लाइड 1: शुद्ध और स्वच्छ भंडारा रसोई व्यवस्था</span>
+          <div class="slide-actions">
+            <button class="icon-btn" type="button" id="prevSlide" aria-label="पिछली स्लाइड">&#10094;</button>
+            <button class="icon-btn" type="button" id="nextSlide" aria-label="अगली स्लाइड">&#10095;</button>
+            <button class="toggle-btn" type="button" id="togglePlay">रोकें</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sewa">
+      <div class="section-header">
+        <h2>भंडारा सेवा की मुख्य बातें</h2>
+        <p>मरीज़ों और उनके परिजनों की सुविधा के लिए प्रमुख व्यवस्थाएँ।</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>सात्विक और स्वच्छ भोजन</h3>
+          <p>नियमित सफ़ाई और गुणवत्ता के साथ तैयार किया गया शुद्ध शाकाहारी भोजन।</p>
+        </article>
+        <article class="card">
+          <h3>मरीज़ और परिजन सहायता</h3>
+          <p>उपचार के दौरान साथ आए परिजनों के लिए भोजन की सरल और निःशुल्क उपलब्धता।</p>
+        </article>
+        <article class="card">
+          <h3>व्यवस्थित पंक्ति</h3>
+          <p>भीड़ और असुविधा से बचने के लिए शांत और सुव्यवस्थित भोजन वितरण।</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="timings">
+      <div class="section-header">
+        <h2>समय और दिशानिर्देश</h2>
+        <p>भंडारा क्षेत्र में प्रवेश से पहले इन नियमों का पालन करें।</p>
+      </div>
+      <div class="info-panel">
+        <p><strong>भोजन समय:</strong> दोपहर और रात्रि के निर्धारित समय पर सेवा उपलब्ध (अपने केंद्र के अनुसार समय अपडेट करें)।</p>
+        <p><strong>मर्यादा:</strong> अन्न का सम्मान करें, भोजन व्यर्थ न करें और कचरा निर्धारित स्थान पर ही डालें।</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>अन्नपूर्णा भंडारा सेवा — मानक स्टैटिक वेब पेज टेम्पलेट</p>
+  </footer>
+
+  <script>
+    (function () {
+      const box = document.getElementById("bhandaraSlideshow");
+      if (!box) return;
+
+      const track = document.getElementById("bhandaraTrack");
+      const slides = Array.from(track.querySelectorAll(".slide"));
+      const caption = document.getElementById("bhandaraCaption");
+      const prevBtn = document.getElementById("prevSlide");
+      const nextBtn = document.getElementById("nextSlide");
+      const playBtn = document.getElementById("togglePlay");
+
+      let idx = 0;
+      let playing = true;
+      let timer = null;
+
+      function render(i) {
+        idx = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${idx * 100}%)`;
+        caption.textContent = slides[idx].getAttribute("data-caption") || "";
+      }
+
+      function start() {
+        stop();
+        if (!playing) return;
+        timer = setInterval(() => render(idx + 1), 4000);
+      }
+
+      function stop() {
+        if (timer) clearInterval(timer);
+      }
+
+      prevBtn.addEventListener("click", () => {
+        render(idx - 1);
+        start();
+      });
+
+      nextBtn.addEventListener("click", () => {
+        render(idx + 1);
+        start();
+      });
+
+      playBtn.addEventListener("click", () => {
+        playing = !playing;
+        playBtn.textContent = playing ? "रोकें" : "चलाएं";
+        playing ? start() : stop();
+      });
+
+      start();
+    })();
+  </script>
+</body>
+</html>
