@@ -28,7 +28,6 @@
       line-height: 1.6;
     }
 
-    /* नेविगेशन मेन्यू */
     .navbar {
       background-color: #ff6600;
       display: flex;
@@ -85,7 +84,6 @@
       background-color: #cc5200;
     }
 
-    /* ऑटोमैटिक फोटो स्लाइडशो */
     .slideshow-container {
       max-width: 900px;
       margin: 20px auto;
@@ -120,7 +118,6 @@
       to { opacity: 1; }
     }
 
-    /* सामान्य सेक्शन स्टाइल */
     .section {
       max-width: 1000px;
       margin: 25px auto;
@@ -138,7 +135,6 @@
       display: inline-block;
     }
 
-    /* इंटरैक्टिव पूजा (घंटी और लड्डू भोग) सेक्शन */
     .pooja-box {
       display: flex;
       flex-direction: column;
@@ -191,7 +187,6 @@
       font-size: 14px;
     }
 
-    /* घंटी हिलने का एनिमेशन */
     @keyframes ringBell {
       0% { transform: rotate(0deg); }
       20% { transform: rotate(22deg); }
@@ -205,7 +200,6 @@
       animation: ringBell 0.7s ease-in-out;
     }
 
-    /* भोग वाली मुख्य फोटो (wp15648808.jpg) */
     .bhog-target-frame {
       position: relative;
       margin-top: 15px;
@@ -225,7 +219,6 @@
       box-shadow: 0 6px 15px rgba(0,0,0,0.25);
     }
 
-    /* उड़ता हुआ लड्डू (भोग एनिमेशन) */
     #flying-laddu {
       position: fixed;
       width: 65px;
@@ -248,7 +241,6 @@
       min-height: 24px;
     }
 
-    /* बड़ा वीडियो लेआउट */
     .video-list-large {
       display: flex;
       flex-direction: column;
@@ -256,7 +248,6 @@
       margin-top: 15px;
     }
 
-    /* साइड-बाय-साइड वीडियो ग्रिड */
     .video-grid-side {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -283,7 +274,6 @@
       display: block;
     }
 
-    /* रिस्पॉन्सिव YouTube एम्बेड */
     .youtube-embed-wrapper {
       position: relative;
       width: 100%;
@@ -313,7 +303,6 @@
       color: #333;
     }
 
-    /* फुटर */
     footer {
       background-color: #2b1d14;
       color: #fff;
@@ -363,10 +352,9 @@
 </head>
 <body>
 
-  <!-- उड़ते हुए लड्डू के लिए इमेज -->
   <img id="flying-laddu" src="sweets.jpg" alt="Flying Laddu">
+  <audio id="bhog-audio" src="audio.mp3" preload="auto"></audio>
 
-  <!-- नेविगेशन मेन्यू -->
   <nav class="navbar" id="home">
     <a href="#home" class="logo">
       <img src="https://bageshwardham.co.in/uploads/1758893251205-177902379.png" alt="बागेश्वर धाम सरकार लोगो">
@@ -386,7 +374,6 @@
     </ul>
   </nav>
 
-  <!-- मेन्यू के ठीक नीचे ऑटोमैटिक फोटो स्लाइडशो -->
   <div class="slideshow-container">
     <div class="slide"><img src="wp15648808.jpg" alt="WP Image"></div>
     <div class="slide"><img src="Bageshwar dham sarkar.jpg" alt="Bageshwar Dham Sarkar"></div>
@@ -408,25 +395,21 @@
     </div>
   </section>
 
-  <!-- घंटी और लड्डू भोग सेक्शन -->
   <section class="section">
     <h2>श्री बालाजी दर्शन एवं भोग</h2>
     <div class="pooja-box">
       <div class="pooja-top-row">
-        <!-- घंटी बटन -->
         <div class="clickable-item" onclick="bajaoGhanti()">
           <img id="ghanti-img" src="Ghanti.jpg" alt="Ghanti">
           <span>🔔 घंटी बजाएं (क्लिक करें)</span>
         </div>
 
-        <!-- लड्डू बटन -->
         <div class="clickable-item" onclick="bhogLagao()">
           <img id="laddu-btn" src="sweets.jpg" alt="Laddu">
           <span>🍬 लड्डू भोग लगाएं (क्लिक करें)</span>
         </div>
       </div>
 
-      <!-- भोग वाली तस्वीर (wp15648808.jpg) -->
       <div class="bhog-target-frame">
         <img id="bhog-target-img" src="wp15648808.jpg" alt="Bhog Target Image">
       </div>
@@ -435,7 +418,6 @@
     </div>
   </section>
 
-  <!-- दरबार वीडियो सेक्शन -->
   <section class="section" id="darbar-video">
     <h2>Darbar Video</h2>
     <div class="video-grid-side">
@@ -443,12 +425,13 @@
         <video controls src="Record_2026-09-29-09-55-36.mp4"></video>
         <p>Record_2026-09-29-09-55-36.mp4</p>
       </div>
-    
+      <div class="large-video-card">
+        <video controls src="Record_2026-09-29-10-25-35.mp4"></video>
+        <p>Record_2026-09-29-10-25-35.mp4</p>
       </div>
     </div>
   </section>
 
-  <!-- भजन सेक्शन (YouTube वीडियो साइड-बाय-साइड) -->
   <section class="section" id="bhajan">
     <h2>Bhajan</h2>
     <p>श्री बागेश्वर धाम के भजन एवं भक्ति संध्या से जुड़ी जानकारी यहाँ देखें।</p>
@@ -463,15 +446,23 @@
             allowfullscreen>
           </iframe>
         </div>
-          <div class="large-video-card">
-        <video controls src="Record_2026-09-29-10-25-35.mp4"></video>
-        <p>Record_2026-09-29-10-25-35.mp4</p>
-       
-      
+        <p>तेरा दरबार निराला बिन मांगे देने वाला | Tera Darbar Nirala | बागेश्वर धाम सरकार के भजन</p>
+      </div>
+      <div class="large-video-card">
+        <div class="youtube-embed-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/nNdZmn80oZ8"
+            title="कर लो प्रभु से प्यार | Kar Lo Prabhu Se Pyar | Bageshwar Dham Sarkar | Bhajan | Latest Bhajan"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <p>कर लो प्रभु से प्यार | Kar Lo Prabhu Se Pyar | Bageshwar Dham Sarkar | Bhajan | Latest Bhajan</p>
+      </div>
     </div>
   </section>
 
-  <!-- कथा जानकारी सेक्शन (अलग जानकारी और अलग बड़े वीडियो) -->
   <section class="section" id="katha-info">
     <h2>Katha Information</h2>
     <p class="katha-note">
@@ -490,18 +481,13 @@
     </div>
   </section>
 
-  <!-- फुटर -->
   <footer>
     <h3>बागेश्वर धाम सरकार</h3>
     <p>वेबसाइट: <a href="https://bageshwardham.co.in/" target="_blank" rel="noopener noreferrer">bageshwardham.co.in</a></p>
     <p>ईमेल: <a href="mailto:info@bageshwardham.co.in">info@bageshwardham.co.in</a></p>
   </footer>
 
-  <!-- External Audio URL embed (screen par koi video/player box nahi dikhega) -->
-  <audio id="bhog-sound" src="https://example.com/YOUR_AUDIO_URL.mp3" preload="auto"></audio>
-
   <script>
-    // 1. ऑटोमैटिक स्लाइडशो
     let slideIndex = 0;
     showSlides();
 
@@ -518,7 +504,6 @@
       setTimeout(showSlides, 3000);
     }
 
-    // 2. घंटी बजाने का फंक्शन
     function bajaoGhanti() {
       const ghanti = document.getElementById("ghanti-img");
       ghanti.classList.remove("ringing");
@@ -547,19 +532,16 @@
       });
     }
 
-    // 3. लड्डू को wp15648808.jpg वाली फोटो तक ले जाने का एनिमेशन + साउंड
     function bhogLagao() {
       const ladduBtn = document.getElementById("laddu-btn");
       const targetImg = document.getElementById("bhog-target-img");
       const flyingLaddu = document.getElementById("flying-laddu");
       const msg = document.getElementById("bhog-msg");
-      const bhogSound = document.getElementById("bhog-sound");
+      const bhogAudio = document.getElementById("bhog-audio");
 
-      if (bhogSound) {
-        bhogSound.currentTime = 0;
-        bhogSound.play().catch((err) => {
-          console.log("Audio play error:", err);
-        });
+      if (bhogAudio) {
+        bhogAudio.currentTime = 0;
+        bhogAudio.play().catch(() => {});
       }
 
       const startRect = ladduBtn.getBoundingClientRect();
