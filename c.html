@@ -85,7 +85,7 @@
             position: absolute;
             inset: 0;
             opacity: 0;
-            transition: opacity 0.6s ease;
+            transition: opacity 0.8s ease;
             pointer-events: none;
         }
 
@@ -116,10 +116,6 @@
             animation: kenBurnsZoomOut 7s ease-in-out infinite alternate;
         }
 
-        .paused .motion-slide.active img {
-            animation-play-state: paused;
-        }
-
         @keyframes kenBurnsZoomIn {
             0% {
                 transform: scale(1) translate(0, 0);
@@ -147,86 +143,12 @@
             }
         }
 
-        .slide-arrow {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            z-index: 3;
-            background: rgba(0, 0, 0, 0.55);
-            color: #fff;
-            border: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: background 0.2s ease;
-        }
-
-        .slide-arrow:hover {
-            background: #e65100;
-        }
-
-        .slide-arrow.prev {
-            left: 14px;
-        }
-
-        .slide-arrow.next {
-            right: 14px;
-        }
-
         .hero-caption {
             padding: 15px;
             background-color: #fff3e0;
             color: #e65100;
             font-weight: bold;
             font-size: 1.05rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .slide-controls {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .slide-dots {
-            display: flex;
-            gap: 8px;
-        }
-
-        .slide-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            border: none;
-            background: #ffcc80;
-            cursor: pointer;
-        }
-
-        .slide-dot.active {
-            background: #e65100;
-            transform: scale(1.2);
-        }
-
-        .toggle-motion-btn {
-            background: #e65100;
-            color: #fff;
-            border: none;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .toggle-motion-btn:hover {
-            background: #bf360c;
         }
 
         /* Sections */
@@ -310,7 +232,7 @@
 
     <div class="container">
 
-        <!-- Same Photo Motion Slide Section -->
+        <!-- Automatic Photo Motion Slide Section -->
         <div class="hero-card" id="photoSlideCard">
             <div class="motion-viewport">
                 <div class="motion-slide motion-zoom-in active" data-caption="बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Zoom View">
@@ -333,22 +255,11 @@
                         alt="Bageshwar Dham Cancer Hospital 3D Design Wide"
                     >
                 </div>
-
-                <button class="slide-arrow prev" type="button" aria-label="Previous slide">&#10094;</button>
-                <button class="slide-arrow next" type="button" aria-label="Next slide">&#10095;</button>
             </div>
 
             <div class="hero-caption">
                 <div id="slideCaptionText">
                     बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Zoom View
-                </div>
-                <div class="slide-controls">
-                    <div class="slide-dots">
-                        <button class="slide-dot active" type="button" aria-label="Slide 1"></button>
-                        <button class="slide-dot" type="button" aria-label="Slide 2"></button>
-                        <button class="slide-dot" type="button" aria-label="Slide 3"></button>
-                    </div>
-                    <button class="toggle-motion-btn" type="button" id="toggleMotionBtn">Pause</button>
                 </div>
             </div>
         </div>
@@ -405,66 +316,21 @@
         (function () {
             const card = document.getElementById("photoSlideCard");
             const slides = Array.from(card.querySelectorAll(".motion-slide"));
-            const dots = Array.from(card.querySelectorAll(".slide-dot"));
-            const prevBtn = card.querySelector(".prev");
-            const nextBtn = card.querySelector(".next");
             const captionEl = document.getElementById("slideCaptionText");
-            const toggleBtn = document.getElementById("toggleMotionBtn");
 
             let current = 0;
-            let isPlaying = true;
-            let timer = null;
 
             function goToSlide(index) {
                 current = (index + slides.length) % slides.length;
                 slides.forEach((slide, idx) => {
                     slide.classList.toggle("active", idx === current);
                 });
-                dots.forEach((dot, idx) => {
-                    dot.classList.toggle("active", idx === current);
-                });
                 captionEl.textContent = slides[current].getAttribute("data-caption") || "";
             }
 
-            function startTimer() {
-                stopTimer();
-                if (!isPlaying) return;
-                timer = setInterval(() => goToSlide(current + 1), 5000);
-            }
-
-            function stopTimer() {
-                if (timer) clearInterval(timer);
-            }
-
-            prevBtn.addEventListener("click", () => {
-                goToSlide(current - 1);
-                startTimer();
-            });
-
-            nextBtn.addEventListener("click", () => {
+            setInterval(() => {
                 goToSlide(current + 1);
-                startTimer();
-            });
-
-            dots.forEach((dot, idx) => {
-                dot.addEventListener("click", () => {
-                    goToSlide(idx);
-                    startTimer();
-                });
-            });
-
-            toggleBtn.addEventListener("click", () => {
-                isPlaying = !isPlaying;
-                card.classList.toggle("paused", !isPlaying);
-                toggleBtn.textContent = isPlaying ? "Pause" : "Play";
-                if (isPlaying) {
-                    startTimer();
-                } else {
-                    stopTimer();
-                }
-            });
-
-            startTimer();
+            }, 5000);
         })();
     </script>
 
