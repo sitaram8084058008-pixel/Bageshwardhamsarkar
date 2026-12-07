@@ -64,99 +64,103 @@
             padding: 0 20px;
         }
 
-        .hero-card {
-            background: white;
-            border-radius: 14px;
-            overflow: hidden;
-            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
-            margin-bottom: 30px;
-            text-align: center;
-            border: 1px solid #ffe0b2;
-        }
-
-        .video-viewport {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            max-height: 500px;
-            overflow: hidden;
-            background: #1a120b;
-        }
-
-        .video-viewport iframe {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-        }
-
-        .hero-caption {
-            padding: 15px;
-            background-color: #fff3e0;
-            color: #e65100;
-            font-weight: bold;
-            font-size: 1.05rem;
-        }
-
-        /* Designer Slanted Photo Gallery */
-        .designer-gallery-section {
+        /* Centered Coverflow / Carousel Section */
+        .coverflow-section {
             background: linear-gradient(145deg, #fff8ee, #ffe8cc);
-            padding: 34px 24px;
+            padding: 32px 20px;
             border-radius: 16px;
             box-shadow: 0 8px 24px rgba(191, 54, 12, 0.08);
             margin-bottom: 30px;
             text-align: center;
             border: 1px solid #ffcc80;
+            overflow: hidden;
         }
 
-        .designer-gallery-section h2 {
+        .coverflow-section h2 {
             color: #bf360c;
-            margin-bottom: 28px;
+            margin-bottom: 22px;
             font-size: 1.5rem;
         }
 
-        .slanted-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 28px;
-            padding: 10px 8px;
+        .coverflow-stage {
+            position: relative;
+            height: 310px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1000px;
         }
 
-        .slanted-card {
+        .coverflow-item {
+            position: absolute;
+            width: 340px;
+            max-width: 82%;
             background: #ffffff;
             padding: 10px 10px 14px;
             border-radius: 14px;
             border: 2px solid #ff9800;
-            box-shadow: 0 12px 24px rgba(62, 39, 35, 0.14);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 14px 28px rgba(62, 39, 35, 0.18);
+            transition: transform 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease;
+            cursor: pointer;
+            user-select: none;
         }
 
-        .slanted-card:nth-child(odd) {
-            transform: rotate(-2.5deg);
-        }
-
-        .slanted-card:nth-child(even) {
-            transform: rotate(2.5deg);
-        }
-
-        .slanted-card:hover {
-            transform: rotate(0deg) translateY(-4px);
-            box-shadow: 0 18px 32px rgba(62, 39, 35, 0.22);
-        }
-
-        .slanted-card img {
+        .coverflow-item img {
             width: 100%;
-            height: 210px;
+            height: 215px;
             object-fit: cover;
             border-radius: 10px;
             display: block;
             margin-bottom: 10px;
         }
 
-        .slanted-caption {
+        .coverflow-caption {
             font-weight: 600;
             color: #d84315;
             font-size: 0.95rem;
+        }
+
+        .coverflow-controls {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .cf-btn {
+            background: #e65100;
+            color: #fff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(230, 81, 0, 0.25);
+        }
+
+        .cf-btn:hover {
+            background: #bf360c;
+        }
+
+        .cf-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .cf-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            background: #ffcc80;
+            cursor: pointer;
+        }
+
+        .cf-dot.active {
+            background: #e65100;
+            transform: scale(1.2);
         }
 
         .section {
@@ -215,16 +219,16 @@
         }
 
         @media (max-width: 640px) {
-            .video-viewport {
-                min-height: 240px;
+            .coverflow-stage {
+                height: 270px;
             }
 
-            .slanted-card:nth-child(odd) {
-                transform: rotate(-1.5deg);
+            .coverflow-item {
+                width: 260px;
             }
 
-            .slanted-card:nth-child(even) {
-                transform: rotate(1.5deg);
+            .coverflow-item img {
+                height: 165px;
             }
         }
     </style>
@@ -245,42 +249,33 @@
 
     <div class="container">
 
-        <!-- First Video Section -->
-        <div class="hero-card" id="videoCard">
-            <div class="video-viewport">
-                <iframe
-                    src="https://www.youtube.com/embed/lLAuBDttrqw"
-                    title="A state-of-the-art cancer hospital in Bageshwar Dham, Madhya Pradesh"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                ></iframe>
-            </div>
-
-            <div class="hero-caption">
-                बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में प्रस्तावित कैंसर अस्पताल — वीडियो परिचय
-            </div>
-        </div>
-
-        <!-- Designer Slanted Photo Gallery (Cancer Hospital Bhoomi Poojan) -->
-        <div class="designer-gallery-section" id="bhoomi-pojan">
+        <!-- Centered Carousel / Coverflow Gallery -->
+        <div class="coverflow-section" id="bhoomi-pojan">
             <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
-            <div class="slanted-grid">
-                <div class="slanted-card">
-                    <img src="YOUR_PHOTO_URL_1" alt="Cancer hospital bhoomi pojan photo 1">
-                    <p class="slanted-caption">भूमि पूजन झलक — 1</p>
+
+            <div class="coverflow-stage" id="coverflowStage">
+                <div class="coverflow-item" data-index="0">
+                    <img src="YOUR_PHOTO_URL_1" alt="Bhoomi pojan photo 1">
+                    <p class="coverflow-caption">भूमि पूजन झलक — 1</p>
                 </div>
-                <div class="slanted-card">
-                    <img src="YOUR_PHOTO_URL_2" alt="Cancer hospital bhoomi pojan photo 2">
-                    <p class="slanted-caption">भूमि पूजन झलक — 2</p>
+                <div class="coverflow-item" data-index="1">
+                    <img src="YOUR_PHOTO_URL_2" alt="Bhoomi pojan photo 2">
+                    <p class="coverflow-caption">भूमि पूजन झलक — 2</p>
                 </div>
-                <div class="slanted-card">
-                    <img src="YOUR_PHOTO_URL_3" alt="Cancer hospital bhoomi pojan photo 3">
-                    <p class="slanted-caption">भूमि पूजन झलक — 3</p>
+                <div class="coverflow-item" data-index="2">
+                    <img src="YOUR_PHOTO_URL_3" alt="Bhoomi pojan photo 3">
+                    <p class="coverflow-caption">भूमि पूजन झलक — 3</p>
                 </div>
-                <div class="slanted-card">
-                    <img src="YOUR_PHOTO_URL_4" alt="Cancer hospital bhoomi pojan photo 4">
-                    <p class="slanted-caption">भूमि पूजन झलक — 4</p>
+                <div class="coverflow-item" data-index="3">
+                    <img src="YOUR_PHOTO_URL_4" alt="Bhoomi pojan photo 4">
+                    <p class="coverflow-caption">भूमि पूजन झलक — 4</p>
                 </div>
+            </div>
+
+            <div class="coverflow-controls">
+                <button type="button" class="cf-btn" id="prevBtn" aria-label="पिछली फ़ोटो">&#8249;</button>
+                <div class="cf-dots" id="cfDots"></div>
+                <button type="button" class="cf-btn" id="nextBtn" aria-label="अगली फ़ोटो">&#8250;</button>
             </div>
         </div>
 
@@ -319,22 +314,6 @@
             </div>
         </div>
 
-        <!-- Second Video Section (3D Video) -->
-        <div class="hero-card" id="secondVideoCard">
-            <div class="video-viewport">
-                <iframe
-                    src="https://www.youtube.com/embed/HxRQ8rfdYjQ"
-                    title="बागेश्वर धाम पर बनने वाले कैंसर अस्पताल का 3D वीडियो आया"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen
-                ></iframe>
-            </div>
-
-            <div class="hero-caption">
-                बागेश्वर धाम कैंसर अस्पताल — 3D वीडियो झलक
-            </div>
-        </div>
-
         <!-- Location Section -->
         <div class="section" id="location">
             <h2>पता और पहुँचने का मार्ग</h2>
@@ -347,6 +326,81 @@
     <footer>
         <p>© 2026 बागेश्वर धाम जनसेवा एवं चिकित्सा संकल्प | ग्राम गढ़ा, छतरपुर (म.प्र.)</p>
     </footer>
+
+    <script>
+        const items = Array.from(document.querySelectorAll('.coverflow-item'));
+        const dotsContainer = document.getElementById('cfDots');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let activeIndex = 0;
+
+        items.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'cf-dot' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `फ़ोटो ${idx + 1}`);
+            dot.addEventListener('click', () => {
+                activeIndex = idx;
+                updateCoverflow();
+            });
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(document.querySelectorAll('.cf-dot'));
+
+        function updateCoverflow() {
+            const total = items.length;
+            const isMobile = window.innerWidth <= 640;
+            const sideOffset = isMobile ? 125 : 210;
+
+            items.forEach((item, idx) => {
+                let offset = idx - activeIndex;
+                if (offset > total / 2) offset -= total;
+                if (offset < -total / 2) offset += total;
+
+                if (offset === 0) {
+                    item.style.transform = 'translateX(0) scale(1) rotateY(0deg)';
+                    item.style.opacity = '1';
+                    item.style.zIndex = '5';
+                } else if (Math.abs(offset) === 1) {
+                    const dir = offset > 0 ? 1 : -1;
+                    const tilt = dir * (isMobile ? 10 : 16);
+                    item.style.transform = `translateX(${dir * sideOffset}px) scale(0.82) rotateY(${-tilt}deg)`;
+                    item.style.opacity = '0.78';
+                    item.style.zIndex = '3';
+                } else {
+                    const dir = offset > 0 ? 1 : -1;
+                    item.style.transform = `translateX(${dir * sideOffset * 1.45}px) scale(0.68)`;
+                    item.style.opacity = '0';
+                    item.style.zIndex = '1';
+                }
+            });
+
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === activeIndex);
+            });
+        }
+
+        items.forEach((item, idx) => {
+            item.addEventListener('click', () => {
+                activeIndex = idx;
+                updateCoverflow();
+            });
+        });
+
+        prevBtn.addEventListener('click', () => {
+            activeIndex = (activeIndex - 1 + items.length) % items.length;
+            updateCoverflow();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            activeIndex = (activeIndex + 1) % items.length;
+            updateCoverflow();
+        });
+
+        window.addEventListener('resize', updateCoverflow);
+        updateCoverflow();
+    </script>
 
 </body>
 </html>
