@@ -18,7 +18,6 @@
             line-height: 1.6;
         }
 
-        /* Header / Navbar */
         header {
             background: linear-gradient(135deg, #e65100, #ff8f00);
             color: white;
@@ -59,21 +58,20 @@
             text-decoration: underline;
         }
 
-        /* Container */
         .container {
             max-width: 1000px;
             margin: 30px auto;
             padding: 0 20px;
         }
 
-        /* Hero Video Card Section */
         .hero-card {
             background: white;
-            border-radius: 12px;
+            border-radius: 14px;
             overflow: hidden;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
             margin-bottom: 30px;
             text-align: center;
+            border: 1px solid #ffe0b2;
         }
 
         .video-viewport {
@@ -100,7 +98,54 @@
             font-size: 1.05rem;
         }
 
-        /* Sections */
+        /* Designer Slanted Photo Frame */
+        .designer-photo-section {
+            background: linear-gradient(145deg, #fff8ee, #ffe8cc);
+            padding: 32px 24px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(191, 54, 12, 0.08);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid #ffcc80;
+        }
+
+        .designer-photo-section h2 {
+            color: #bf360c;
+            margin-bottom: 22px;
+            font-size: 1.45rem;
+        }
+
+        .slanted-photo-frame {
+            max-width: 720px;
+            margin: 0 auto 18px;
+            padding: 10px;
+            background: #ffffff;
+            border-radius: 14px;
+            transform: rotate(-2.5deg);
+            box-shadow: 0 14px 28px rgba(62, 39, 35, 0.16);
+            border: 2px solid #ff9800;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .slanted-photo-frame:hover {
+            transform: rotate(0deg) scale(1.01);
+            box-shadow: 0 18px 34px rgba(62, 39, 35, 0.22);
+        }
+
+        .slanted-photo-frame img {
+            width: 100%;
+            max-height: 440px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .photo-caption {
+            font-weight: 600;
+            color: #d84315;
+            font-size: 1rem;
+        }
+
         .section {
             background: white;
             padding: 25px;
@@ -116,7 +161,6 @@
             font-size: 1.5rem;
         }
 
-        /* Features Grid */
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -137,7 +181,6 @@
             font-size: 1.15rem;
         }
 
-        /* Quote Box */
         .quote {
             background-color: #fbe9e7;
             padding: 20px;
@@ -149,7 +192,6 @@
             margin-bottom: 25px;
         }
 
-        /* Footer */
         footer {
             background-color: #3e2723;
             color: #d7ccc8;
@@ -163,6 +205,10 @@
             .video-viewport {
                 min-height: 240px;
             }
+
+            .slanted-photo-frame {
+                transform: rotate(-1.5deg);
+            }
         }
     </style>
 </head>
@@ -175,13 +221,14 @@
 
     <nav>
         <a href="#about">परियोजना परिचय</a>
+        <a href="#bhoomi-pojan">भूमि पूजन फ़ोटो</a>
         <a href="#facilities">प्रमुख सुविधाएं</a>
         <a href="#location">पता और संपर्क</a>
     </nav>
 
     <div class="container">
 
-        <!-- Main Video Section -->
+        <!-- First Video Section -->
         <div class="hero-card" id="videoCard">
             <div class="video-viewport">
                 <iframe
@@ -195,6 +242,20 @@
             <div class="hero-caption">
                 बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में प्रस्तावित कैंसर अस्पताल — वीडियो परिचय
             </div>
+        </div>
+
+        <!-- Designer Slanted Photo Section (Cancer Hospital Bhoomi Poojan) -->
+        <div class="designer-photo-section" id="bhoomi-pojan">
+            <h2>कैंसर अस्पताल भूमि पूजन झलक</h2>
+            <div class="slanted-photo-frame">
+                <img
+                    src="YOUR_BHOOMI_POJAN_PHOTO_URL"
+                    alt="Cancer hospital bhoomi pojan at Bageshwar Dham"
+                >
+            </div>
+            <p class="photo-caption">
+                बागेश्वर बालाजी कैंसर इंस्टीट्यूट — भूमि पूजन विशेष फ़ोटो
+            </p>
         </div>
 
         <div class="quote">
