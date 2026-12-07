@@ -98,10 +98,10 @@
             font-size: 1.05rem;
         }
 
-        /* Designer Slanted Showcase Section */
-        .designer-showcase {
+        /* Designer Slanted Photo Gallery */
+        .designer-gallery-section {
             background: linear-gradient(145deg, #fff8ee, #ffe8cc);
-            padding: 32px 22px;
+            padding: 34px 24px;
             border-radius: 16px;
             box-shadow: 0 8px 24px rgba(191, 54, 12, 0.08);
             margin-bottom: 30px;
@@ -109,53 +109,53 @@
             border: 1px solid #ffcc80;
         }
 
-        .designer-showcase h2 {
+        .designer-gallery-section h2 {
             color: #bf360c;
-            margin-bottom: 24px;
-            font-size: 1.45rem;
+            margin-bottom: 28px;
+            font-size: 1.5rem;
         }
 
-        .slanted-cards {
+        .slanted-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 26px;
+            gap: 28px;
+            padding: 10px 8px;
         }
 
-        .slanted-box {
+        .slanted-card {
             background: #ffffff;
             padding: 10px 10px 14px;
             border-radius: 14px;
             border: 2px solid #ff9800;
             box-shadow: 0 12px 24px rgba(62, 39, 35, 0.14);
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .slanted-box:nth-child(odd) {
+        .slanted-card:nth-child(odd) {
             transform: rotate(-2.5deg);
         }
 
-        .slanted-box:nth-child(even) {
+        .slanted-card:nth-child(even) {
             transform: rotate(2.5deg);
         }
 
-        .slanted-box:hover {
-            transform: rotate(0deg);
+        .slanted-card:hover {
+            transform: rotate(0deg) translateY(-4px);
+            box-shadow: 0 18px 32px rgba(62, 39, 35, 0.22);
         }
 
-        .slanted-box iframe,
-        .slanted-box img {
+        .slanted-card img {
             width: 100%;
-            aspect-ratio: 16 / 9;
+            height: 210px;
             object-fit: cover;
-            border: 0;
             border-radius: 10px;
             display: block;
             margin-bottom: 10px;
         }
 
-        .slanted-box p {
-            color: #d84315;
+        .slanted-caption {
             font-weight: 600;
+            color: #d84315;
             font-size: 0.95rem;
         }
 
@@ -219,11 +219,11 @@
                 min-height: 240px;
             }
 
-            .slanted-box:nth-child(odd) {
+            .slanted-card:nth-child(odd) {
                 transform: rotate(-1.5deg);
             }
 
-            .slanted-box:nth-child(even) {
+            .slanted-card:nth-child(even) {
                 transform: rotate(1.5deg);
             }
         }
@@ -238,7 +238,7 @@
 
     <nav>
         <a href="#about">परियोजना परिचय</a>
-        <a href="#showcase">वीडियो और झलक</a>
+        <a href="#bhoomi-pojan">भूमि पूजन फ़ोटो</a>
         <a href="#facilities">प्रमुख सुविधाएं</a>
         <a href="#location">पता और संपर्क</a>
     </nav>
@@ -261,44 +261,25 @@
             </div>
         </div>
 
-        <!-- Designer Slanted Showcase Section -->
-        <div class="designer-showcase" id="showcase">
-            <h2>बागेश्वर धाम कैंसर अस्पताल — वीडियो और झलक</h2>
-            <div class="slanted-cards">
-                <div class="slanted-box">
-                    <iframe
-                        src="https://www.youtube.com/embed/lLAuBDttrqw"
-                        title="Bageshwar Dham Cancer Hospital Video"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                    ></iframe>
-                    <p>कैंसर अस्पताल वीडियो — 1</p>
+        <!-- Designer Slanted Photo Gallery (Cancer Hospital Bhoomi Poojan) -->
+        <div class="designer-gallery-section" id="bhoomi-pojan">
+            <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
+            <div class="slanted-grid">
+                <div class="slanted-card">
+                    <img src="YOUR_PHOTO_URL_1" alt="Cancer hospital bhoomi pojan photo 1">
+                    <p class="slanted-caption">भूमि पूजन झलक — 1</p>
                 </div>
-
-                <div class="slanted-box">
-                    <iframe
-                        src="https://www.youtube.com/embed/HxRQ8rfdYjQ"
-                        title="Bageshwar Dham Cancer Hospital 3D Video"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen
-                    ></iframe>
-                    <p>कैंसर अस्पताल 3D वीडियो — 2</p>
+                <div class="slanted-card">
+                    <img src="YOUR_PHOTO_URL_2" alt="Cancer hospital bhoomi pojan photo 2">
+                    <p class="slanted-caption">भूमि पूजन झलक — 2</p>
                 </div>
-
-                <div class="slanted-box">
-                    <img
-                        src="https://img.youtube.com/vi/lLAuBDttrqw/hqdefault.jpg"
-                        alt="Bageshwar Dham Cancer Hospital Preview 1"
-                    >
-                    <p>झलक प्रीव्यू — 1</p>
+                <div class="slanted-card">
+                    <img src="YOUR_PHOTO_URL_3" alt="Cancer hospital bhoomi pojan photo 3">
+                    <p class="slanted-caption">भूमि पूजन झलक — 3</p>
                 </div>
-
-                <div class="slanted-box">
-                    <img
-                        src="https://img.youtube.com/vi/HxRQ8rfdYjQ/hqdefault.jpg"
-                        alt="Bageshwar Dham Cancer Hospital Preview 2"
-                    >
-                    <p>झलक प्रीव्यू — 2</p>
+                <div class="slanted-card">
+                    <img src="YOUR_PHOTO_URL_4" alt="Cancer hospital bhoomi pojan photo 4">
+                    <p class="slanted-caption">भूमि पूजन झलक — 4</p>
                 </div>
             </div>
         </div>
