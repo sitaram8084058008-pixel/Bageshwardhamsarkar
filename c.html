@@ -41,6 +41,10 @@
             background-color: #bf360c;
             padding: 10px;
             text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
         }
 
         nav a {
@@ -62,7 +66,7 @@
             padding: 0 20px;
         }
 
-        /* Hero Photo Motion Slide Section */
+        /* Hero Video Card Section */
         .hero-card {
             background: white;
             border-radius: 12px;
@@ -72,75 +76,20 @@
             text-align: center;
         }
 
-        .motion-viewport {
+        .video-viewport {
             position: relative;
             width: 100%;
+            aspect-ratio: 16 / 9;
             max-height: 500px;
-            height: 420px;
             overflow: hidden;
             background: #1a120b;
         }
 
-        .motion-slide {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.8s ease;
-            pointer-events: none;
-        }
-
-        .motion-slide.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .motion-slide img {
+        .video-viewport iframe {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            border: 0;
             display: block;
-            transform: scale(1);
-            animation: none;
-        }
-
-        .motion-slide.active.motion-zoom-in img {
-            animation: kenBurnsZoomIn 7s ease-in-out infinite alternate;
-        }
-
-        .motion-slide.active.motion-pan-left img {
-            transform: scale(1.14);
-            animation: kenBurnsPanLeft 7s ease-in-out infinite alternate;
-        }
-
-        .motion-slide.active.motion-zoom-out img {
-            animation: kenBurnsZoomOut 7s ease-in-out infinite alternate;
-        }
-
-        @keyframes kenBurnsZoomIn {
-            0% {
-                transform: scale(1) translate(0, 0);
-            }
-            100% {
-                transform: scale(1.15) translate(-1.5%, -1%);
-            }
-        }
-
-        @keyframes kenBurnsPanLeft {
-            0% {
-                transform: scale(1.14) translate(2%, 0);
-            }
-            100% {
-                transform: scale(1.14) translate(-2%, -1%);
-            }
-        }
-
-        @keyframes kenBurnsZoomOut {
-            0% {
-                transform: scale(1.15) translate(-1%, 1%);
-            }
-            100% {
-                transform: scale(1.02) translate(1%, -0.5%);
-            }
         }
 
         .hero-caption {
@@ -211,8 +160,8 @@
         }
 
         @media (max-width: 640px) {
-            .motion-viewport {
-                height: 260px;
+            .video-viewport {
+                min-height: 240px;
             }
         }
     </style>
@@ -232,35 +181,19 @@
 
     <div class="container">
 
-        <!-- Automatic Photo Motion Slide Section -->
-        <div class="hero-card" id="photoSlideCard">
-            <div class="motion-viewport">
-                <div class="motion-slide motion-zoom-in active" data-caption="बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Zoom View">
-                    <img
-                        src="https://akm-img-a-in.tosshub.com/aajtak/images/story/202502/67ac508b725d0-20250212-124053777-16x9.jpg?size=948:533"
-                        alt="Bageshwar Dham Cancer Hospital 3D Design"
-                    >
-                </div>
-
-                <div class="motion-slide motion-pan-left" data-caption="बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Pan View">
-                    <img
-                        src="https://akm-img-a-in.tosshub.com/aajtak/images/story/202502/67ac508b725d0-20250212-124053777-16x9.jpg?size=948:533"
-                        alt="Bageshwar Dham Cancer Hospital 3D Design Pan"
-                    >
-                </div>
-
-                <div class="motion-slide motion-zoom-out" data-caption="बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Wide View">
-                    <img
-                        src="https://akm-img-a-in.tosshub.com/aajtak/images/story/202502/67ac508b725d0-20250212-124053777-16x9.jpg?size=948:533"
-                        alt="Bageshwar Dham Cancer Hospital 3D Design Wide"
-                    >
-                </div>
+        <!-- Embedded Video Section -->
+        <div class="hero-card" id="videoCard">
+            <div class="video-viewport">
+                <iframe
+                    src="https://www.youtube.com/embed/lLAuBDttrqw"
+                    title="A state-of-the-art cancer hospital in Bageshwar Dham, Madhya Pradesh"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen
+                ></iframe>
             </div>
 
             <div class="hero-caption">
-                <div id="slideCaptionText">
-                    बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में निर्माणाधीन भव्य कैंसर अस्पताल का 3D मॉडल — Zoom View
-                </div>
+                बागेश्वर धाम (ग्राम गढ़ा, छतरपुर) में प्रस्तावित कैंसर अस्पताल — वीडियो परिचय
             </div>
         </div>
 
@@ -311,28 +244,6 @@
     <footer>
         <p>© 2026 बागेश्वर धाम जनसेवा एवं चिकित्सा संकल्प | ग्राम गढ़ा, छतरपुर (म.प्र.)</p>
     </footer>
-
-    <script>
-        (function () {
-            const card = document.getElementById("photoSlideCard");
-            const slides = Array.from(card.querySelectorAll(".motion-slide"));
-            const captionEl = document.getElementById("slideCaptionText");
-
-            let current = 0;
-
-            function goToSlide(index) {
-                current = (index + slides.length) % slides.length;
-                slides.forEach((slide, idx) => {
-                    slide.classList.toggle("active", idx === current);
-                });
-                captionEl.textContent = slides[current].getAttribute("data-caption") || "";
-            }
-
-            setInterval(() => {
-                goToSlide(current + 1);
-            }, 5000);
-        })();
-    </script>
 
 </body>
 </html>
