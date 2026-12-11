@@ -64,103 +64,180 @@
             padding: 0 20px;
         }
 
-        /* Centered Coverflow / Carousel Section */
-        .coverflow-section {
-            background: linear-gradient(145deg, #fff8ee, #ffe8cc);
-            padding: 32px 20px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(191, 54, 12, 0.08);
+        /* Amazing Bento + Polaroid Photo Gallery */
+        .gallery-section {
+            background: linear-gradient(145deg, #fff8ee, #ffe5c2);
+            padding: 28px 22px;
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(191, 54, 12, 0.12);
             margin-bottom: 30px;
-            text-align: center;
             border: 1px solid #ffcc80;
-            overflow: hidden;
         }
 
-        .coverflow-section h2 {
-            color: #bf360c;
+        .gallery-header {
+            text-align: center;
             margin-bottom: 22px;
-            font-size: 1.5rem;
         }
 
-        .coverflow-stage {
+        .gallery-header h2 {
+            color: #bf360c;
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+        }
+
+        .gallery-header p {
+            color: #6d4c41;
+            font-size: 0.9rem;
+        }
+
+        .bento-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .photo-card {
             position: relative;
-            height: 310px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 1000px;
-        }
-
-        .coverflow-item {
-            position: absolute;
-            width: 340px;
-            max-width: 82%;
             background: #ffffff;
             padding: 10px 10px 14px;
             border-radius: 14px;
-            border: 2px solid #ff9800;
-            box-shadow: 0 14px 28px rgba(62, 39, 35, 0.18);
-            transition: transform 0.45s ease, opacity 0.45s ease, box-shadow 0.45s ease;
+            border: 2px solid #ffb74d;
+            box-shadow: 0 8px 20px rgba(62, 39, 35, 0.12);
+            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
             cursor: pointer;
-            user-select: none;
+            overflow: hidden;
         }
 
-        .coverflow-item img {
+        .photo-card:hover {
+            transform: translateY(-6px) rotate(-0.8deg);
+            box-shadow: 0 16px 32px rgba(230, 81, 0, 0.25);
+            border-color: #e65100;
+        }
+
+        .photo-card.featured {
+            grid-column: span 3;
+            padding: 12px 12px 16px;
+            border: 2.5px solid #ff8f00;
+        }
+
+        .photo-card.featured:hover {
+            transform: translateY(-5px);
+        }
+
+        .photo-wrapper {
+            position: relative;
             width: 100%;
-            height: 215px;
-            object-fit: cover;
+            height: 210px;
             border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffe0b2, #ffcc80);
+        }
+
+        .photo-card.featured .photo-wrapper {
+            height: 340px;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: block;
-            margin-bottom: 10px;
+            transition: transform 0.5s ease;
         }
 
-        .coverflow-caption {
-            font-weight: 600;
-            color: #d84315;
-            font-size: 0.95rem;
+        .photo-card:hover .photo-wrapper img {
+            transform: scale(1.06);
         }
 
-        .coverflow-controls {
-            margin-top: 18px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .cf-btn {
-            background: #e65100;
+        .photo-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #e65100, #ff8f00);
             color: #fff;
-            border: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            font-size: 1.1rem;
-            cursor: pointer;
-            box-shadow: 0 4px 10px rgba(230, 81, 0, 0.25);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+            z-index: 2;
         }
 
-        .cf-btn:hover {
-            background: #bf360c;
-        }
-
-        .cf-dots {
+        .photo-caption {
+            margin-top: 10px;
             display: flex;
-            gap: 8px;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: #bf360c;
+            font-size: 0.95rem;
+            padding: 0 4px;
         }
 
-        .cf-dot {
-            width: 10px;
-            height: 10px;
+        .photo-caption span.zoom-hint {
+            font-size: 0.8rem;
+            color: #ef6c00;
+            background: #fff3e0;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 12, 5, 0.9);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 860px;
+            width: 100%;
+            background: #fff;
+            padding: 12px;
+            border-radius: 16px;
+            border: 3px solid #ff9800;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            width: 100%;
+            max-height: 72vh;
+            object-fit: contain;
+            border-radius: 10px;
+            background: #1a1a1a;
+        }
+
+        .lightbox-caption {
+            margin-top: 10px;
+            font-weight: 700;
+            color: #d84315;
+            font-size: 1.05rem;
+        }
+
+        .lb-close {
+            position: absolute;
+            top: -16px;
+            right: -16px;
+            background: #d84315;
+            color: #fff;
+            border: 2px solid #fff;
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            border: none;
-            background: #ffcc80;
+            font-size: 1.2rem;
             cursor: pointer;
-        }
-
-        .cf-dot.active {
-            background: #e65100;
-            transform: scale(1.2);
+            font-weight: bold;
         }
 
         .section {
@@ -219,16 +296,21 @@
         }
 
         @media (max-width: 640px) {
-            .coverflow-stage {
-                height: 270px;
+            .bento-gallery {
+                grid-template-columns: 1fr;
+                gap: 14px;
             }
 
-            .coverflow-item {
-                width: 260px;
+            .photo-card.featured {
+                grid-column: span 1;
             }
 
-            .coverflow-item img {
-                height: 165px;
+            .photo-card.featured .photo-wrapper {
+                height: 230px;
+            }
+
+            .photo-wrapper {
+                height: 200px;
             }
         }
     </style>
@@ -249,33 +331,70 @@
 
     <div class="container">
 
-        <!-- Centered Carousel / Coverflow Gallery -->
-        <div class="coverflow-section" id="bhoomi-pojan">
-            <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
-
-            <div class="coverflow-stage" id="coverflowStage">
-                <div class="coverflow-item" data-index="0">
-                    <img src="YOUR_PHOTO_URL_1" alt="Bhoomi pojan photo 1">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 1</p>
-                </div>
-                <div class="coverflow-item" data-index="1">
-                    <img src="YOUR_PHOTO_URL_2" alt="Bhoomi pojan photo 2">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 2</p>
-                </div>
-                <div class="coverflow-item" data-index="2">
-                    <img src="YOUR_PHOTO_URL_3" alt="Bhoomi pojan photo 3">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 3</p>
-                </div>
-                <div class="coverflow-item" data-index="3">
-                    <img src="YOUR_PHOTO_URL_4" alt="Bhoomi pojan photo 4">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 4</p>
-                </div>
+        <!-- Stylish Bento + Polaroid Photo Gallery -->
+        <div class="gallery-section" id="bhoomi-pojan">
+            <div class="gallery-header">
+                <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
+                <p>फ़ोटो को बड़ा देखने के लिए किसी भी कार्ड पर क्लिक करें</p>
             </div>
 
-            <div class="coverflow-controls">
-                <button type="button" class="cf-btn" id="prevBtn" aria-label="पिछली फ़ोटो">&#8249;</button>
-                <div class="cf-dots" id="cfDots"></div>
-                <button type="button" class="cf-btn" id="nextBtn" aria-label="अगली फ़ोटो">&#8250;</button>
+            <div class="bento-gallery">
+                <!-- Featured Main Photo -->
+                <div class="photo-card featured" onclick="openLightbox(this)">
+                    <div class="photo-wrapper">
+                        <span class="photo-badge">★ मुख्य झलक</span>
+                        <img src="YOUR_PHOTO_URL_1" alt="भूमि पूजन मुख्य झलक" onerror="handleImgError(this, 'फ़ोटो 1 का लिंक यहाँ डालें')">
+                    </div>
+                    <div class="photo-caption">
+                        <span>श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट — भूमि पूजन समारोह</span>
+                        <span class="zoom-hint">🔍 बड़ा देखें</span>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="photo-card" onclick="openLightbox(this)">
+                    <div class="photo-wrapper">
+                        <span class="photo-badge">झलक 02</span>
+                        <img src="YOUR_PHOTO_URL_2" alt="भूमि पूजन झलक 2" onerror="handleImgError(this, 'फ़ोटो 2 का लिंक यहाँ डालें')">
+                    </div>
+                    <div class="photo-caption">
+                        <span>वैदिक मंत्रोच्चार एवं पूजन</span>
+                        <span class="zoom-hint">🔍</span>
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="photo-card" onclick="openLightbox(this)">
+                    <div class="photo-wrapper">
+                        <span class="photo-badge">झलक 03</span>
+                        <img src="YOUR_PHOTO_URL_3" alt="भूमि पूजन झलक 3" onerror="handleImgError(this, 'फ़ोटो 3 का लिंक यहाँ डालें')">
+                    </div>
+                    <div class="photo-caption">
+                        <span>अस्पताल शिलान्यास स्थल</span>
+                        <span class="zoom-hint">🔍</span>
+                    </div>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="photo-card" onclick="openLightbox(this)">
+                    <div class="photo-wrapper">
+                        <span class="photo-badge">झलक 04</span>
+                        <img src="YOUR_PHOTO_URL_4" alt="भूमि पूजन झलक 4" onerror="handleImgError(this, 'फ़ोटो 4 का लिंक यहाँ डालें')">
+                    </div>
+                    <div class="photo-caption">
+                        <span>जनसेवा एवं चिकित्सा संकल्प</span>
+                        <span class="zoom-hint">🔍</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lightbox Modal -->
+        <div class="lightbox" id="photoLightbox" onclick="closeLightbox(event)">
+            <div class="lightbox-content">
+                <button type="button" class="lb-close" onclick="closeLightbox(event, true)">×</button>
+                <img id="lightboxImg" src="" alt="Full view">
+                <div class="lightbox-caption" id="lightboxCaption"></div>
             </div>
         </div>
 
@@ -328,78 +447,35 @@
     </footer>
 
     <script>
-        const items = Array.from(document.querySelectorAll('.coverflow-item'));
-        const dotsContainer = document.getElementById('cfDots');
-        const prevBtn = document.getElementById('prevBtn');
-        const nextBtn = document.getElementById('nextBtn');
-        let activeIndex = 0;
-
-        items.forEach((_, idx) => {
-            const dot = document.createElement('button');
-            dot.type = 'button';
-            dot.className = 'cf-dot' + (idx === 0 ? ' active' : '');
-            dot.setAttribute('aria-label', `फ़ोटो ${idx + 1}`);
-            dot.addEventListener('click', () => {
-                activeIndex = idx;
-                updateCoverflow();
-            });
-            dotsContainer.appendChild(dot);
-        });
-
-        const dots = Array.from(document.querySelectorAll('.cf-dot'));
-
-        function updateCoverflow() {
-            const total = items.length;
-            const isMobile = window.innerWidth <= 640;
-            const sideOffset = isMobile ? 125 : 210;
-
-            items.forEach((item, idx) => {
-                let offset = idx - activeIndex;
-                if (offset > total / 2) offset -= total;
-                if (offset < -total / 2) offset += total;
-
-                if (offset === 0) {
-                    item.style.transform = 'translateX(0) scale(1) rotateY(0deg)';
-                    item.style.opacity = '1';
-                    item.style.zIndex = '5';
-                } else if (Math.abs(offset) === 1) {
-                    const dir = offset > 0 ? 1 : -1;
-                    const tilt = dir * (isMobile ? 10 : 16);
-                    item.style.transform = `translateX(${dir * sideOffset}px) scale(0.82) rotateY(${-tilt}deg)`;
-                    item.style.opacity = '0.78';
-                    item.style.zIndex = '3';
-                } else {
-                    const dir = offset > 0 ? 1 : -1;
-                    item.style.transform = `translateX(${dir * sideOffset * 1.45}px) scale(0.68)`;
-                    item.style.opacity = '0';
-                    item.style.zIndex = '1';
-                }
-            });
-
-            dots.forEach((dot, idx) => {
-                dot.classList.toggle('active', idx === activeIndex);
-            });
+        function handleImgError(img, label) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ff8f00"/>
+                        <stop offset="100%" stop-color="#d84315"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="450" fill="url(#g)"/>
+                <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="28" font-weight="bold">श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट</text>
+                <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" fill="#ffe0b2" font-family="Segoe UI, sans-serif" font-size="20">${label}</text>
+            </svg>`;
+            img.onerror = null;
+            img.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
 
-        items.forEach((item, idx) => {
-            item.addEventListener('click', () => {
-                activeIndex = idx;
-                updateCoverflow();
-            });
-        });
+        function openLightbox(card) {
+            const img = card.querySelector('img');
+            const caption = card.querySelector('.photo-caption span').innerText;
+            document.getElementById('lightboxImg').src = img.src;
+            document.getElementById('lightboxCaption').innerText = caption;
+            document.getElementById('photoLightbox').classList.add('open');
+        }
 
-        prevBtn.addEventListener('click', () => {
-            activeIndex = (activeIndex - 1 + items.length) % items.length;
-            updateCoverflow();
-        });
-
-        nextBtn.addEventListener('click', () => {
-            activeIndex = (activeIndex + 1) % items.length;
-            updateCoverflow();
-        });
-
-        window.addEventListener('resize', updateCoverflow);
-        updateCoverflow();
+        function closeLightbox(event, force) {
+            if (force || event.target.id === 'photoLightbox') {
+                document.getElementById('photoLightbox').classList.remove('open');
+            }
+        }
     </script>
 
 </body>
