@@ -286,6 +286,24 @@
             color: var(--ink-soft);
         }
 
+        .video-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            background: #2b1d17;
+            box-shadow: 0 12px 26px rgba(43, 29, 23, 0.08);
+        }
+
+        .video-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
@@ -336,6 +354,7 @@
     <nav aria-label="मुख्य नेविगेशन">
         <a href="#about">परियोजना परिचय</a>
         <a href="#bhoomi-pojan">भूमि पूजन फ़ोटो</a>
+        <a href="#video">वीडियो</a>
         <a href="#facilities">प्रमुख सुविधाएं</a>
         <a href="#location">पता और संपर्क</a>
     </nav>
@@ -388,6 +407,19 @@
         <blockquote class="quote">
             "अब तक हमने अस्पतालों में मंदिर देखे हैं, लेकिन अब बागेश्वर धाम में दुनिया मंदिर के अंदर अस्पताल देखेगी — जहाँ दवा और दुआ दोनों मिलेंगी।"
         </blockquote>
+
+        <section class="section" id="video">
+            <h2>भूमि पूजन और संकल्प वीडियो</h2>
+            <div class="video-frame">
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+                    title="श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट वीडियो"
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
 
         <section class="section" id="about">
             <h2>अस्पताल के बारे में</h2>
