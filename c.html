@@ -14,9 +14,8 @@
             --bg-warm: #fff8e1;
             --border-warm: #ffe082;
             --text-main: #333333;
-            --text-muted: #5d4037;
             --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
-            --shadow-strong: 0 14px 28px rgba(62, 39, 35, 0.18);
+            --shadow-strong: 0 18px 36px rgba(62, 39, 35, 0.22);
         }
 
         * {
@@ -57,7 +56,7 @@
         nav {
             position: sticky;
             top: 0;
-            z-index: 20;
+            z-index: 30;
             background-color: var(--primary-dark);
             padding: 10px 16px;
             display: flex;
@@ -89,12 +88,13 @@
             padding: 0 20px;
         }
 
-        /* Centered Coverflow / Carousel Section */
+        /* Scroll-Unfold + Coverflow Gallery Section */
         .coverflow-section {
+            --unfold: 0;
             background: linear-gradient(145deg, #fff8ee, #ffe8cc);
             padding: 30px 20px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(191, 54, 12, 0.08);
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(191, 54, 12, 0.1);
             margin-bottom: 28px;
             text-align: center;
             border: 1px solid #ffcc80;
@@ -103,38 +103,52 @@
 
         .coverflow-section h2 {
             color: var(--primary-dark);
-            margin-bottom: 20px;
+            margin-bottom: 6px;
             font-size: 1.5rem;
+        }
+
+        .unfold-hint {
+            font-size: 0.88rem;
+            color: #8d4004;
+            margin-bottom: 18px;
+            opacity: calc(1 - var(--unfold) * 0.65);
         }
 
         .coverflow-stage {
             position: relative;
-            height: 320px;
+            height: 335px;
             display: flex;
             align-items: center;
             justify-content: center;
-            perspective: 1000px;
+            perspective: 1200px;
+            touch-action: pan-y;
         }
 
         .coverflow-item {
             position: absolute;
-            width: 340px;
-            max-width: 84%;
+            width: 350px;
+            max-width: 86%;
             background: var(--bg-card);
             padding: 10px 10px 14px;
-            border-radius: 14px;
+            border-radius: 16px;
             border: 2px solid #ff9800;
             box-shadow: var(--shadow-strong);
-            transition: transform 0.45s ease, opacity 0.45s ease;
-            cursor: pointer;
+            transform-origin: bottom center;
+            transition: transform 0.22s ease-out, opacity 0.22s ease-out;
+            cursor: grab;
             user-select: none;
+            will-change: transform, opacity;
+        }
+
+        .coverflow-item:active {
+            cursor: grabbing;
         }
 
         .coverflow-item img {
             width: 100%;
-            height: 220px;
+            height: 225px;
             object-fit: cover;
-            border-radius: 10px;
+            border-radius: 11px;
             display: block;
             margin-bottom: 10px;
             background-color: #fff3e0;
@@ -143,7 +157,7 @@
         .coverflow-caption {
             font-weight: 600;
             color: #d84315;
-            font-size: 0.95rem;
+            font-size: 0.96rem;
         }
 
         .coverflow-controls {
@@ -253,17 +267,26 @@
             font-size: 0.9rem;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .coverflow-item {
+                transition: none;
+            }
+        }
+
         @media (max-width: 640px) {
             .coverflow-stage {
-                height: 275px;
+                height: 285px;
             }
 
             .coverflow-item {
-                width: 260px;
+                width: 265px;
             }
 
             .coverflow-item img {
-                height: 170px;
+                height: 175px;
             }
 
             .section {
@@ -288,26 +311,26 @@
 
     <main class="container">
 
-        <!-- Centered Carousel / Coverflow Gallery -->
         <section class="coverflow-section" id="bhoomi-pojan" aria-roledescription="carousel" aria-label="भूमि पूजन फ़ोटो गैलरी">
             <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
+            <p class="unfold-hint">पेज को ऊपर खींचें — गैलरी खुलती जाएगी</p>
 
             <div class="coverflow-stage" id="coverflowStage">
                 <div class="coverflow-item" data-index="0" tabindex="0">
-                    <img src="YOUR_PHOTO_URL_1" alt="भूमि पूजन झलक 1">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 1</p>
+                    <img src="1797919329577.jpg" alt="श्री बागेश्वर धाम मेडिकल एंड रिसर्च इंस्टीट्यूट का प्रस्तावित भवन डिज़ाइन">
+                    <p class="coverflow-caption">प्रस्तावित भवन डिज़ाइन</p>
                 </div>
                 <div class="coverflow-item" data-index="1" tabindex="0">
-                    <img src="YOUR_PHOTO_URL_2" alt="भूमि पूजन झलक 2">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 2</p>
+                    <img src="modi-shila-poojan.webp" alt="बागेश्वर धाम कैंसर अस्पताल के शिला पूजन समारोह में प्रधानमंत्री नरेंद्र मोदी">
+                    <p class="coverflow-caption">PM मोदी — शिला पूजन समारोह</p>
                 </div>
                 <div class="coverflow-item" data-index="2" tabindex="0">
-                    <img src="YOUR_PHOTO_URL_3" alt="भूमि पूजन झलक 3">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 3</p>
+                    <img src="murmu-bageshwar.webp" alt="राष्ट्रपति द्रौपदी मुर्मू के साथ धीरेंद्र कृष्ण शास्त्री">
+                    <p class="coverflow-caption">राष्ट्रपति द्रौपदी मुर्मू के साथ भेंट</p>
                 </div>
                 <div class="coverflow-item" data-index="3" tabindex="0">
-                    <img src="YOUR_PHOTO_URL_4" alt="भूमि पूजन झलक 4">
-                    <p class="coverflow-caption">भूमि पूजन झलक — 4</p>
+                    <img src="bhoomi-poojan-sthal.jpg" alt="बागेश्वर धाम कैंसर अस्पताल का शिला पूजन स्थल">
+                    <p class="coverflow-caption">शिला पूजन स्थल</p>
                 </div>
             </div>
 
@@ -322,7 +345,6 @@
             "अब तक हमने अस्पतालों में मंदिर देखे हैं, लेकिन अब बागेश्वर धाम में दुनिया मंदिर के अंदर अस्पताल देखेगी — जहाँ दवा और दुआ दोनों मिलेंगी।"
         </blockquote>
 
-        <!-- About Section -->
         <section class="section" id="about">
             <h2>अस्पताल के बारे में</h2>
             <p>
@@ -330,7 +352,6 @@
             </p>
         </section>
 
-        <!-- Facilities Section -->
         <section class="section" id="facilities">
             <h2>प्रमुख सुविधाएं और विशेषताएं</h2>
             <div class="features-grid">
@@ -353,7 +374,6 @@
             </div>
         </section>
 
-        <!-- Location Section -->
         <section class="section" id="location">
             <h2>पता और पहुँचने का मार्ग</h2>
             <p><strong>स्थान:</strong> ग्राम गढ़ा, पोस्ट गंज, जिला छतरपुर, मध्य प्रदेश - 471105</p>
@@ -369,6 +389,7 @@
     <script>
         (function () {
             const gallerySection = document.getElementById('bhoomi-pojan');
+            const stage = document.getElementById('coverflowStage');
             const items = Array.from(document.querySelectorAll('.coverflow-item'));
             const dotsContainer = document.getElementById('cfDots');
             const prevBtn = document.getElementById('prevBtn');
@@ -377,14 +398,15 @@
             if (!items.length) return;
 
             let activeIndex = 0;
+            let unfoldProgress = 0; // 0 = बंद/स्टैक, 1 = पूरा खुला हुआ
+            let rafId = null;
 
-            // इमेज लिंक न होने या टूटने पर हल्का फ़ॉलबैक दिखाने के लिए
             items.forEach((item) => {
                 const img = item.querySelector('img');
                 if (img) {
                     img.addEventListener('error', () => {
                         img.style.backgroundColor = '#ffe0b2';
-                        img.alt = 'फ़ोटो उपलब्ध नहीं है — कृपया सही इमेज लिंक डालें';
+                        img.alt = 'फ़ोटो उपलब्ध नहीं है — कृपया सही इमेज फ़ाइल रखें';
                     }, { once: true });
                 }
             });
@@ -397,38 +419,55 @@
                 dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
                 dot.addEventListener('click', () => {
                     activeIndex = idx;
-                    updateCoverflow();
+                    renderGallery();
                 });
                 dotsContainer.appendChild(dot);
             });
 
             const dots = Array.from(document.querySelectorAll('.cf-dot'));
 
-            function updateCoverflow() {
+            function computeUnfold() {
+                const rect = gallerySection.getBoundingClientRect();
+                const vh = window.innerHeight || 800;
+                // जैसे-जैसे सेक्शन नीचे से ऊपर आता है, 0 से 1 तक खुलता है
+                const raw = (vh - rect.top) / (vh * 0.62);
+                unfoldProgress = Math.max(0, Math.min(1, raw));
+                gallerySection.style.setProperty('--unfold', unfoldProgress.toFixed(3));
+            }
+
+            function renderGallery() {
                 const total = items.length;
                 const isMobile = window.innerWidth <= 640;
-                const sideOffset = isMobile ? 125 : 210;
+                const sideOffset = isMobile ? 115 : 215;
 
                 items.forEach((item, idx) => {
                     let offset = idx - activeIndex;
                     if (offset > total / 2) offset -= total;
                     if (offset < -total / 2) offset += total;
 
+                    // बंद अवस्था में कार्ड्स नीचे से फोल्ड होकर एक के ऊपर एक रहते हैं
+                    const foldY = (1 - unfoldProgress) * (56 + Math.abs(offset) * 14);
+                    const foldRotX = (1 - unfoldProgress) * 32;
+                    const foldScale = 0.84 + unfoldProgress * 0.16;
+
                     if (offset === 0) {
-                        item.style.transform = 'translateX(0) scale(1) rotateY(0deg)';
-                        item.style.opacity = '1';
+                        item.style.transform = `translate3d(0, ${foldY}px, 0) rotateX(${foldRotX}deg) scale(${foldScale})`;
+                        item.style.opacity = String(0.35 + unfoldProgress * 0.65);
                         item.style.zIndex = '5';
                         item.setAttribute('aria-hidden', 'false');
                     } else if (Math.abs(offset) === 1) {
                         const dir = offset > 0 ? 1 : -1;
-                        const tilt = dir * (isMobile ? 10 : 16);
-                        item.style.transform = `translateX(${dir * sideOffset}px) scale(0.82) rotateY(${-tilt}deg)`;
-                        item.style.opacity = '0.78';
+                        const x = dir * sideOffset * unfoldProgress;
+                        const tilt = dir * (isMobile ? 10 : 16) * unfoldProgress;
+                        const scale = (0.72 + unfoldProgress * 0.12);
+                        item.style.transform = `translate3d(${x}px, ${foldY + 8}px, 0) scale(${scale}) rotateY(${-tilt}deg)`;
+                        item.style.opacity = String(unfoldProgress * 0.82);
                         item.style.zIndex = '3';
-                        item.setAttribute('aria-hidden', 'false');
+                        item.setAttribute('aria-hidden', unfoldProgress < 0.2 ? 'true' : 'false');
                     } else {
                         const dir = offset > 0 ? 1 : -1;
-                        item.style.transform = `translateX(${dir * sideOffset * 1.45}px) scale(0.68)`;
+                        const x = dir * sideOffset * 1.45;
+                        item.style.transform = `translate3d(${x}px, ${foldY + 18}px, 0) scale(0.68)`;
                         item.style.opacity = '0';
                         item.style.zIndex = '1';
                         item.setAttribute('aria-hidden', 'true');
@@ -442,29 +481,52 @@
                 });
             }
 
+            function scheduleUpdate() {
+                if (rafId) return;
+                rafId = requestAnimationFrame(() => {
+                    rafId = null;
+                    computeUnfold();
+                    renderGallery();
+                });
+            }
+
             function goPrev() {
                 activeIndex = (activeIndex - 1 + items.length) % items.length;
-                updateCoverflow();
+                renderGallery();
             }
 
             function goNext() {
                 activeIndex = (activeIndex + 1) % items.length;
-                updateCoverflow();
+                renderGallery();
             }
 
             items.forEach((item, idx) => {
                 item.addEventListener('click', () => {
                     activeIndex = idx;
-                    updateCoverflow();
+                    renderGallery();
                 });
                 item.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
                         activeIndex = idx;
-                        updateCoverflow();
+                        renderGallery();
                     }
                 });
             });
+
+            // उंगली से बाएँ-दाएँ ड्रैग करके फ़ोटो बदलने के लिए
+            let touchStartX = 0;
+            stage.addEventListener('touchstart', (e) => {
+                touchStartX = e.touches[0].clientX;
+            }, { passive: true });
+
+            stage.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                if (Math.abs(dx) > 45) {
+                    if (dx < 0) goNext();
+                    else goPrev();
+                }
+            }, { passive: true });
 
             prevBtn.addEventListener('click', goPrev);
             nextBtn.addEventListener('click', goNext);
@@ -474,8 +536,11 @@
                 if (e.key === 'ArrowRight') goNext();
             });
 
-            window.addEventListener('resize', updateCoverflow);
-            updateCoverflow();
+            window.addEventListener('scroll', scheduleUpdate, { passive: true });
+            window.addEventListener('resize', scheduleUpdate);
+
+            computeUnfold();
+            renderGallery();
         })();
     </script>
 
