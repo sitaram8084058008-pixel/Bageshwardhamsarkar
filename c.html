@@ -6,23 +6,21 @@
     <title>श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट | Bageshwar Dham Cancer Hospital</title>
     <style>
         :root {
-            --primary: #e65100;
-            --primary-dark: #bf360c;
+            --primary: #d84315;
+            --primary-deep: #8d2608;
             --accent: #ff8f00;
-            --bg-page: #fffaf5;
-            --bg-card: #ffffff;
-            --bg-warm: #fff8e1;
-            --border-warm: #ffe082;
-            --text-main: #333333;
-            --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.06);
-            --shadow-strong: 0 18px 36px rgba(62, 39, 35, 0.22);
+            --paper: #fffdf9;
+            --paper-warm: #fff4e4;
+            --ink: #2b1d17;
+            --ink-soft: #644336;
+            --line: #f3d2a2;
+            --shadow-card: 0 18px 36px rgba(74, 28, 10, 0.14);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         html {
@@ -30,268 +28,293 @@
         }
 
         body {
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.65;
+            background:
+                radial-gradient(circle at top, rgba(255, 179, 71, 0.18), transparent 48%),
+                var(--paper);
+            color: var(--ink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
         }
 
         header {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background: linear-gradient(125deg, var(--primary-deep), var(--primary) 55%, var(--accent));
             color: #ffffff;
-            padding: 22px 8%;
+            padding: 34px 7% 30px;
             text-align: center;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+            border-bottom: 4px solid #ffd54f;
         }
 
         header h1 {
-            font-size: clamp(1.45rem, 3vw, 2.1rem);
-            margin-bottom: 6px;
+            font-size: clamp(1.5rem, 3.4vw, 2.3rem);
+            letter-spacing: 0.2px;
+            margin-bottom: 8px;
         }
 
         header p {
-            font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-            opacity: 0.95;
+            font-size: clamp(0.92rem, 1.5vw, 1.06rem);
+            opacity: 0.94;
         }
 
         nav {
             position: sticky;
             top: 0;
-            z-index: 30;
-            background-color: var(--primary-dark);
-            padding: 10px 16px;
+            z-index: 40;
+            background: rgba(109, 28, 6, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 11px 16px;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 18px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            gap: 8px 20px;
+            border-bottom: 1px solid rgba(255, 224, 130, 0.35);
         }
 
         nav a {
-            color: #ffffff;
+            color: #fff8e1;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.95rem;
-            padding: 4px 6px;
-            border-radius: 4px;
-            transition: background-color 0.2s ease;
+            font-size: 0.94rem;
+            padding: 5px 10px;
+            border-radius: 999px;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         nav a:hover,
         nav a:focus-visible {
-            background-color: rgba(255, 255, 255, 0.16);
+            background: rgba(255, 213, 79, 0.22);
+            color: #ffffff;
             outline: none;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 28px auto;
-            padding: 0 20px;
+            max-width: 960px;
+            margin: 30px auto 48px;
+            padding: 0 18px;
         }
 
-        /* Scroll-Unfold + Coverflow Gallery Section */
-        .coverflow-section {
-            --unfold: 0;
-            background: linear-gradient(145deg, #fff8ee, #ffe8cc);
-            padding: 30px 20px;
-            border-radius: 18px;
-            box-shadow: 0 10px 28px rgba(191, 54, 12, 0.1);
+        /* Straight Scroll-Unfold Gallery */
+        .unfold-gallery {
+            --open: 0;
+            position: relative;
+            background: linear-gradient(180deg, #fff7eb 0%, #ffe8c7 100%);
+            border: 1px solid var(--line);
+            border-radius: 22px;
+            padding: 28px 20px 30px;
             margin-bottom: 28px;
-            text-align: center;
-            border: 1px solid #ffcc80;
+            box-shadow: 0 14px 32px rgba(93, 36, 12, 0.08);
             overflow: hidden;
         }
 
-        .coverflow-section h2 {
-            color: var(--primary-dark);
-            margin-bottom: 6px;
-            font-size: 1.5rem;
-        }
-
-        .unfold-hint {
-            font-size: 0.88rem;
-            color: #8d4004;
+        .gallery-head {
+            text-align: center;
             margin-bottom: 18px;
-            opacity: calc(1 - var(--unfold) * 0.65);
         }
 
-        .coverflow-stage {
+        .gallery-head h2 {
+            color: var(--primary-deep);
+            font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+            margin-bottom: 4px;
+        }
+
+        .drag-hint {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            opacity: calc(1 - var(--open) * 0.72);
+            transition: opacity 0.2s ease;
+        }
+
+        .unfold-viewport {
             position: relative;
-            height: 335px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 1200px;
+            max-width: 720px;
+            margin: 0 auto;
             touch-action: pan-y;
         }
 
-        .coverflow-item {
-            position: absolute;
-            width: 350px;
-            max-width: 86%;
-            background: var(--bg-card);
-            padding: 10px 10px 14px;
-            border-radius: 16px;
-            border: 2px solid #ff9800;
-            box-shadow: var(--shadow-strong);
-            transform-origin: bottom center;
-            transition: transform 0.22s ease-out, opacity 0.22s ease-out;
-            cursor: grab;
-            user-select: none;
+        .unfold-sheet {
+            transform-origin: top center;
+            transform:
+                translateY(calc((1 - var(--open)) * -20px))
+                scaleY(calc(0.55 + var(--open) * 0.45));
+            opacity: calc(0.2 + var(--open) * 0.8);
+            transition: transform 0.16s ease-out, opacity 0.16s ease-out;
             will-change: transform, opacity;
         }
 
-        .coverflow-item:active {
+        .stage-track {
+            position: relative;
+            height: 410px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-card {
+            position: absolute;
+            width: min(540px, 92%);
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 12px 12px 16px;
+            border: 1px solid #f0c27b;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .photo-card:active {
             cursor: grabbing;
         }
 
-        .coverflow-item img {
+        .photo-card img {
             width: 100%;
-            height: 225px;
+            height: 295px;
             object-fit: cover;
-            border-radius: 11px;
+            border-radius: 12px;
             display: block;
-            margin-bottom: 10px;
-            background-color: #fff3e0;
+            background: #fff1dc;
         }
 
-        .coverflow-caption {
-            font-weight: 600;
-            color: #d84315;
-            font-size: 0.96rem;
+        .photo-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 6px 2px;
         }
 
-        .coverflow-controls {
-            margin-top: 18px;
+        .photo-caption {
+            font-weight: 700;
+            color: var(--primary-deep);
+            font-size: 0.98rem;
+        }
+
+        .photo-count {
+            font-size: 0.82rem;
+            color: var(--ink-soft);
+            background: var(--paper-warm);
+            padding: 3px 9px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            white-space: nowrap;
+        }
+
+        .gallery-controls {
+            margin-top: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 14px;
+            gap: 16px;
         }
 
-        .cf-btn {
+        .ctrl-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: none;
             background: var(--primary);
             color: #ffffff;
-            border: none;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            font-size: 1.2rem;
-            line-height: 1;
+            font-size: 1.35rem;
             cursor: pointer;
-            box-shadow: 0 4px 10px rgba(230, 81, 0, 0.25);
-            transition: background-color 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 6px 14px rgba(216, 67, 21, 0.25);
+            transition: transform 0.16s ease, background-color 0.2s ease;
         }
 
-        .cf-btn:hover,
-        .cf-btn:focus-visible {
-            background: var(--primary-dark);
-            transform: scale(1.05);
-            outline: 2px solid #ffe082;
+        .ctrl-btn:hover,
+        .ctrl-btn:focus-visible {
+            background: var(--primary-deep);
+            transform: translateY(-1px);
+            outline: 2px solid #ffcc80;
         }
 
-        .cf-dots {
+        .dots {
             display: flex;
             gap: 8px;
-            align-items: center;
         }
 
-        .cf-dot {
+        .dot {
             width: 10px;
             height: 10px;
-            padding: 0;
             border-radius: 50%;
             border: none;
-            background: #ffcc80;
+            background: #f5bc76;
             cursor: pointer;
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .cf-dot.active {
+        .dot.active {
             background: var(--primary);
-            transform: scale(1.25);
+            transform: scale(1.3);
+        }
+
+        .quote {
+            background: #fff3eb;
+            border-left: 5px solid var(--primary);
+            border-radius: 14px;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            text-align: center;
+            font-style: italic;
+            color: var(--primary-deep);
+            font-size: 1.06rem;
         }
 
         .section {
-            background: var(--bg-card);
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: var(--shadow-soft);
-            margin-bottom: 24px;
-            border-left: 5px solid #ff6f00;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 26px;
+            margin-bottom: 22px;
+            border: 1px solid #f2dfd0;
+            box-shadow: 0 8px 22px rgba(43, 29, 23, 0.04);
         }
 
         .section h2 {
-            color: #d84315;
+            color: var(--primary);
+            font-size: 1.38rem;
             margin-bottom: 12px;
-            font-size: 1.45rem;
+        }
+
+        .section p {
+            color: var(--ink-soft);
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 18px;
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            gap: 16px;
             margin-top: 14px;
         }
 
         .feature-box {
-            background: var(--bg-warm);
+            background: var(--paper-warm);
+            border: 1px solid var(--line);
+            border-radius: 12px;
             padding: 18px;
-            border-radius: 8px;
-            border: 1px solid var(--border-warm);
         }
 
         .feature-box h3 {
-            color: var(--primary);
-            margin-bottom: 8px;
-            font-size: 1.12rem;
-        }
-
-        .quote {
-            background-color: #fbe9e7;
-            padding: 20px;
-            border-radius: 10px;
-            font-style: italic;
-            text-align: center;
-            color: var(--primary-dark);
+            color: var(--primary-deep);
             font-size: 1.08rem;
-            margin-bottom: 24px;
-            border: 1px solid #ffccbc;
+            margin-bottom: 6px;
         }
 
         footer {
-            background-color: #3e2723;
-            color: #d7ccc8;
+            background: #2b1d17;
+            color: #e6d5cb;
             text-align: center;
-            padding: 20px;
-            margin-top: 40px;
+            padding: 22px;
             font-size: 0.9rem;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-            .coverflow-item {
-                transition: none;
-            }
+            html { scroll-behavior: auto; }
+            .unfold-sheet, .photo-card { transition: none; }
         }
 
         @media (max-width: 640px) {
-            .coverflow-stage {
-                height: 285px;
-            }
-
-            .coverflow-item {
-                width: 265px;
-            }
-
-            .coverflow-item img {
-                height: 175px;
-            }
-
-            .section {
-                padding: 18px;
-            }
+            .stage-track { height: 325px; }
+            .photo-card img { height: 215px; }
+            .section { padding: 20px; }
         }
     </style>
 </head>
@@ -311,33 +334,46 @@
 
     <main class="container">
 
-        <section class="coverflow-section" id="bhoomi-pojan" aria-roledescription="carousel" aria-label="भूमि पूजन फ़ोटो गैलरी">
-            <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
-            <p class="unfold-hint">पेज को ऊपर खींचें — गैलरी खुलती जाएगी</p>
+        <section class="unfold-gallery" id="bhoomi-pojan" aria-roledescription="carousel" aria-label="भूमि पूजन फ़ोटो गैलरी">
+            <div class="gallery-head">
+                <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
+                <p class="drag-hint">पेज को ऊपर खींचें — गैलरी पन्ने की तरह खुलेगी</p>
+            </div>
 
-            <div class="coverflow-stage" id="coverflowStage">
-                <div class="coverflow-item" data-index="0" tabindex="0">
-                    <img src="1797919329577.jpg" alt="श्री बागेश्वर धाम मेडिकल एंड रिसर्च इंस्टीट्यूट का प्रस्तावित भवन डिज़ाइन">
-                    <p class="coverflow-caption">प्रस्तावित भवन डिज़ाइन</p>
-                </div>
-                <div class="coverflow-item" data-index="1" tabindex="0">
-                    <img src="modi-shila-poojan.webp" alt="बागेश्वर धाम कैंसर अस्पताल के शिला पूजन समारोह में प्रधानमंत्री नरेंद्र मोदी">
-                    <p class="coverflow-caption">PM मोदी — शिला पूजन समारोह</p>
-                </div>
-                <div class="coverflow-item" data-index="2" tabindex="0">
-                    <img src="murmu-bageshwar.webp" alt="राष्ट्रपति द्रौपदी मुर्मू के साथ धीरेंद्र कृष्ण शास्त्री">
-                    <p class="coverflow-caption">राष्ट्रपति द्रौपदी मुर्मू के साथ भेंट</p>
-                </div>
-                <div class="coverflow-item" data-index="3" tabindex="0">
-                    <img src="bhoomi-poojan-sthal.jpg" alt="बागेश्वर धाम कैंसर अस्पताल का शिला पूजन स्थल">
-                    <p class="coverflow-caption">शिला पूजन स्थल</p>
+            <div class="unfold-viewport" id="unfoldViewport">
+                <div class="unfold-sheet" id="unfoldSheet">
+                    <div class="stage-track" id="stageTrack">
+                        <article class="photo-card" tabindex="0">
+                            <img src="bhoomi-poojan-1.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 1">
+                            <div class="photo-meta">
+                                <p class="photo-caption">भूमि पूजन झलक — 1</p>
+                                <span class="photo-count">1 / 3</span>
+                            </div>
+                        </article>
+
+                        <article class="photo-card" tabindex="0">
+                            <img src="IMG_976d8c4e-ea38-4574-9937-6488b82ee219.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 2">
+                            <div class="photo-meta">
+                                <p class="photo-caption">भूमि पूजन झलक — 2</p>
+                                <span class="photo-count">2 / 3</span>
+                            </div>
+                        </article>
+
+                        <article class="photo-card" tabindex="0">
+                            <img src="IMG_19952545-adb6-44af-8ee7-95d8cc096fed.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 3">
+                            <div class="photo-meta">
+                                <p class="photo-caption">भूमि पूजन झलक — 3</p>
+                                <span class="photo-count">3 / 3</span>
+                            </div>
+                        </article>
+                    </div>
                 </div>
             </div>
 
-            <div class="coverflow-controls">
-                <button type="button" class="cf-btn" id="prevBtn" aria-label="पिछली फ़ोटो">&#8249;</button>
-                <div class="cf-dots" id="cfDots" role="tablist" aria-label="फ़ोटो संकेतक"></div>
-                <button type="button" class="cf-btn" id="nextBtn" aria-label="अगली फ़ोटो">&#8250;</button>
+            <div class="gallery-controls">
+                <button type="button" class="ctrl-btn" id="prevBtn" aria-label="पिछली फ़ोटो">&#8249;</button>
+                <div class="dots" id="dots" role="tablist" aria-label="फ़ोटो संकेतक"></div>
+                <button type="button" class="ctrl-btn" id="nextBtn" aria-label="अगली फ़ोटो">&#8250;</button>
             </div>
         </section>
 
@@ -388,161 +424,121 @@
 
     <script>
         (function () {
-            const gallerySection = document.getElementById('bhoomi-pojan');
-            const stage = document.getElementById('coverflowStage');
-            const items = Array.from(document.querySelectorAll('.coverflow-item'));
-            const dotsContainer = document.getElementById('cfDots');
+            const gallery = document.getElementById('bhoomi-pojan');
+            const viewport = document.getElementById('unfoldViewport');
+            const cards = Array.from(document.querySelectorAll('.photo-card'));
+            const dotsWrap = document.getElementById('dots');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
 
-            if (!items.length) return;
+            if (!cards.length) return;
 
-            let activeIndex = 0;
-            let unfoldProgress = 0; // 0 = बंद/स्टैक, 1 = पूरा खुला हुआ
-            let rafId = null;
+            let active = 0;
+            let raf = null;
 
-            items.forEach((item) => {
-                const img = item.querySelector('img');
+            cards.forEach((card, i) => {
+                const img = card.querySelector('img');
                 if (img) {
                     img.addEventListener('error', () => {
-                        img.style.backgroundColor = '#ffe0b2';
-                        img.alt = 'फ़ोटो उपलब्ध नहीं है — कृपया सही इमेज फ़ाइल रखें';
+                        img.alt = 'फ़ोटो फ़ाइल फ़ोल्डर में नहीं मिली';
+                        img.style.background = '#ffe0b2';
                     }, { once: true });
                 }
-            });
 
-            items.forEach((_, idx) => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
-                dot.className = 'cf-dot' + (idx === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', `फ़ोटो ${idx + 1}`);
-                dot.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+                dot.className = 'dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', `फ़ोटो ${i + 1}`);
                 dot.addEventListener('click', () => {
-                    activeIndex = idx;
-                    renderGallery();
+                    active = i;
+                    layoutCards();
                 });
-                dotsContainer.appendChild(dot);
+                dotsWrap.appendChild(dot);
+
+                card.addEventListener('click', () => {
+                    active = i;
+                    layoutCards();
+                });
             });
 
-            const dots = Array.from(document.querySelectorAll('.cf-dot'));
+            const dots = Array.from(document.querySelectorAll('.dot'));
 
-            function computeUnfold() {
-                const rect = gallerySection.getBoundingClientRect();
+            function updateUnfold() {
+                const rect = gallery.getBoundingClientRect();
                 const vh = window.innerHeight || 800;
-                // जैसे-जैसे सेक्शन नीचे से ऊपर आता है, 0 से 1 तक खुलता है
-                const raw = (vh - rect.top) / (vh * 0.62);
-                unfoldProgress = Math.max(0, Math.min(1, raw));
-                gallerySection.style.setProperty('--unfold', unfoldProgress.toFixed(3));
+                const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.58)));
+                gallery.style.setProperty('--open', progress.toFixed(3));
             }
 
-            function renderGallery() {
-                const total = items.length;
-                const isMobile = window.innerWidth <= 640;
-                const sideOffset = isMobile ? 115 : 215;
+            function layoutCards() {
+                const total = cards.length;
+                const compact = window.innerWidth <= 640;
 
-                items.forEach((item, idx) => {
-                    let offset = idx - activeIndex;
-                    if (offset > total / 2) offset -= total;
-                    if (offset < -total / 2) offset += total;
+                cards.forEach((card, i) => {
+                    let diff = i - active;
+                    if (diff > total / 2) diff -= total;
+                    if (diff < -total / 2) diff += total;
 
-                    // बंद अवस्था में कार्ड्स नीचे से फोल्ड होकर एक के ऊपर एक रहते हैं
-                    const foldY = (1 - unfoldProgress) * (56 + Math.abs(offset) * 14);
-                    const foldRotX = (1 - unfoldProgress) * 32;
-                    const foldScale = 0.84 + unfoldProgress * 0.16;
-
-                    if (offset === 0) {
-                        item.style.transform = `translate3d(0, ${foldY}px, 0) rotateX(${foldRotX}deg) scale(${foldScale})`;
-                        item.style.opacity = String(0.35 + unfoldProgress * 0.65);
-                        item.style.zIndex = '5';
-                        item.setAttribute('aria-hidden', 'false');
-                    } else if (Math.abs(offset) === 1) {
-                        const dir = offset > 0 ? 1 : -1;
-                        const x = dir * sideOffset * unfoldProgress;
-                        const tilt = dir * (isMobile ? 10 : 16) * unfoldProgress;
-                        const scale = (0.72 + unfoldProgress * 0.12);
-                        item.style.transform = `translate3d(${x}px, ${foldY + 8}px, 0) scale(${scale}) rotateY(${-tilt}deg)`;
-                        item.style.opacity = String(unfoldProgress * 0.82);
-                        item.style.zIndex = '3';
-                        item.setAttribute('aria-hidden', unfoldProgress < 0.2 ? 'true' : 'false');
+                    if (diff === 0) {
+                        card.style.transform = 'translate3d(0, 0, 0) scale(1)';
+                        card.style.opacity = '1';
+                        card.style.zIndex = '4';
+                    } else if (Math.abs(diff) === 1) {
+                        const dir = diff > 0 ? 1 : -1;
+                        const x = dir * (compact ? 36 : 80);
+                        card.style.transform = `translate3d(${x}px, 0, 0) scale(0.9)`;
+                        card.style.opacity = '0.45';
+                        card.style.zIndex = '2';
                     } else {
-                        const dir = offset > 0 ? 1 : -1;
-                        const x = dir * sideOffset * 1.45;
-                        item.style.transform = `translate3d(${x}px, ${foldY + 18}px, 0) scale(0.68)`;
-                        item.style.opacity = '0';
-                        item.style.zIndex = '1';
-                        item.setAttribute('aria-hidden', 'true');
+                        const dir = diff > 0 ? 1 : -1;
+                        card.style.transform = `translate3d(${dir * 130}px, 0, 0) scale(0.8)`;
+                        card.style.opacity = '0';
+                        card.style.zIndex = '1';
                     }
                 });
 
-                dots.forEach((dot, idx) => {
-                    const isActive = idx === activeIndex;
-                    dot.classList.toggle('active', isActive);
-                    dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === active));
+            }
+
+            function schedule() {
+                if (raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = null;
+                    updateUnfold();
                 });
             }
 
-            function scheduleUpdate() {
-                if (rafId) return;
-                rafId = requestAnimationFrame(() => {
-                    rafId = null;
-                    computeUnfold();
-                    renderGallery();
-                });
-            }
-
-            function goPrev() {
-                activeIndex = (activeIndex - 1 + items.length) % items.length;
-                renderGallery();
-            }
-
-            function goNext() {
-                activeIndex = (activeIndex + 1) % items.length;
-                renderGallery();
-            }
-
-            items.forEach((item, idx) => {
-                item.addEventListener('click', () => {
-                    activeIndex = idx;
-                    renderGallery();
-                });
-                item.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        activeIndex = idx;
-                        renderGallery();
-                    }
-                });
+            prevBtn.addEventListener('click', () => {
+                active = (active - 1 + cards.length) % cards.length;
+                layoutCards();
             });
 
-            // उंगली से बाएँ-दाएँ ड्रैग करके फ़ोटो बदलने के लिए
-            let touchStartX = 0;
-            stage.addEventListener('touchstart', (e) => {
-                touchStartX = e.touches[0].clientX;
+            nextBtn.addEventListener('click', () => {
+                active = (active + 1) % cards.length;
+                layoutCards();
+            });
+
+            let startX = 0;
+            viewport.addEventListener('touchstart', (e) => {
+                startX = e.touches[0].clientX;
             }, { passive: true });
 
-            stage.addEventListener('touchend', (e) => {
-                const dx = e.changedTouches[0].clientX - touchStartX;
+            viewport.addEventListener('touchend', (e) => {
+                const dx = e.changedTouches[0].clientX - startX;
                 if (Math.abs(dx) > 45) {
-                    if (dx < 0) goNext();
-                    else goPrev();
+                    active = dx < 0
+                        ? (active + 1) % cards.length
+                        : (active - 1 + cards.length) % cards.length;
+                    layoutCards();
                 }
             }, { passive: true });
 
-            prevBtn.addEventListener('click', goPrev);
-            nextBtn.addEventListener('click', goNext);
+            window.addEventListener('scroll', schedule, { passive: true });
+            window.addEventListener('resize', layoutCards);
 
-            gallerySection.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft') goPrev();
-                if (e.key === 'ArrowRight') goNext();
-            });
-
-            window.addEventListener('scroll', scheduleUpdate, { passive: true });
-            window.addEventListener('resize', scheduleUpdate);
-
-            computeUnfold();
-            renderGallery();
+            updateUnfold();
+            layoutCards();
         })();
     </script>
-
 </body>
 </html>
