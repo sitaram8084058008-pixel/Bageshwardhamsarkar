@@ -4,17 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट | Bageshwar Dham Cancer Hospital</title>
+    <meta name="description" content="छतरपुर (म.प्र.) स्थित ग्राम गढ़ा (बागेश्वर धाम) में निर्माणाधीन श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट की संपूर्ण जानकारी, भूमि पूजन फ़ोटो गैलरी, वीडियो, प्रमुख सुविधाएं और मार्ग निर्देश।">
+    <meta name="keywords" content="बागेश्वर धाम कैंसर अस्पताल, श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट, Bageshwar Dham Cancer Hospital, छतरपुर, गढ़ा, भूमि पूजन">
+    <meta name="theme-color" content="#8d2608">
+
+    <!-- Open Graph / WhatsApp Preview -->
+    <meta property="og:title" content="श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट | Bageshwar Dham Cancer Hospital">
+    <meta property="og:description" content="दवा और दुआ का अनूठा संगम — गरीब और जरूरतमंद कैंसर मरीजों की सेवा में समर्पित 100 बेड का आधुनिक अस्पताल।">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts: Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Hospital",
+      "name": "श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट",
+      "alternateName": "Bageshwar Dham Medical & Science Research Institute",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ग्राम गढ़ा, पोस्ट गंज",
+        "addressLocality": "छतरपुर",
+        "addressRegion": "मध्य प्रदेश",
+        "postalCode": "471105",
+        "addressCountry": "IN"
+      },
+      "medicalSpecialty": "Oncology"
+    }
+    </script>
+
     <style>
         :root {
             --primary: #d84315;
-            --primary-deep: #8d2608;
+            --primary-deep: #7f1f05;
+            --primary-mid: #b3300a;
             --accent: #ff8f00;
-            --paper: #fffdf9;
-            --paper-warm: #fff4e4;
-            --ink: #2b1d17;
-            --ink-soft: #644336;
-            --line: #f3d2a2;
-            --shadow-card: 0 20px 44px rgba(43, 29, 23, 0.14);
+            --gold: #ffd54f;
+            --paper: #fffaf3;
+            --paper-warm: #fff1dc;
+            --surface: #ffffff;
+            --ink: #2b1a13;
+            --ink-soft: #634234;
+            --line: #f0cfa0;
+            --shadow-soft: 0 12px 30px rgba(74, 28, 10, 0.08);
+            --shadow-card: 0 22px 48px rgba(43, 26, 19, 0.16);
         }
 
         * {
@@ -28,55 +65,165 @@
         }
 
         body {
-            background:
-                radial-gradient(circle at top, rgba(255, 179, 71, 0.2), transparent 50%),
-                var(--paper);
+            font-family: 'Noto Sans Devanagari', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             color: var(--ink);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.7;
+            line-height: 1.72;
             overflow-x: hidden;
+            background-color: var(--paper);
+            /* हल्का पारंपरिक मंडला-स्टाइल ज्यामितीय बैकग्राउंड पैटर्न */
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(255, 179, 71, 0.24), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(216, 67, 21, 0.14), transparent 34%),
+                radial-gradient(circle at 50% 85%, rgba(255, 143, 0, 0.12), transparent 40%),
+                radial-gradient(rgba(216, 67, 21, 0.05) 1px, transparent 1px);
+            background-size: auto, auto, auto, 28px 28px;
         }
 
-        header {
-            background: linear-gradient(125deg, var(--primary-deep), var(--primary) 55%, var(--accent));
-            color: #ffffff;
-            padding: 36px 7% 32px;
-            text-align: center;
-            border-bottom: 4px solid #ffd54f;
-            box-shadow: 0 10px 28px rgba(141, 38, 8, 0.16);
-        }
-
-        header h1 {
-            font-size: clamp(1.5rem, 3.4vw, 2.35rem);
-            letter-spacing: 0.3px;
-            margin-bottom: 8px;
-        }
-
-        header p {
-            font-size: clamp(0.92rem, 1.5vw, 1.06rem);
-            opacity: 0.95;
-        }
-
-        nav {
-            position: sticky;
+        /* Scroll Progress Bar */
+        .progress-bar {
+            position: fixed;
             top: 0;
-            z-index: 40;
-            background: rgba(109, 28, 6, 0.96);
-            backdrop-filter: blur(8px);
-            padding: 11px 16px;
+            left: 0;
+            height: 4px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--gold), var(--accent), var(--primary));
+            z-index: 100;
+            transition: width 0.08s linear;
+        }
+
+        /* Hero Header */
+        header.hero {
+            position: relative;
+            background:
+                radial-gradient(circle at 50% 0%, rgba(255, 213, 79, 0.28), transparent 55%),
+                linear-gradient(135deg, #5d1402 0%, var(--primary-deep) 35%, var(--primary) 72%, var(--accent) 100%);
+            color: #ffffff;
+            padding: 58px 7% 50px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+            box-shadow: 0 14px 36px rgba(93, 20, 2, 0.28);
+            overflow: hidden;
+        }
+
+        header.hero::before,
+        header.hero::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255, 224, 130, 0.26);
+            pointer-events: none;
+        }
+
+        header.hero::before {
+            top: -120px;
+            left: -80px;
+        }
+
+        header.hero::after {
+            bottom: -140px;
+            right: -70px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 248, 225, 0.16);
+            border: 1px solid rgba(255, 213, 79, 0.55);
+            color: #fff8e1;
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            backdrop-filter: blur(4px);
+        }
+
+        header.hero h1 {
+            font-size: clamp(1.75rem, 4vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            margin-bottom: 10px;
+            text-shadow: 0 4px 16px rgba(43, 12, 3, 0.35);
+        }
+
+        header.hero .subtitle {
+            font-size: clamp(0.96rem, 1.8vw, 1.15rem);
+            opacity: 0.96;
+            max-width: 720px;
+            margin: 0 auto 24px;
+        }
+
+        .hero-actions {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px 20px;
-            border-bottom: 1px solid rgba(255, 224, 130, 0.35);
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn:hover,
+        .btn:focus-visible {
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #ffe082, #ffb300);
+            color: #4a1403;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.12);
+            color: #fff8e1;
+            border: 1.5px solid rgba(255, 224, 130, 0.72);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            color: #ffffff;
+            box-shadow: 0 10px 20px rgba(127, 31, 5, 0.24);
+        }
+
+        /* Sticky Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(93, 20, 2, 0.96);
+            backdrop-filter: blur(10px);
+            padding: 10px 14px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px 14px;
+            border-bottom: 1px solid rgba(255, 213, 79, 0.35);
+            box-shadow: 0 6px 18px rgba(43, 18, 10, 0.18);
         }
 
         nav a {
             color: #fff8e1;
             text-decoration: none;
             font-weight: 600;
-            font-size: 0.94rem;
-            padding: 5px 12px;
+            font-size: 0.92rem;
+            padding: 6px 13px;
             border-radius: 999px;
             transition: background-color 0.2s ease, color 0.2s ease;
         }
@@ -89,21 +236,59 @@
         }
 
         .container {
-            max-width: 960px;
-            margin: 30px auto 48px;
+            max-width: 1020px;
+            margin: 30px auto 52px;
             padding: 0 18px;
         }
 
-        /* Straight Scroll-Unfold Gallery */
-        .unfold-gallery {
-            --open: 0;
+        .section,
+        .unfold-gallery,
+        .stats-strip {
+            scroll-margin-top: 76px;
+        }
+
+        /* Key Highlights / Stats Strip */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin: -22px 0 28px;
             position: relative;
-            background: linear-gradient(180deg, #fffaf2 0%, #f9e4c5 100%);
-            border: 1px solid rgba(216, 67, 21, 0.18);
+            z-index: 10;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px 14px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 1.55rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .stat-card span {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            font-weight: 600;
+        }
+
+        /* Scroll-Unfold Gallery */
+        .unfold-gallery {
+            --open: 1;
+            position: relative;
+            background: linear-gradient(180deg, #fffcf6 0%, #fae6c8 100%);
+            border: 1px solid rgba(216, 67, 21, 0.2);
             border-radius: 26px;
-            padding: 32px 22px 34px;
+            padding: 32px 20px 30px;
             margin-bottom: 28px;
-            box-shadow: 0 18px 42px rgba(74, 28, 10, 0.1);
+            box-shadow: 0 18px 42px rgba(74, 28, 10, 0.11);
             overflow: hidden;
         }
 
@@ -114,20 +299,18 @@
 
         .gallery-head h2 {
             color: var(--primary-deep);
-            font-size: clamp(1.25rem, 2.5vw, 1.68rem);
+            font-size: clamp(1.3rem, 2.5vw, 1.75rem);
             margin-bottom: 4px;
         }
 
         .drag-hint {
             font-size: 0.88rem;
             color: var(--ink-soft);
-            opacity: calc(1 - var(--open) * 0.72);
-            transition: opacity 0.2s ease;
         }
 
         .unfold-viewport {
             position: relative;
-            max-width: 720px;
+            max-width: 740px;
             margin: 0 auto;
             touch-action: pan-y;
         }
@@ -135,17 +318,15 @@
         .unfold-sheet {
             transform-origin: top center;
             transform:
-                translateY(calc((1 - var(--open)) * -20px))
-                scaleY(calc(0.55 + var(--open) * 0.45));
-            opacity: calc(0.2 + var(--open) * 0.8);
-            transition: transform 0.16s ease-out, opacity 0.16s ease-out;
-            will-change: transform, opacity;
+                translateY(calc((1 - var(--open)) * -14px))
+                scaleY(calc(0.82 + var(--open) * 0.18));
+            opacity: calc(0.55 + var(--open) * 0.45);
+            transition: transform 0.18s ease-out, opacity 0.18s ease-out;
         }
 
         .stage-track {
             position: relative;
             min-height: 360px;
-            height: auto;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -159,20 +340,21 @@
             padding: 12px 12px 14px;
             border: 1px solid rgba(255, 143, 0, 0.35);
             box-shadow: var(--shadow-card);
-            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
-            cursor: grab;
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+            cursor: pointer;
             user-select: none;
         }
 
-        .photo-card:active {
-            cursor: grabbing;
+        .photo-card:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 2px;
         }
 
         .photo-card img {
             width: 100%;
             height: auto;
-            max-height: 360px;
-            object-fit: contain;
+            max-height: 370px;
+            object-fit: cover;
             border-radius: 14px;
             display: block;
             background: #fbf4ea;
@@ -187,7 +369,7 @@
             min-height: 240px;
             border-radius: 14px;
             background: #fff6e8;
-            border: 1px dashed #e6a85c;
+            border: 1.5px dashed #e6a85c;
             color: var(--ink-soft);
             padding: 20px;
             text-align: center;
@@ -204,7 +386,7 @@
 
         .missing-note code {
             background: #ffffff;
-            padding: 2px 8px;
+            padding: 3px 9px;
             border-radius: 6px;
             border: 1px solid var(--line);
             color: var(--primary-deep);
@@ -216,19 +398,24 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             margin-top: 10px;
-            padding: 8px 10px;
+            padding: 8px 12px;
             border-radius: 12px;
             background: #fff7eb;
-            border: 1px solid rgba(243, 210, 162, 0.7);
+            border: 1px solid rgba(243, 210, 162, 0.75);
         }
 
         .photo-caption {
             font-weight: 700;
             color: var(--primary-deep);
-            font-size: 0.98rem;
-            letter-spacing: 0.15px;
+            font-size: 0.96rem;
+        }
+
+        .photo-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .photo-count {
@@ -241,12 +428,28 @@
             white-space: nowrap;
         }
 
+        .zoom-btn {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .zoom-btn:hover {
+            background: var(--primary-deep);
+        }
+
         .gallery-controls {
-            margin-top: 22px;
+            margin-top: 20px;
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 16px;
+            gap: 14px;
         }
 
         .ctrl-btn {
@@ -256,9 +459,9 @@
             border: none;
             background: linear-gradient(135deg, var(--primary-deep), var(--primary));
             color: #ffffff;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             cursor: pointer;
-            box-shadow: 0 10px 20px rgba(141, 38, 8, 0.24);
+            box-shadow: 0 10px 20px rgba(127, 31, 5, 0.24);
             transition: transform 0.16s ease, filter 0.2s ease;
         }
 
@@ -275,11 +478,11 @@
         }
 
         .dot {
-            width: 10px;
-            height: 10px;
+            width: 11px;
+            height: 11px;
             border-radius: 50%;
             border: none;
-            background: #f5bc76;
+            background: #f0b66f;
             cursor: pointer;
             transition: transform 0.2s ease, background-color 0.2s ease;
         }
@@ -289,67 +492,105 @@
             transform: scale(1.3);
         }
 
+        /* Quote Banner */
         .quote {
-            background: #fff3eb;
-            border-left: 5px solid var(--primary);
-            border-radius: 16px;
-            padding: 20px 24px;
-            margin-bottom: 24px;
+            background: linear-gradient(120deg, #fff3e0, #ffecd2);
+            border-left: 6px solid var(--primary);
+            border-radius: 18px;
+            padding: 24px 26px;
+            margin-bottom: 26px;
             text-align: center;
             font-style: italic;
+            font-weight: 600;
             color: var(--primary-deep);
-            font-size: 1.06rem;
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            box-shadow: var(--shadow-soft);
         }
 
+        /* Standard Sections */
         .section {
-            background: #ffffff;
-            border-radius: 18px;
-            padding: 26px;
-            margin-bottom: 22px;
-            border: 1px solid #f2dfd0;
-            box-shadow: 0 10px 24px rgba(43, 29, 23, 0.05);
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 24px;
+            border: 1px solid #f2dcc6;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #fff0d8;
         }
 
         .section h2 {
-            color: var(--primary);
-            font-size: 1.38rem;
-            margin-bottom: 12px;
+            color: var(--primary-deep);
+            font-size: clamp(1.25rem, 2.3vw, 1.5rem);
         }
 
         .section p {
             color: var(--ink-soft);
         }
 
-        .video-frame {
+        /* Video Section */
+        .video-wrapper {
             position: relative;
             width: 100%;
             aspect-ratio: 16 / 9;
             border-radius: 16px;
             overflow: hidden;
             border: 1px solid var(--line);
-            background: #2b1d17;
-            box-shadow: 0 12px 26px rgba(43, 29, 23, 0.08);
+            background: #22120b;
+            box-shadow: 0 14px 28px rgba(43, 26, 19, 0.14);
         }
 
-        .video-frame iframe {
+        .video-wrapper iframe {
             width: 100%;
             height: 100%;
             border: 0;
             display: block;
         }
 
+        .video-note {
+            margin-top: 10px;
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            background: #fff8ee;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px dashed var(--line);
+        }
+
+        /* Features Grid */
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 16px;
             margin-top: 14px;
         }
 
         .feature-box {
-            background: var(--paper-warm);
+            background: linear-gradient(180deg, #fffaf2, var(--paper-warm));
             border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 18px;
+            border-radius: 16px;
+            padding: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(127, 31, 5, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: inline-block;
         }
 
         .feature-box h3 {
@@ -358,98 +599,276 @@
             margin-bottom: 6px;
         }
 
-        footer {
-            background: #2b1d17;
-            color: #e6d5cb;
+        /* Location & Map */
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .info-item {
+            background: #fff9f0;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.94rem;
+        }
+
+        .info-item strong {
+            color: var(--primary-deep);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .map-frame {
+            width: 100%;
+            min-height: 260px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+        }
+
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 260px;
+            border: 0;
+            display: block;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(25, 11, 5, 0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 200;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-inner {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
             text-align: center;
-            padding: 22px;
-            font-size: 0.9rem;
+        }
+
+        .lightbox-inner img {
+            max-width: 100%;
+            max-height: 78vh;
+            border-radius: 14px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-caption {
+            color: #fff8e1;
+            margin-top: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -16px;
+            right: -6px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gold);
+            color: #3d1202;
+            font-size: 1.4rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Back to Top */
+        .top-btn {
+            position: fixed;
+            right: 18px;
+            bottom: 20px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
+            color: #fff;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(43, 26, 19, 0.28);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.2s ease;
+            z-index: 60;
+        }
+
+        .top-btn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .top-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background: #23120b;
+            color: #ead8cc;
+            text-align: center;
+            padding: 28px 18px;
+            font-size: 0.92rem;
+            border-top: 4px solid var(--primary);
+        }
+
+        footer p + p {
+            margin-top: 6px;
+            opacity: 0.85;
+            font-size: 0.84rem;
         }
 
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
-            .unfold-sheet, .photo-card { transition: none; }
+            .unfold-sheet, .photo-card, .feature-box { transition: none; }
+        }
+
+        @media (max-width: 760px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 640px) {
+            header.hero { padding: 42px 16px 38px; }
             .stage-track { min-height: 295px; }
-            .photo-card img { max-height: 260px; }
-            .missing-note { min-height: 200px; }
+            .photo-card img { max-height: 255px; }
+            .missing-note { min-height: 195px; }
             .section { padding: 20px; }
         }
     </style>
 </head>
 <body>
 
-    <header>
+    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+    <header class="hero" id="top">
+        <div class="hero-badge">🛕 जनसेवा एवं चिकित्सा संकल्प • ग्राम गढ़ा</div>
         <h1>श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट</h1>
-        <p>Bageshwar Dham Medical &amp; Science Research Institute, Chhatarpur (M.P.)</p>
+        <p class="subtitle">Bageshwar Dham Medical &amp; Science Research Institute, Chhatarpur (M.P.) — आधुनिक कैंसर उपचार और आध्यात्मिक सेवा का पावन केंद्र।</p>
+        <div class="hero-actions">
+            <a href="#bhoomi-pojan" class="btn btn-gold">📸 फ़ोटो गैलरी देखें</a>
+            <a href="#video" class="btn btn-outline">▶ वीडियो देखें</a>
+            <a href="#location" class="btn btn-outline">📍 मार्ग निर्देश</a>
+        </div>
     </header>
 
     <nav aria-label="मुख्य नेविगेशन">
-        <a href="#about">परियोजना परिचय</a>
         <a href="#bhoomi-pojan">भूमि पूजन फ़ोटो</a>
         <a href="#video">वीडियो</a>
+        <a href="#about">परियोजना परिचय</a>
         <a href="#facilities">प्रमुख सुविधाएं</a>
-        <a href="#location">पता और संपर्क</a>
+        <a href="#location">पता और नक्शा</a>
     </nav>
 
     <main class="container">
 
+        <section class="stats-strip" aria-label="मुख्य आंकड़े">
+            <div class="stat-card">
+                <strong>25 एकड़</strong>
+                <span>विशाल परिसर क्षेत्र</span>
+            </div>
+            <div class="stat-card">
+                <strong>100 बेड</strong>
+                <span>प्रथम चरण की क्षमता</span>
+            </div>
+            <div class="stat-card">
+                <strong>50 + 50</strong>
+                <span>कैंसर एवं जनरल मेडिसिन</span>
+            </div>
+            <div class="stat-card">
+                <strong>निशुल्क</strong>
+                <span>जरूरतमंद मरीजों की सेवा</span>
+            </div>
+        </section>
+
         <section class="unfold-gallery" id="bhoomi-pojan" aria-roledescription="carousel" aria-label="भूमि पूजन फ़ोटो गैलरी">
             <div class="gallery-head">
                 <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
-                <p class="drag-hint">पेज को ऊपर खींचें — गैलरी पन्ने की तरह खुलेगी</p>
+                <p class="drag-hint">स्वाइप करें, तीर बटन दबाएँ या फ़ोटो बड़ा देखने के लिए "ज़ूम" पर क्लिक करें</p>
             </div>
 
             <div class="unfold-viewport" id="unfoldViewport">
                 <div class="unfold-sheet" id="unfoldSheet">
                     <div class="stage-track" id="stageTrack">
                         <article class="photo-card" tabindex="0">
-                            <img src="bhoomi-poojan-1.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 1">
+                            <img src="bhoomi-poojan-1.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 1" loading="lazy">
                             <div class="missing-note">
                                 <strong>फ़ोटो लोड नहीं हुई</strong>
                                 <code>bhoomi-poojan-1.jpg</code>
                             </div>
                             <div class="photo-meta">
                                 <p class="photo-caption">भूमि पूजन झलक — 1</p>
-                                <span class="photo-count">1 / 4</span>
+                                <div class="photo-actions">
+                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
+                                    <span class="photo-count">1 / 4</span>
+                                </div>
                             </div>
                         </article>
 
                         <article class="photo-card" tabindex="0">
-                            <img src="IMG_976d8c4e-ea38-4574-9937-6488b82ee219.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 2">
+                            <img src="IMG_976d8c4e-ea38-4574-9937-6488b82ee219.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 2" loading="lazy">
                             <div class="missing-note">
                                 <strong>फ़ोटो लोड नहीं हुई</strong>
                                 <code>IMG_976d8c4e-ea38-4574-9937-6488b82ee219.jpg</code>
                             </div>
                             <div class="photo-meta">
                                 <p class="photo-caption">भूमि पूजन झलक — 2</p>
-                                <span class="photo-count">2 / 4</span>
+                                <div class="photo-actions">
+                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
+                                    <span class="photo-count">2 / 4</span>
+                                </div>
                             </div>
                         </article>
 
                         <article class="photo-card" tabindex="0">
-                            <img src="IMG_19952545-adb6-44af-8ee7-95d8cc096fed.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 3">
+                            <img src="IMG_19952545-adb6-44af-8ee7-95d8cc096fed.jpg" alt="बागेश्वर धाम भूमि पूजन झलक 3" loading="lazy">
                             <div class="missing-note">
                                 <strong>फ़ोटो लोड नहीं हुई</strong>
                                 <code>IMG_19952545-adb6-44af-8ee7-95d8cc096fed.jpg</code>
                             </div>
                             <div class="photo-meta">
                                 <p class="photo-caption">भूमि पूजन झलक — 3</p>
-                                <span class="photo-count">3 / 4</span>
+                                <div class="photo-actions">
+                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
+                                    <span class="photo-count">3 / 4</span>
+                                </div>
                             </div>
                         </article>
 
                         <article class="photo-card" tabindex="0">
-                            <img src="Screenshot_2026_1222_121054.jpg" alt="बागेश्वर धाम स्क्रीनशॉट झलक">
+                            <img src="Screenshot_2026_1222_121054.jpg" alt="बागेश्वर धाम स्क्रीनशॉट झलक" loading="lazy">
                             <div class="missing-note">
                                 <strong>फ़ोटो लोड नहीं हुई</strong>
                                 <code>Screenshot_2026_1222_121054.jpg</code>
                             </div>
                             <div class="photo-meta">
                                 <p class="photo-caption">स्क्रीनशॉट झलक</p>
-                                <span class="photo-count">4 / 4</span>
+                                <div class="photo-actions">
+                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
+                                    <span class="photo-count">4 / 4</span>
+                                </div>
                             </div>
                         </article>
                     </div>
@@ -468,8 +887,11 @@
         </blockquote>
 
         <section class="section" id="video">
-            <h2>भूमि पूजन और संकल्प वीडियो</h2>
-            <div class="video-frame">
+            <div class="section-title">
+                <h2>भूमि पूजन और संकल्प वीडियो</h2>
+            </div>
+            <div class="video-wrapper">
+                <!-- नीचे VIDEO_ID की जगह अपने असली YouTube वीडियो की ID डालें -->
                 <iframe
                     src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
                     title="श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट वीडियो"
@@ -478,47 +900,99 @@
                     allowfullscreen>
                 </iframe>
             </div>
+            <p class="video-note">
+                नोट: वीडियो चलाने के लिए HTML कोड में <code>VIDEO_ID</code> को असली YouTube वीडियो ID से बदल दें (उदाहरण: <code>youtube.com/watch?v=<strong>abc123XYZ</strong></code> से सिर्फ़ <code>abc123XYZ</code>)।
+            </p>
         </section>
 
         <section class="section" id="about">
-            <h2>अस्पताल के बारे में</h2>
+            <div class="section-title">
+                <h2>अस्पताल के बारे में</h2>
+            </div>
             <p>
-                मध्य प्रदेश के छतरपुर जिले स्थित ग्राम गढ़ा (बागेश्वर धाम) में गरीब और जरूरतमंद कैंसर मरीजों के निशुल्क और आधुनिक उपचार के लिए <strong>बालाजी सरकार कैंसर इंस्टीट्यूट</strong> का निर्माण किया जा रहा है। लगभग 25 एकड़ भूमि पर बन रहा यह संस्थान आधुनिक चिकित्सा विज्ञान और आध्यात्मिक सेवा का अनूठा केंद्र होगा।
+                मध्य प्रदेश के छतरपुर जिले स्थित ग्राम गढ़ा (बागेश्वर धाम) में गरीब और जरूरतमंद कैंसर मरीजों के निशुल्क और आधुनिक उपचार के लिए <strong>बालाजी सरकार कैंसर इंस्टीट्यूट</strong> का निर्माण किया जा रहा है। लगभग 25 एकड़ भूमि पर बन रहा यह संस्थान आधुनिक चिकित्सा विज्ञान और आध्यात्मिक सेवा का अनूठा केंद्र होगा, जहाँ मरीजों के साथ उनके परिजनों की देखभाल और सम्मान का भी पूरा ध्यान रखा जाएगा।
             </p>
         </section>
 
         <section class="section" id="facilities">
-            <h2>प्रमुख सुविधाएं और विशेषताएं</h2>
+            <div class="section-title">
+                <h2>प्रमुख सुविधाएं और विशेषताएं</h2>
+            </div>
             <div class="features-grid">
                 <div class="feature-box">
+                    <span class="feature-icon" aria-hidden="true">🏥</span>
                     <h3>100 बेड की क्षमता</h3>
                     <p>पहले चरण में 100 बेड (50 कैंसर उपचार और 50 जनरल मेडिसिन के लिए) और अत्याधुनिक ऑपरेशन थिएटर।</p>
                 </div>
                 <div class="feature-box">
+                    <span class="feature-icon" aria-hidden="true">🩺</span>
                     <h3>आधुनिक कैंसर इलाज</h3>
-                    <p>रेडिएशन थेरेपी, कीमोथेरेपी, डायग्नोस्टिक सेंटर और विशेषज्ञ डॉक्टरों की टीम।</p>
+                    <p>रेडिएशन थेरेपी, कीमोथेरेपी, डायग्नोस्टिक सेंटर और विशेषज्ञ डॉक्टरों की समर्पित टीम।</p>
                 </div>
                 <div class="feature-box">
+                    <span class="feature-icon" aria-hidden="true">🍲</span>
                     <h3>धर्मशाला और सात्विक भोजन</h3>
                     <p>मरीजों के परिजनों के ठहरने के लिए विशाल धर्मशाला और शुद्ध सात्विक भोजन की व्यवस्था।</p>
                 </div>
                 <div class="feature-box">
-                    <h3>रिसर्च सेंटर</h3>
-                    <p>भविष्य में मेडिकल कॉलेज और कैंसर अनुसंधान केंद्र का भी विस्तार किया जाएगा।</p>
+                    <span class="feature-icon" aria-hidden="true">🔬</span>
+                    <h3>मेडिकल कॉलेज व रिसर्च</h3>
+                    <p>भविष्य में मेडिकल कॉलेज और कैंसर अनुसंधान केंद्र का भी चरणबद्ध विस्तार किया जाएगा।</p>
                 </div>
             </div>
         </section>
 
         <section class="section" id="location">
-            <h2>पता और पहुँचने का मार्ग</h2>
-            <p><strong>स्थान:</strong> ग्राम गढ़ा, पोस्ट गंज, जिला छतरपुर, मध्य प्रदेश - 471105</p>
-            <p><strong>नजदीकी रेलवे स्टेशन:</strong> छतरपुर (MCSC) एवं खजुराहो (KURJ)</p>
+            <div class="section-title">
+                <h2>पता और पहुँचने का मार्ग</h2>
+                <a href="https://maps.google.com/?q=Bageshwar+Dham+Gadha+Chhatarpur+Madhya+Pradesh+471105" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">Google Maps में खोलें</a>
+            </div>
+            <div class="location-grid">
+                <div class="info-list">
+                    <div class="info-item">
+                        <strong>📍 पूरा पता</strong>
+                        ग्राम गढ़ा, पोस्ट गंज, जिला छतरपुर, मध्य प्रदेश - 471105
+                    </div>
+                    <div class="info-item">
+                        <strong>🚆 नजदीकी रेलवे स्टेशन</strong>
+                        छतरपुर (MCSC) एवं खजुराहो (KURJ)
+                    </div>
+                    <div class="info-item">
+                        <strong>✈️ नजदीकी हवाई अड्डा</strong>
+                        खजुराहो एयरपोर्ट (HJR)
+                    </div>
+                    <div class="info-item">
+                        <strong>🛣️ सड़क मार्ग</strong>
+                        राष्ट्रीय राजमार्ग के माध्यम से छतरपुर, खजुराहो और पन्ना से सीधी पहुँच।
+                    </div>
+                </div>
+                <div class="map-frame">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Bageshwar%20Dham%20Gadha%20Chhatarpur%20Madhya%20Pradesh%20471105&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        title="बागेश्वर धाम मानचित्र"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
         </section>
 
     </main>
 
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="बड़ी फ़ोटो दृश्य">
+        <div class="lightbox-inner">
+            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="बंद करें">&times;</button>
+            <img id="lightboxImg" src="" alt="">
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+        </div>
+    </div>
+
+    <button type="button" class="top-btn" id="topBtn" aria-label="ऊपर जाएँ">&#8679;</button>
+
     <footer>
         <p>© 2026 बागेश्वर धाम जनसेवा एवं चिकित्सा संकल्प | ग्राम गढ़ा, छतरपुर (म.प्र.)</p>
+        <p>सेवा • समर्पण • संवेदना</p>
     </footer>
 
     <script>
@@ -530,8 +1004,13 @@
             const dotsWrap = document.getElementById('dots');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
+            const progressBar = document.getElementById('progressBar');
+            const topBtn = document.getElementById('topBtn');
 
-            if (!cards.length) return;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            const lightboxCaption = document.getElementById('lightboxCaption');
+            const lightboxClose = document.getElementById('lightboxClose');
 
             let active = 0;
             let raf = null;
@@ -547,13 +1026,38 @@
                 const activeCard = cards[active];
                 if (!activeCard || !track) return;
                 const h = activeCard.offsetHeight;
-                if (h > 0) {
-                    track.style.height = `${h + 16}px`;
-                }
+                if (h > 0) track.style.height = `${h + 18}px`;
             }
+
+            function openLightbox(card) {
+                const img = card.querySelector('img');
+                const cap = card.querySelector('.photo-caption');
+                if (!img || card.classList.contains('is-missing')) return;
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightboxCaption.textContent = cap ? cap.textContent : '';
+                lightbox.classList.add('open');
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('open');
+                lightboxImg.src = '';
+            }
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+                    closeLightbox();
+                }
+            });
 
             cards.forEach((card, i) => {
                 const img = card.querySelector('img');
+                const zoomBtn = card.querySelector('[data-zoom]');
+
                 if (img) {
                     if (img.complete && img.naturalWidth === 0) {
                         card.classList.add('is-missing');
@@ -568,6 +1072,13 @@
                     }, { once: true });
                 }
 
+                if (zoomBtn) {
+                    zoomBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        openLightbox(card);
+                    });
+                }
+
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.className = 'dot' + (i === 0 ? ' active' : '');
@@ -579,17 +1090,28 @@
                 dotsWrap.appendChild(dot);
 
                 card.addEventListener('click', () => {
-                    active = i;
-                    layoutCards();
+                    if (active === i) {
+                        openLightbox(card);
+                    } else {
+                        active = i;
+                        layoutCards();
+                    }
                 });
             });
 
             const dots = Array.from(document.querySelectorAll('.dot'));
 
-            function updateUnfold() {
+            function updateScrollUI() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                progressBar.style.width = `${pct.toFixed(1)}%`;
+
+                topBtn.classList.toggle('show', scrollTop > 360);
+
                 const rect = gallery.getBoundingClientRect();
                 const vh = window.innerHeight || 800;
-                const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh * 0.58)));
+                const progress = Math.max(0.2, Math.min(1, (vh - rect.top) / (vh * 0.55)));
                 gallery.style.setProperty('--open', progress.toFixed(3));
             }
 
@@ -602,19 +1124,23 @@
                     if (diff > total / 2) diff -= total;
                     if (diff < -total / 2) diff += total;
 
+                    const isCurrent = diff === 0;
+                    card.setAttribute('aria-hidden', String(!isCurrent));
+                    if ('inert' in card) card.inert = !isCurrent;
+
                     if (diff === 0) {
                         card.style.transform = 'translate3d(0, 0, 0) scale(1)';
                         card.style.opacity = '1';
                         card.style.zIndex = '4';
                     } else if (Math.abs(diff) === 1) {
                         const dir = diff > 0 ? 1 : -1;
-                        const x = dir * (compact ? 36 : 80);
+                        const x = dir * (compact ? 38 : 88);
                         card.style.transform = `translate3d(${x}px, 0, 0) scale(0.9)`;
-                        card.style.opacity = '0.45';
+                        card.style.opacity = '0.45' ;
                         card.style.zIndex = '2';
                     } else {
                         const dir = diff > 0 ? 1 : -1;
-                        card.style.transform = `translate3d(${dir * 130}px, 0, 0) scale(0.8)`;
+                        card.style.transform = `translate3d(${dir * 135}px, 0, 0) scale(0.8)`;
                         card.style.opacity = '0';
                         card.style.zIndex = '1';
                     }
@@ -624,11 +1150,11 @@
                 requestAnimationFrame(syncStageHeight);
             }
 
-            function schedule() {
+            function scheduleScroll() {
                 if (raf) return;
                 raf = requestAnimationFrame(() => {
                     raf = null;
-                    updateUnfold();
+                    updateScrollUI();
                 });
             }
 
@@ -640,6 +1166,16 @@
             nextBtn.addEventListener('click', () => {
                 active = (active + 1) % cards.length;
                 layoutCards();
+            });
+
+            gallery.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    active = (active - 1 + cards.length) % cards.length;
+                    layoutCards();
+                } else if (e.key === 'ArrowRight') {
+                    active = (active + 1) % cards.length;
+                    layoutCards();
+                }
             });
 
             let startX = 0;
@@ -657,11 +1193,15 @@
                 }
             }, { passive: true });
 
-            window.addEventListener('scroll', schedule, { passive: true });
+            topBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            window.addEventListener('scroll', scheduleScroll, { passive: true });
             window.addEventListener('resize', layoutCards);
 
             syncCounts();
-            updateUnfold();
+            updateScrollUI();
             layoutCards();
         })();
     </script>
