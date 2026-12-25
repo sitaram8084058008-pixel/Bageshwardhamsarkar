@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कन्या विवाह महोत्सव</title>
+  <style>
+    :root {
+      --bg: #0b0711;
+      --panel: #191026;
+      --panel-2: #251738;
+      --gold: #f5c542;
+      --accent: #ff6b8b;
+      --text: #fff9fc;
+      --muted: #dfd3ea;
+      --line: rgba(245, 197, 66, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, "Noto Sans Devanagari", sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 107, 139, 0.2), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(245, 197, 66, 0.18), transparent 42%),
+        linear-gradient(155deg, #0b0711 0%, #160c24 55%, #0e0614 100%);
+      padding-bottom: 64px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 7, 17, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { color: var(--gold); font-weight: 800; text-decoration: none; font-size: 1.15rem; }
+    .links { display: flex; gap: 18px; list-style: none; }
+    .links a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+    .links a:hover { color: var(--gold); }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 26px 20px 0; display: grid; gap: 24px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 36px 24px;
+      background: linear-gradient(135deg, rgba(72, 20, 56, 0.85), rgba(24, 14, 38, 0.95));
+    }
+
+    h1, h2 { color: var(--gold); margin-bottom: 12px; }
+    p { color: var(--muted); }
+
+    .video-box {
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #000;
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .video-box iframe { width: 100%; height: 100%; border: 0; }
+
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: center; }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #160c24;
+      font-weight: 800;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn.ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); padding: 10px 18px; }
+    .btn.active, .btn:hover { background: var(--accent); color: #fff; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .photo {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+    }
+    .photo img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .photo figcaption { padding: 12px 14px; color: var(--muted); font-size: 0.92rem; }
+
+    .qr-box {
+      text-align: center;
+      max-width: 780px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 28px;
+    }
+    .qr-frame {
+      background: #fff;
+      padding: 28px;
+      border-radius: 26px;
+      display: inline-block;
+      margin: 16px 0 24px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+    .qr-frame img {
+      display: block;
+      width: min(520px, 86vw);
+      height: auto;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal-inner {
+      background: #fff;
+      padding: 24px;
+      border-radius: 24px;
+      max-width: 92vw;
+      max-height: 92vh;
+      text-align: center;
+    }
+    .modal-inner img {
+      display: block;
+      max-width: 82vw;
+      max-height: 74vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">कन्या विवाह महोत्सव</a>
+      <ul class="links">
+        <li><a href="#video">वीडियो</a></li>
+        <li><a href="#photos">फ़ोटो</a></li>
+        <li><a href="#qr">QR</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card hero">
+      <h1>कन्या विवाह महोत्सव</h1>
+      <p>बागेश्वर धाम कन्या विवाह महोत्सव वीडियो, फ़ोटो गैलरी और बड़ा QR सेक्शन।</p>
+    </section>
+
+    <section class="card" id="video">
+      <h2>समारोह वीडियो</h2>
+      <div class="video-box">
+        <iframe
+          id="ytFrame"
+          src="https://www.youtube.com/embed/2Mbt9mFC6X4"
+          title="गुरुदेव ने किया 2026 के कन्या विवाह महोत्सव का एलान"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="row">
+        <button class="btn ghost active" type="button" data-id="2Mbt9mFC6X4">2026 एलान (मुख्य)</button>
+        <button class="btn ghost" type="button" data-id="ubKT9LKzZsw">51 कन्या विवाह</button>
+        <button class="btn ghost" type="button" data-id="uhf479AJekc">300 कन्या विवाह</button>
+        <a id="ytWatch" class="btn" href="https://youtu.be/2Mbt9mFC6X4?si=dgyRPMTHsu2dr9IA" target="_blank" rel="noopener noreferrer">YouTube पर खोलें</a>
+      </div>
+    </section>
+
+    <section class="card" id="photos">
+      <h2>आयोजन फ़ोटो</h2>
+      <div class="gallery">
+        <figure class="photo">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNas4jzoxiI-IE0pjeeWfSuYfEtEvNx6VDZNKA9Iw_aQ&s=10"
+            alt="फ़ोटो 1"
+            data-fallback="assets/photo1.jpg"
+            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';}"
+          />
+          <figcaption>झलक 1 (fallback: assets/photo1.jpg)</figcaption>
+        </figure>
+        <figure class="photo">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRG91S6eniGhE0scW8oJC1tjwlm7Clv-PbLYRI5uIXvrg&s=10"
+            alt="फ़ोटो 2"
+            data-fallback="assets/photo2.jpg"
+            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';}"
+          />
+          <figcaption>झलक 2 (fallback: assets/photo2.jpg)</figcaption>
+        </figure>
+        <figure class="photo">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZv796MMSpozzHnNKaf1jsbPcWKRygyG7xKQo4KwWnkw&s=10"
+            alt="फ़ोटो 3"
+            data-fallback="assets/photo3.jpg"
+            onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src=this.dataset.fallback;}else{this.style.display='none';}"
+          />
+          <figcaption>झलक 3 (fallback: assets/photo3.jpg)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card qr-box" id="qr">
+      <h2>कन्या विवाह QR</h2>
+      <div class="qr-frame" onclick="openQrModal()" title="बड़ा करने के लिए क्लिक करें">
+        <img src="https://bageshwardham.co.in/uploads/1789118769711-837435252.png" alt="कन्या विवाह QR कोड" />
+      </div>
+      <div class="row">
+        <button class="btn ghost" type="button" onclick="openQrModal()">QR फ़ुल-स्क्रीन देखें</button>
+        <a class="btn" href="https://bageshwardham.co.in/#/donate" target="_blank" rel="noopener noreferrer">आधिकारिक पेज खोलें</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="qrModal" onclick="closeQrModal(event)">
+    <div class="modal-inner" onclick="event.stopPropagation()">
+      <img src="https://bageshwardham.co.in/uploads/1789118769711-837435252.png" alt="बड़ा QR कोड" />
+      <button class="btn" type="button" onclick="closeQrModal()">बंद करें</button>
+    </div>
+  </div>
+
+  <script>
+    const frame = document.getElementById("ytFrame");
+    const watch = document.getElementById("ytWatch");
+    const btns = document.querySelectorAll("[data-id]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const id = btn.dataset.id;
+        frame.src = `https://www.youtube.com/embed/${id}`;
+        watch.href = `https://www.youtube.com/watch?v=${id}`;
+      });
+    });
+
+    const modal = document.getElementById("qrModal");
+    function openQrModal() { modal.classList.add("open"); }
+    function closeQrModal() { modal.classList.remove("open"); }
+  </script>
+</body>
+</html>
