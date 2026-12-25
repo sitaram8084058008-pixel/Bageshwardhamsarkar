@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>माँ अन्नपूर्णा रसोई सेवा — पूर्ण कोड</title>
+  <title>माँ अन्नपूर्णा रसोई सेवा — पूरा कोड</title>
   <style>
     :root {
       --bg: #140d09;
@@ -40,12 +40,12 @@
     .links a:hover { color: var(--accent); }
 
     .top-banner {
-      position: relative; min-height: 300px; display: flex; align-items: center; overflow: hidden;
+      position: relative; min-height: 320px; display: flex; align-items: center; overflow: hidden;
       border-bottom: 1px solid var(--border); background: #1c1009;
     }
     .banner-bg-img {
       position: absolute; inset: -12% 0; width: 100%; height: 124%;
-      object-fit: cover; object-position: center 22%; opacity: 0.35;
+      object-fit: cover; object-position: center 22%; opacity: 0.42;
       filter: saturate(1.15) drop-shadow(0 0 28px rgba(251, 191, 36, 0.28));
       pointer-events: none;
     }
@@ -53,7 +53,7 @@
       position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(90deg, rgba(20, 13, 9, 0.94) 0%, rgba(20, 13, 9, 0.72) 55%, rgba(249, 115, 22, 0.22) 100%);
     }
-    .banner-inner { position: relative; z-index: 2; max-width: 1180px; width: 100%; margin: 0 auto; padding: 34px 20px; }
+    .banner-inner { position: relative; z-index: 2; max-width: 1180px; width: 100%; margin: 0 auto; padding: 36px 20px; }
     .banner-inner h1 { font-size: clamp(1.65rem, 3.3vw, 2.35rem); margin-bottom: 8px; }
     .banner-inner p { color: var(--muted); }
 
@@ -71,12 +71,6 @@
     .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; }
     .card img { width: 100%; height: 360px; object-fit: cover; object-position: center 20%; display: block; }
     .card p { padding: 12px 14px; font-size: 0.96rem; color: var(--muted); font-weight: 600; }
-
-    .devi-full-img {
-      width: 100%; max-width: 640px; height: auto; object-fit: contain;
-      border-radius: 12px; border: 1px solid var(--border);
-      display: block; margin: 0 auto; background: #0f0906; cursor: pointer;
-    }
 
     .qr-wrap { display: flex; justify-content: center; }
     .qr-card {
@@ -110,19 +104,23 @@
       <a class="brand" href="#">माँ अन्नपूर्णा रसोई सेवा</a>
       <nav class="links">
         <a href="#videos">वीडियो</a>
-        <a href="#photos">खाने के फ़ोटो</a>
-        <a href="#devi-full">माँ अन्नपूर्णा</a>
+        <a href="#photos">फ़ोटो</a>
         <a href="#qr">QR कार्ड</a>
       </nav>
     </div>
   </header>
 
   <section class="top-banner">
-    <img class="banner-bg-img" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Annapurna_devi.jpg?utm_source=bh.wikipedia.org&utm_campaign=index&utm_content=original" alt="" aria-hidden="true" />
+    <img
+      class="banner-bg-img"
+      src="https://tiimg.tistatic.com/fp/1/004/569/marble-annapurna-mata-statues-066.jpg"
+      alt=""
+      aria-hidden="true"
+    />
     <div class="banner-overlay" aria-hidden="true"></div>
     <div class="banner-inner">
       <h1>माँ अन्नपूर्णा रसोई सेवा</h1>
-      <p>पूरा फ़्रेम चित्र, वीडियो प्लेयर, खाने के फ़ोटो और डिज़ाइनर QR कार्ड।</p>
+      <p>संगमरमर की माँ अन्नपूर्णा मूर्ति बैकग्राउंड मिक्स, वीडियो प्लेयर, फ़ोटो और डिज़ाइनर QR कार्ड।</p>
     </div>
   </section>
 
@@ -140,7 +138,7 @@
     </section>
 
     <section class="box" id="photos">
-      <h2>खाने और सहयोग बैनर फ़ोटो</h2>
+      <h2>फ़ोटो</h2>
       <div class="grid">
         <article class="card" data-src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg">
           <img src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg" alt="अन्नपूर्णा रसोई भोजन वितरण" />
@@ -151,15 +149,6 @@
           <p>सहयोग बैनर (सत्यापन आवश्यक)</p>
         </article>
       </div>
-    </section>
-
-    <section class="box" id="devi-full">
-      <h2>माँ अन्नपूर्णा देवी — पूरा चित्र</h2>
-      <img
-        class="devi-full-img zoomable"
-        src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRbaRSppfvMxD3_H-FVUO2YkpO0iPkRy-r5lPkRCdVvn11lX2__IeeguwImevWSvpGwYTBDiQSh6p2qjvM"
-        alt="माँ अन्नपूर्णा देवी का पूरा चित्र"
-      />
     </section>
 
     <section class="box qr-wrap" id="qr">
@@ -190,9 +179,9 @@
 
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lbImg");
-    document.querySelectorAll(".card, .zoomable").forEach((el) => {
+    document.querySelectorAll(".card").forEach((el) => {
       el.addEventListener("click", () => {
-        const src = el.dataset.src || el.src;
+        const src = el.dataset.src;
         if (!src) return;
         lbImg.src = src;
         lb.classList.add("open");
