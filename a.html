@@ -3,134 +3,202 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>माँ अन्नपूर्णा रसोई सेवा — डिज़ाइनर QR कार्ड</title>
+  <title>माँ अन्नपूर्णा रसोई सेवा — पूर्ण कोड</title>
   <style>
     :root {
       --bg: #140d09;
       --surface: #21150f;
-      --border: #7c3f1d;
-      --gold: #fbbf24;
+      --surface-2: #2c1c14;
+      --border: #5c331b;
       --accent: #f97316;
+      --gold: #fbbf24;
       --text: #fff7ed;
       --muted: #fed7aa;
+      --radius: 14px;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: system-ui, "Noto Sans Devanagari", sans-serif;
-      background: radial-gradient(circle at top, rgba(251, 191, 36, 0.14), transparent 45%), var(--bg);
+      background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      line-height: 1.65;
     }
 
-    .qr-card {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(165deg, #2a1911 0%, #1a100b 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 36px rgba(249, 115, 22, 0.18);
-      text-align: center;
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(20, 13, 9, 0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
-    .qr-pill {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      margin-bottom: 10px;
+    .nav {
+      max-width: 1180px; margin: 0 auto; padding: 13px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .qr-card h2 { font-size: 1.35rem; color: var(--text); margin-bottom: 4px; }
-    .qr-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 18px; }
+    .brand { font-weight: 800; color: var(--muted); text-decoration: none; }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .links a { color: var(--text); text-decoration: none; font-size: 0.92rem; }
+    .links a:hover { color: var(--accent); }
 
-    .qr-frame {
-      position: relative;
-      width: 248px;
-      height: 248px;
-      margin: 0 auto 18px;
-      padding: 14px;
-      border-radius: 20px;
-      background: #fffaf5;
-      box-shadow: inset 0 0 0 3px #f97316, 0 12px 28px rgba(0, 0, 0, 0.4);
+    .top-banner {
+      position: relative; min-height: 300px; display: flex; align-items: center; overflow: hidden;
+      border-bottom: 1px solid var(--border); background: #1c1009;
     }
-    .qr-frame::before,
-    .qr-frame::after {
-      content: "";
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border-color: var(--gold);
-      border-style: solid;
+    .banner-bg-img {
+      position: absolute; inset: -12% 0; width: 100%; height: 124%;
+      object-fit: cover; object-position: center 22%; opacity: 0.35;
+      filter: saturate(1.15) drop-shadow(0 0 28px rgba(251, 191, 36, 0.28));
       pointer-events: none;
     }
-    .qr-frame::before { top: -7px; left: -7px; border-width: 4px 0 0 4px; border-radius: 10px 0 0 0; }
-    .qr-frame::after { bottom: -7px; right: -7px; border-width: 0 4px 4px 0; border-radius: 0 0 10px 0; }
+    .banner-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(90deg, rgba(20, 13, 9, 0.94) 0%, rgba(20, 13, 9, 0.72) 55%, rgba(249, 115, 22, 0.22) 100%);
+    }
+    .banner-inner { position: relative; z-index: 2; max-width: 1180px; width: 100%; margin: 0 auto; padding: 34px 20px; }
+    .banner-inner h1 { font-size: clamp(1.65rem, 3.3vw, 2.35rem); margin-bottom: 8px; }
+    .banner-inner p { color: var(--muted); }
 
-    .qr-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      border-radius: 10px;
-      display: block;
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 52px; display: grid; gap: 24px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    h2 { font-size: 1.3rem; color: var(--muted); margin-bottom: 14px; }
+
+    .video-frame { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; margin-bottom: 12px; }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .vtabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vbtn { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    .vbtn.active { background: var(--accent); color: #140d09; font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+    .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .card img { width: 100%; height: 360px; object-fit: cover; object-position: center 20%; display: block; }
+    .card p { padding: 12px 14px; font-size: 0.96rem; color: var(--muted); font-weight: 600; }
+
+    .devi-full-img {
+      width: 100%; max-width: 640px; height: auto; object-fit: contain;
+      border-radius: 12px; border: 1px solid var(--border);
+      display: block; margin: 0 auto; background: #0f0906; cursor: pointer;
     }
 
-    .qr-meta {
-      background: rgba(20, 13, 9, 0.65);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 14px;
+    .qr-wrap { display: flex; justify-content: center; }
+    .qr-card {
+      width: 100%; max-width: 420px;
+      background: linear-gradient(165deg, #2a1911 0%, #1a100b 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.55); border-radius: 22px;
+      padding: 24px; text-align: center;
     }
-    .qr-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .qr-frame {
+      position: relative; width: 240px; height: 240px; margin: 14px auto; padding: 14px;
+      border-radius: 20px; background: #fffaf5; box-shadow: inset 0 0 0 3px var(--accent);
+    }
+    .qr-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; display: block; }
+    .note { font-size: 0.9rem; color: var(--muted); }
     .btn {
-      padding: 9px 15px;
-      border-radius: 10px;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-      background: var(--accent);
-      color: #140d09;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-    }
-    .btn-outline {
-      background: transparent;
-      color: var(--text);
+      display: inline-block; margin-top: 10px; padding: 9px 15px; border-radius: 10px;
+      border: 1px solid rgba(251, 191, 36, 0.45); background: var(--accent);
+      color: #140d09; font-weight: 700; cursor: pointer; text-decoration: none;
     }
 
-    @media print {
-      body { background: #fff; padding: 0; }
-      .qr-actions { display: none; }
-      .qr-card { box-shadow: none; color: #111; background: #fff; }
-    }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 90vh; border-radius: 12px; border: 1px solid var(--border); }
+
+    footer { border-top: 1px solid var(--border); padding: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
-  <section class="qr-card" aria-label="अन्नदान QR कार्ड">
-    <span class="qr-pill">अन्नदान सहयोग</span>
-    <h2>माँ अन्नपूर्णा रसोई सेवा</h2>
-    <p>अपने बैंक/UPI ऐप से आधिकारिक QR स्कैन करें</p>
-
-    <div class="qr-frame">
-      <!-- अपनी वेरिफ़ाइड QR इमेज का पाथ यहाँ लगाएँ -->
-      <img src="assets/verified-qr.png" alt="अन्नदान QR कोड" />
+  <header>
+    <div class="nav">
+      <a class="brand" href="#">माँ अन्नपूर्णा रसोई सेवा</a>
+      <nav class="links">
+        <a href="#videos">वीडियो</a>
+        <a href="#photos">खाने के फ़ोटो</a>
+        <a href="#devi-full">माँ अन्नपूर्णा</a>
+        <a href="#qr">QR कार्ड</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="qr-meta">
-      भुगतान से पहले ऐप में दिखने वाला <strong>बेनिफ़िशियरी नाम</strong> और आधिकारिक पोर्टल अवश्य जाँचें।
-    </div>
-
-    <div class="qr-actions">
-      <button class="btn" type="button" onclick="window.print()">प्रिंट करें</button>
-      <a class="btn btn-outline" href="assets/verified-qr.png" download="annapurna-qr.png">QR डाउनलोड</a>
+  <section class="top-banner">
+    <img class="banner-bg-img" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Annapurna_devi.jpg?utm_source=bh.wikipedia.org&utm_campaign=index&utm_content=original" alt="" aria-hidden="true" />
+    <div class="banner-overlay" aria-hidden="true"></div>
+    <div class="banner-inner">
+      <h1>माँ अन्नपूर्णा रसोई सेवा</h1>
+      <p>पूरा फ़्रेम चित्र, वीडियो प्लेयर, खाने के फ़ोटो और डिज़ाइनर QR कार्ड।</p>
     </div>
   </section>
+
+  <main class="wrap">
+    <section class="box" id="videos">
+      <h2>वीडियो</h2>
+      <div class="video-frame" id="videoFrame">
+        <iframe src="https://www.youtube.com/embed/O7MxgjXfH5g" title="माँ अन्नपूर्णा रसोई सेवा" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <div class="vtabs">
+        <button class="vbtn active" type="button" data-src="https://www.youtube.com/embed/O7MxgjXfH5g">संपूर्ण जानकारी</button>
+        <button class="vbtn" type="button" data-src="https://www.youtube.com/embed/-1dVu7m_om4">रसोई सेवा (01-11-2025)</button>
+        <button class="vbtn" type="button" data-src="https://www.youtube.com/embed/Xhidl9e1Zqw">दिव्य झलक (Short)</button>
+      </div>
+    </section>
+
+    <section class="box" id="photos">
+      <h2>खाने और सहयोग बैनर फ़ोटो</h2>
+      <div class="grid">
+        <article class="card" data-src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg">
+          <img src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg" alt="अन्नपूर्णा रसोई भोजन वितरण" />
+          <p>अन्नपूर्णा रसोई भोजन वितरण</p>
+        </article>
+        <article class="card" data-src="https://bageshwardham.co.in/uploads/1789118920270-195363766.png">
+          <img src="https://bageshwardham.co.in/uploads/1789118920270-195363766.png" alt="अन्नपूर्णा रसोई सेवा सहयोग बैनर" />
+          <p>सहयोग बैनर (सत्यापन आवश्यक)</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="box" id="devi-full">
+      <h2>माँ अन्नपूर्णा देवी — पूरा चित्र</h2>
+      <img
+        class="devi-full-img zoomable"
+        src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcRbaRSppfvMxD3_H-FVUO2YkpO0iPkRy-r5lPkRCdVvn11lX2__IeeguwImevWSvpGwYTBDiQSh6p2qjvM"
+        alt="माँ अन्नपूर्णा देवी का पूरा चित्र"
+      />
+    </section>
+
+    <section class="box qr-wrap" id="qr">
+      <div class="qr-card">
+        <h2>अन्नदान QR कार्ड</h2>
+        <p class="note">अपनी वेरिफ़ाइड QR इमेज का पाथ लगाएँ</p>
+        <div class="qr-frame">
+          <img src="assets/verified-qr.png" alt="अन्नदान QR कोड" />
+        </div>
+        <p class="note">भुगतान से पहले बेनिफ़िशियरी नाम और आधिकारिक पोर्टल अवश्य जाँचें।</p>
+        <button class="btn" type="button" onclick="window.print()">प्रिंट करें</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox"><img id="lbImg" src="" alt="बड़ा दृश्य" /></div>
+  <footer>माँ अन्नपूर्णा रसोई सेवा — सिंगल-फ़ाइल HTML टेम्पलेट</footer>
+
+  <script>
+    const frame = document.getElementById("videoFrame");
+    document.querySelectorAll(".vbtn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".vbtn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        frame.innerHTML = `<iframe src="${btn.dataset.src}" title="माँ अन्नपूर्णा रसोई सेवा" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      });
+    });
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    document.querySelectorAll(".card, .zoomable").forEach((el) => {
+      el.addEventListener("click", () => {
+        const src = el.dataset.src || el.src;
+        if (!src) return;
+        lbImg.src = src;
+        lb.classList.add("open");
+      });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
+  </script>
 </body>
 </html>
