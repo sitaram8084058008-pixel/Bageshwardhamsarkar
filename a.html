@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>माँ अन्नपूर्णा रसोई सेवा — पूरा कोड</title>
+  <title>माँ अन्नपूर्णा रसोई सेवा — अपडेटेड कोड</title>
   <style>
     :root {
       --bg: #140d09;
@@ -40,18 +40,18 @@
     .links a:hover { color: var(--accent); }
 
     .top-banner {
-      position: relative; min-height: 320px; display: flex; align-items: center; overflow: hidden;
+      position: relative; min-height: 330px; display: flex; align-items: center; overflow: hidden;
       border-bottom: 1px solid var(--border); background: #1c1009;
     }
     .banner-bg-img {
-      position: absolute; inset: -12% 0; width: 100%; height: 124%;
-      object-fit: cover; object-position: center 22%; opacity: 0.42;
-      filter: saturate(1.15) drop-shadow(0 0 28px rgba(251, 191, 36, 0.28));
+      position: absolute; inset: -10% 0; width: 100%; height: 120%;
+      object-fit: cover; object-position: center 22%; opacity: 0.62;
+      filter: saturate(1.22) contrast(1.06) drop-shadow(0 0 28px rgba(251, 191, 36, 0.3));
       pointer-events: none;
     }
     .banner-overlay {
       position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(90deg, rgba(20, 13, 9, 0.94) 0%, rgba(20, 13, 9, 0.72) 55%, rgba(249, 115, 22, 0.22) 100%);
+      background: linear-gradient(90deg, rgba(20, 13, 9, 0.86) 0%, rgba(20, 13, 9, 0.56) 55%, rgba(20, 13, 9, 0.32) 100%);
     }
     .banner-inner { position: relative; z-index: 2; max-width: 1180px; width: 100%; margin: 0 auto; padding: 36px 20px; }
     .banner-inner h1 { font-size: clamp(1.65rem, 3.3vw, 2.35rem); margin-bottom: 8px; }
@@ -67,29 +67,15 @@
     .vbtn { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
     .vbtn.active { background: var(--accent); color: #140d09; font-weight: 700; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
     .card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; }
-    .card img { width: 100%; height: 360px; object-fit: cover; object-position: center 20%; display: block; }
+    .card img { width: 100%; max-height: 440px; object-fit: cover; object-position: center 20%; display: block; }
     .card p { padding: 12px 14px; font-size: 0.96rem; color: var(--muted); font-weight: 600; }
 
-    .qr-wrap { display: flex; justify-content: center; }
-    .qr-card {
-      width: 100%; max-width: 420px;
-      background: linear-gradient(165deg, #2a1911 0%, #1a100b 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.55); border-radius: 22px;
-      padding: 24px; text-align: center;
+    .qr-box img {
+      width: 100%; max-width: 760px; height: auto; border-radius: 12px;
+      border: 1px solid var(--border); display: block; margin-bottom: 10px; cursor: pointer;
     }
-    .qr-frame {
-      position: relative; width: 240px; height: 240px; margin: 14px auto; padding: 14px;
-      border-radius: 20px; background: #fffaf5; box-shadow: inset 0 0 0 3px var(--accent);
-    }
-    .qr-frame img { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; display: block; }
     .note { font-size: 0.9rem; color: var(--muted); }
-    .btn {
-      display: inline-block; margin-top: 10px; padding: 9px 15px; border-radius: 10px;
-      border: 1px solid rgba(251, 191, 36, 0.45); background: var(--accent);
-      color: #140d09; font-weight: 700; cursor: pointer; text-decoration: none;
-    }
 
     .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
     .lightbox.open { display: flex; }
@@ -105,7 +91,7 @@
       <nav class="links">
         <a href="#videos">वीडियो</a>
         <a href="#photos">फ़ोटो</a>
-        <a href="#qr">QR कार्ड</a>
+        <a href="#qr">QR</a>
       </nav>
     </div>
   </header>
@@ -113,14 +99,14 @@
   <section class="top-banner">
     <img
       class="banner-bg-img"
-      src="https://tiimg.tistatic.com/fp/1/004/569/marble-annapurna-mata-statues-066.jpg"
+      src="https://upload.wikimedia.org/wikipedia/commons/4/44/Annapurna_devi.jpg?utm_source=bh.wikipedia.org&utm_campaign=index&utm_content=original"
       alt=""
       aria-hidden="true"
     />
     <div class="banner-overlay" aria-hidden="true"></div>
     <div class="banner-inner">
       <h1>माँ अन्नपूर्णा रसोई सेवा</h1>
-      <p>संगमरमर की माँ अन्नपूर्णा मूर्ति बैकग्राउंड मिक्स, वीडियो प्लेयर, फ़ोटो और डिज़ाइनर QR कार्ड।</p>
+      <p>बागेश्वर धाम रसोई सेवा के वीडियो, फ़ोटो और QR सेक्शन।</p>
     </div>
   </section>
 
@@ -139,28 +125,20 @@
 
     <section class="box" id="photos">
       <h2>फ़ोटो</h2>
-      <div class="grid">
-        <article class="card" data-src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg">
-          <img src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg" alt="अन्नपूर्णा रसोई भोजन वितरण" />
-          <p>अन्नपूर्णा रसोई भोजन वितरण</p>
-        </article>
-        <article class="card" data-src="https://bageshwardham.co.in/uploads/1789118920270-195363766.png">
-          <img src="https://bageshwardham.co.in/uploads/1789118920270-195363766.png" alt="अन्नपूर्णा रसोई सेवा सहयोग बैनर" />
-          <p>सहयोग बैनर (सत्यापन आवश्यक)</p>
-        </article>
-      </div>
+      <article class="card" data-src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg">
+        <img src="https://cms.patrika.com/wp-content/uploads/2019/07/16/annapurna_rasoi.jpg" alt="अन्नपूर्णा रसोई भोजन वितरण" />
+        <p>अन्नपूर्णा रसोई भोजन वितरण</p>
+      </article>
     </section>
 
-    <section class="box qr-wrap" id="qr">
-      <div class="qr-card">
-        <h2>अन्नदान QR कार्ड</h2>
-        <p class="note">अपनी वेरिफ़ाइड QR इमेज का पाथ लगाएँ</p>
-        <div class="qr-frame">
-          <img src="assets/verified-qr.png" alt="अन्नदान QR कोड" />
-        </div>
-        <p class="note">भुगतान से पहले बेनिफ़िशियरी नाम और आधिकारिक पोर्टल अवश्य जाँचें।</p>
-        <button class="btn" type="button" onclick="window.print()">प्रिंट करें</button>
-      </div>
+    <section class="box qr-box" id="qr">
+      <h2>QR</h2>
+      <img
+        class="zoomable"
+        src="https://bageshwardham.co.in/uploads/1789118920270-195363766.png"
+        alt="अन्नपूर्णा रसोई सेवा QR"
+      />
+      <p class="note">भुगतान से पहले आधिकारिक पोर्टल से विवरण अवश्य सत्यापित करें।</p>
     </section>
   </main>
 
@@ -179,9 +157,9 @@
 
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lbImg");
-    document.querySelectorAll(".card").forEach((el) => {
+    document.querySelectorAll(".card, .zoomable").forEach((el) => {
       el.addEventListener("click", () => {
-        const src = el.dataset.src;
+        const src = el.dataset.src || el.src;
         if (!src) return;
         lbImg.src = src;
         lb.classList.add("open");
