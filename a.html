@@ -3,743 +3,285 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>अन्नपूर्णा भंडारा — निःशुल्क सात्विक भोजन सेवा</title>
+  <title>अन्नपूर्णा भंडारा — पूर्ण मॉडिफाइड पेज</title>
   <style>
     :root {
-      --primary: #c2410c;
-      --primary-dark: #9a3412;
-      --accent: #ea580c;
-      --accent-soft: #ffedd5;
-      --bg: #fffaf5;
-      --surface: #ffffff;
-      --surface-alt: #fff7ed;
-      --text: #1f2937;
-      --muted: #4b5563;
-      --border: #fed7aa;
-      --shadow: 0 14px 32px -10px rgba(154, 52, 18, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.05);
-      --radius: 16px;
+      --bg: #140d09;
+      --surface: #21150f;
+      --surface-2: #2c1c14;
+      --border: #5c331b;
+      --accent: #f97316;
+      --gold: rgba(251, 191, 36, 0.28);
+      --text: #fff7ed;
+      --muted: #fed7aa;
+      --radius: 14px;
     }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      font-family: system-ui, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.7;
-      min-height: 100vh;
-      background-color: var(--bg);
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* एनिमेटेड बैकग्राउंड लेयर */
-    .bg-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(234, 88, 12, 0.16), transparent 42%),
-        radial-gradient(circle at 88% 12%, rgba(245, 158, 11, 0.16), transparent 38%),
-        radial-gradient(circle at 75% 85%, rgba(194, 65, 12, 0.12), transparent 45%),
-        linear-gradient(180deg, #fffdf9 0%, #fff6eb 55%, #ffedd5 100%);
-      animation: bgShift 16s ease-in-out infinite alternate;
-    }
-
-    .bg-pattern {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      opacity: 0.35;
-      pointer-events: none;
-      background-image: radial-gradient(rgba(154, 52, 18, 0.14) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    @keyframes bgShift {
-      0% { filter: hue-rotate(0deg) saturate(1); }
-      100% { filter: hue-rotate(8deg) saturate(1.12); }
+      line-height: 1.65;
     }
 
     /* नेविगेशन */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(20, 13, 9, 0.9); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
     }
+    .nav { max-width: 1120px; margin: 0 auto; padding: 13px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .brand { font-weight: 800; color: var(--muted); text-decoration: none; }
+    .links { display: flex; gap: 16px; flex-wrap: wrap; }
+    .links a { color: var(--text); text-decoration: none; font-size: 0.92rem; }
+    .links a:hover { color: var(--accent); }
 
-    .nav-inner {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+    /* टॉप बैनर (बैकग्राउंड मिक्स + पैरेलैक्स) */
+    .top-banner {
+      position: relative; min-height: 290px; display: flex; align-items: center; overflow: hidden;
+      border-bottom: 1px solid var(--border); background: #1c1009;
     }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-      text-decoration: none;
+    .banner-bg-img {
+      position: absolute; inset: -12% 0; width: 100%; height: 124%;
+      object-fit: cover; object-position: center 22%; opacity: 0.38;
+      filter: saturate(1.15) drop-shadow(0 0 28px var(--gold));
+      transform: translateY(var(--parallax, 0px)); pointer-events: none;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
+    .banner-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 72% 35%, rgba(251, 191, 36, 0.2), transparent 48%),
+        linear-gradient(90deg, rgba(20, 13, 9, 0.94) 0%, rgba(20, 13, 9, 0.72) 55%, rgba(249, 115, 22, 0.22) 100%),
+        linear-gradient(180deg, rgba(20, 13, 9, 0.32) 0%, rgba(20, 13, 9, 0.95) 100%);
     }
+    .banner-inner { position: relative; z-index: 2; max-width: 1120px; width: 100%; margin: 0 auto; padding: 34px 20px; }
+    .banner-inner h1 { font-size: clamp(1.65rem, 3.3vw, 2.4rem); line-height: 1.22; margin-bottom: 10px; }
+    .banner-inner p { color: var(--muted); margin-bottom: 16px; max-width: 680px; }
 
-    .nav-links a {
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.94rem;
-      font-weight: 600;
-    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 52px; display: grid; gap: 24px; }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+    h2 { font-size: 1.25rem; color: var(--muted); margin-bottom: 12px; }
 
-    .nav-links a:hover {
-      color: var(--accent);
-    }
+    .btn { display: inline-block; background: var(--accent); color: #140d09; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; cursor: pointer; }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 32px 20px;
-    }
+    /* स्लाइडर */
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+    .slideshow { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #000; }
+    .slides-viewport { height: 270px; overflow: hidden; }
+    .slides-track { display: flex; height: 100%; transition: transform 0.5s ease; }
+    .slide { min-width: 100%; height: 100%; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-bar { padding: 10px 12px; background: var(--surface-2); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .slide-actions { display: flex; gap: 6px; }
+    .icon-btn { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
 
-    /* हीरो + बैकग्राउंड इमेज ओवरले */
-    .hero {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 28px;
-      align-items: center;
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 247, 237, 0.94));
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 36px;
-      overflow: hidden;
-    }
+    /* वीडियो */
+    .video-frame { border-radius: 12px; overflow: hidden; aspect-ratio: 16 / 9; background: #000; margin-bottom: 12px; }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .vtabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .vbtn { padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; }
+    .vbtn.active { background: var(--accent); color: #140d09; font-weight: 700; }
 
-    .badge {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    /* खाने के फ़ोटो */
+    .food-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .photo-card { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .photo-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .photo-card p { padding: 10px 12px; font-size: 0.92rem; color: var(--muted); }
 
-    .hero h1 {
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      line-height: 1.28;
-      color: var(--primary-dark);
-      margin-bottom: 12px;
-    }
+    /* माँ अन्नपूर्णा सेक्शन */
+    .devi-box { display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: center; }
+    .devi-box img { width: 100%; height: 260px; object-fit: cover; object-position: center 20%; border-radius: 12px; border: 1px solid var(--border); display: block; cursor: pointer; }
 
-    .hero p {
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
+    /* सहयोग + UPI + फ़ॉर्म */
+    .donate-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 18px; align-items: start; }
+    .donate-grid img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 10px; cursor: pointer; }
+    .upi-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px dashed var(--accent); border-radius: 10px; margin: 10px 0; }
+    input, textarea { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); margin-bottom: 10px; font: inherit; }
+    .note { font-size: 0.88rem; color: var(--muted); }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 20px;
-    }
+    /* लाइटबॉक्स */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.86); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 60; }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 92vw; max-height: 84vh; border-radius: 12px; border: 1px solid var(--border); }
 
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      text-align: center;
-    }
+    footer { border-top: 1px solid var(--border); padding: 20px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
-    .stat strong {
-      display: block;
-      color: var(--primary);
-      font-size: 1.15rem;
-    }
-
-    .stat span {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.94rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--surface-alt);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-    }
-
-    /* कैरोसेल */
-    .slideshow {
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: #1c1917;
-    }
-
-    .slides-viewport {
-      position: relative;
-      height: 310px;
-      overflow: hidden;
-    }
-
-    .slides-track {
-      display: flex;
-      height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .slide {
-      min-width: 100%;
-      height: 100%;
-      position: relative;
-    }
-
-    .slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .slide-bar {
-      padding: 10px 14px;
-      background: var(--surface-alt);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .slide-caption {
-      font-size: 0.88rem;
-      color: var(--primary-dark);
-      font-weight: 700;
-    }
-
-    .slide-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .icon-btn, .toggle-btn {
-      background: var(--surface);
-      color: var(--primary-dark);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .icon-btn:hover, .toggle-btn:hover {
-      background: var(--accent-soft);
-    }
-
-    /* सेक्शन */
-    .section {
-      margin-bottom: 38px;
-    }
-
-    .section-header {
-      margin-bottom: 16px;
-    }
-
-    .section-header h2 {
-      font-size: 1.5rem;
-      color: var(--primary-dark);
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .card h3 {
-      color: var(--primary);
-      margin-bottom: 8px;
-      font-size: 1.1rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    /* वीडियो सेक्शन */
-    .video-box {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .video-frame {
-      border-radius: 12px;
-      overflow: hidden;
-      background: #111827;
-      aspect-ratio: 16 / 9;
-      border: 1px solid var(--border);
-    }
-
-    .video-frame video,
-    .video-frame iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-      display: block;
-    }
-
-    .video-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .video-item {
-      text-align: left;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      cursor: pointer;
-    }
-
-    .video-item.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--primary-dark);
-    }
-
-    .video-item strong {
-      display: block;
-      font-size: 0.95rem;
-    }
-
-    .video-item span {
-      font-size: 0.82rem;
-      opacity: 0.88;
-    }
-
-    /* दान और संपर्क */
-    .split {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .info-panel {
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .upi-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 12px 0;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px dashed var(--primary);
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .form-grid {
-      display: grid;
-      gap: 12px;
-    }
-
-    .form-grid input,
-    .form-grid textarea {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font: inherit;
-    }
-
-    .status-msg {
-      margin-top: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--primary-dark);
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.92);
-      padding: 22px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    @media (max-width: 880px) {
-      .hero, .video-box, .split {
-        grid-template-columns: 1fr;
-      }
-      .slides-viewport {
-        height: 235px;
-      }
+    @media (max-width: 820px) {
+      .hero-grid, .devi-box, .donate-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-canvas" aria-hidden="true"></div>
-  <div class="bg-pattern" aria-hidden="true"></div>
-
-  <header class="navbar">
-    <div class="nav-inner">
+  <header>
+    <div class="nav">
       <a class="brand" href="#">अन्नपूर्णा भंडारा सेवा</a>
-      <nav class="nav-links" aria-label="मुख्य नेविगेशन">
-        <a href="#about">परिचय</a>
-        <a href="#videos">वीडियो</a>
-        <a href="#sewa">सेवा</a>
-        <a href="#donate">दान और संपर्क</a>
+      <nav class="links">
+        <a href="#slider-sec">स्लाइडर</a>
+        <a href="#video-section">वीडियो</a>
+        <a href="#food-section">खाने के फ़ोटो</a>
+        <a href="#devi-section">माँ अन्नपूर्णा</a>
+        <a href="#donate">सहयोग</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero" id="about">
+  <section class="top-banner">
+    <img class="banner-bg-img" id="bannerBgImg" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Annapurna_devi.jpg?utm_source=hi.wikipedia.org&utm_campaign=index&utm_content=original" alt="" aria-hidden="true" />
+    <div class="banner-overlay" aria-hidden="true"></div>
+    <div class="banner-inner">
+      <h1>अन्नपूर्णा भंडारा — निःशुल्क सात्विक भोजन सेवा</h1>
+      <p>टॉप बैकग्राउंड में माँ अन्नपूर्णा का चित्र मर्ज, अलग वीडियो व फ़ोटो सेक्शन, लाइटबॉक्स ज़ूम और डेमो सहयोग ब्लॉक।</p>
+      <a class="btn" href="#donate">सहयोग सेक्शन</a>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="box hero-grid" id="slider-sec">
       <div>
-        <span class="badge">निःशुल्क सात्विक भोजन सेवा</span>
-        <h1>अन्नपूर्णा भंडारा — शुद्ध और सात्विक रसोई</h1>
-        <p>
-          उपचार के लिए आने वाले मरीज़ों, उनके परिजनों और श्रद्धालुओं के लिए स्वच्छ,
-          गरमा-गरम और सात्विक भोजन की व्यवस्थित सुविधा।
-        </p>
-
-        <div class="stats">
-          <div class="stat">
-            <strong>1,200+</strong>
-            <span>दैनिक थाली (उदाहरण)</span>
-          </div>
-          <div class="stat">
-            <strong>100%</strong>
-            <span>सात्विक शाकाहारी</span>
-          </div>
-          <div class="stat">
-            <strong>निःशुल्क</strong>
-            <span>मरीज़ व परिजन</span>
-          </div>
-        </div>
-
-        <div class="btn-group">
-          <a class="btn btn-primary" href="#videos">वीडियो झलक</a>
-          <a class="btn btn-secondary" href="#donate">सेवा में जुड़ें</a>
-        </div>
+        <h2>मुख्य परिचय</h2>
+        <p class="note">मरीज़ों, परिजनों और श्रद्धालुओं के लिए स्वच्छ, गरमा-गरम और सात्विक भोजन की व्यवस्था।</p>
       </div>
-
-      <div class="slideshow" id="bhandaraSlideshow" aria-label="अन्नपूर्णा भंडारा फ़ोटो स्लाइड">
+      <div class="slideshow" id="bhandaraSlideshow">
         <div class="slides-viewport">
           <div class="slides-track" id="bhandaraTrack">
-            <div class="slide" data-caption="स्लाइड 1: शुद्ध और स्वच्छ भंडारा रसोई व्यवस्था">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRFjzTXncuBnQ-6wLu1iXI-e_z_iUE0sfxaTfketpMpXy6dtg6-K7_Q4M6sSo9CyBpJJtnPrtbjwRo_4fs"
-                alt="भंडारा रसोई में भोजन तैयार करते स्वयंसेवक"
-              />
-            </div>
-            <div class="slide" data-caption="स्लाइड 2: सात्विक थाली और पौष्टिक भोजन परोसने की सेवा">
-              <img
-                src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRgzs_e5hjeUEMTYvABpNBtAHSuBi1UFO7Xv_gQ07JNZUlLxSdkW4hdmYkolIoQ9VwuNCanDWvXtBwrwok"
-                alt="पारंपरिक सात्विक भोजन थाली"
-              />
-            </div>
-            <div class="slide" data-caption="स्लाइड 3: स्वच्छता और नियमित भोजन वितरण (अपनी होस्टेड इमेज जोड़ें)">
-              <img
-                src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRgzs_e5hjeUEMTYvABpNBtAHSuBi1UFO7Xv_gQ07JNZUlLxSdkW4hdmYkolIoQ9VwuNCanDWvXtBwrwok"
-                alt="भंडारा भोजन वितरण दृश्य"
-              />
-            </div>
+            <div class="slide" data-caption="स्लाइड 1: पारंपरिक सात्विक थाली"><img src="https://www.inditales.com/wp-content/uploads/2019/05/rajasthani-thali.jpg" alt="सात्विक थाली" /></div>
+            <div class="slide" data-caption="स्लाइड 2: सामुदायिक भोजन वितरण"><img src="https://mluebagwtknq.i.optimole.com/cb:NsXo.5646/w:1200/h:748/q:mauto/f:best/https://tprf.org/wp-content/uploads/2023/10/TPRF-Bantoli-Schools-Photo-2_FFP-2-5-scaled.jpg" alt="भोजन वितरण" /></div>
+            <div class="slide" data-caption="स्लाइड 3: गरम रोटी और सब्ज़ी"><img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQMbR7EmpPewtOFrsiPRijBPxmYKa1piqB-3hAw5KFqLbex1qwtgKv9_PSd-a0jyhK2TSNHoa79peec91g" alt="रोटी और सब्ज़ी" /></div>
           </div>
         </div>
-
         <div class="slide-bar">
-          <span class="slide-caption" id="bhandaraCaption">स्लाइड 1: शुद्ध और स्वच्छ भंडारा रसोई व्यवस्था</span>
+          <span class="note" id="bhandaraCaption">स्लाइड 1: पारंपरिक सात्विक थाली</span>
           <div class="slide-actions">
-            <button class="icon-btn" type="button" id="prevSlide" aria-label="पिछली स्लाइड">&#10094;</button>
-            <button class="icon-btn" type="button" id="nextSlide" aria-label="अगली स्लाइड">&#10095;</button>
-            <button class="toggle-btn" type="button" id="togglePlay">रोकें</button>
+            <button class="icon-btn" type="button" id="prevSlide">&#10094;</button>
+            <button class="icon-btn" type="button" id="nextSlide">&#10095;</button>
+            <button class="icon-btn" type="button" id="togglePlay">रोकें</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="videos">
-      <div class="section-header">
-        <h2>भंडारा वीडियो झलक</h2>
-        <p>नीचे दी गई सूची से वीडियो चुनें (अपनी .mp4 फ़ाइल या YouTube एम्बेड लिंक बदल सकते हैं)।</p>
+    <section class="box" id="video-section">
+      <h2>1. भंडारा / लंगर वीडियो</h2>
+      <div class="video-frame" id="videoFrame">
+        <iframe src="https://www.youtube.com/embed/xcHLUBQUMvc" title="विशाल भंडारा वीडियो" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
       </div>
-
-      <div class="video-box">
-        <div class="video-frame" id="videoFrame">
-          <video controls preload="metadata" poster="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRgzs_e5hjeUEMTYvABpNBtAHSuBi1UFO7Xv_gQ07JNZUlLxSdkW4hdmYkolIoQ9VwuNCanDWvXtBwrwok">
-            <source src="assets/kitchen-tour.mp4" type="video/mp4" />
-            आपका ब्राउज़र वीडियो प्लेयर का समर्थन नहीं करता।
-          </video>
-        </div>
-
-        <div class="video-list" id="videoList">
-          <button
-            class="video-item active"
-            type="button"
-            data-type="mp4"
-            data-src="assets/kitchen-tour.mp4"
-            data-poster="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcRgzs_e5hjeUEMTYvABpNBtAHSuBi1UFO7Xv_gQ07JNZUlLxSdkW4hdmYkolIoQ9VwuNCanDWvXtBwrwok"
-          >
-            <strong>1. रसोई और स्वच्छता (MP4)</strong>
-            <span>लोकल या CDN वीडियो फ़ाइल के लिए तैयार</span>
-          </button>
-
-          <button
-            class="video-item"
-            type="button"
-            data-type="youtube"
-            data-src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-          >
-            <strong>2. विशेष भंडारा रिपोर्ट (YouTube)</strong>
-            <span>अपने चैनल के वीडियो ID से बदलें</span>
-          </button>
-        </div>
+      <div class="vtabs">
+        <button class="vbtn active" type="button" data-src="https://www.youtube.com/embed/xcHLUBQUMvc">विशाल भंडारा</button>
+        <button class="vbtn" type="button" data-src="https://www.youtube.com/embed/5FWWe2U41N8">बंगला साहिब रसोई</button>
+        <button class="vbtn" type="button" data-src="https://www.youtube.com/embed/TT-N5wl0l-s">गोल्डन टेम्पल किचन</button>
       </div>
     </section>
 
-    <section class="section" id="sewa">
-      <div class="section-header">
-        <h2>भंडारा सेवा की मुख्य बातें</h2>
-        <p>मरीज़ों और उनके परिजनों की सुविधा के लिए प्रमुख व्यवस्थाएँ।</p>
-      </div>
-      <div class="grid">
-        <article class="card">
-          <h3>सात्विक और स्वच्छ भोजन</h3>
-          <p>नियमित सफ़ाई और गुणवत्ता के साथ तैयार किया गया शुद्ध शाकाहारी भोजन।</p>
+    <section class="box" id="food-section">
+      <h2>2. सात्विक भोजन और वितरण फ़ोटो</h2>
+      <div class="food-grid">
+        <article class="photo-card" data-src="https://www.inditales.com/wp-content/uploads/2019/05/rajasthani-thali.jpg">
+          <img src="https://www.inditales.com/wp-content/uploads/2019/05/rajasthani-thali.jpg" alt="पारंपरिक सात्विक थाली" />
+          <p>पारंपरिक सात्विक थाली</p>
         </article>
-        <article class="card">
-          <h3>मरीज़ और परिजन सहायता</h3>
-          <p>उपचार के दौरान साथ आए परिजनों के लिए भोजन की सरल और निःशुल्क उपलब्धता।</p>
+        <article class="photo-card" data-src="https://mluebagwtknq.i.optimole.com/cb:NsXo.5646/w:1200/h:748/q:mauto/f:best/https://tprf.org/wp-content/uploads/2023/10/TPRF-Bantoli-Schools-Photo-2_FFP-2-5-scaled.jpg">
+          <img src="https://mluebagwtknq.i.optimole.com/cb:NsXo.5646/w:1200/h:748/q:mauto/f:best/https://tprf.org/wp-content/uploads/2023/10/TPRF-Bantoli-Schools-Photo-2_FFP-2-5-scaled.jpg" alt="सामुदायिक भोजन वितरण" />
+          <p>सामुदायिक भोजन वितरण</p>
         </article>
-        <article class="card">
-          <h3>व्यवस्थित पंक्ति</h3>
-          <p>भीड़ और असुविधा से बचने के लिए शांत और सुव्यवस्थित भोजन वितरण।</p>
+        <article class="photo-card" data-src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQMbR7EmpPewtOFrsiPRijBPxmYKa1piqB-3hAw5KFqLbex1qwtgKv9_PSd-a0jyhK2TSNHoa79peec91g">
+          <img src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQMbR7EmpPewtOFrsiPRijBPxmYKa1piqB-3hAw5KFqLbex1qwtgKv9_PSd-a0jyhK2TSNHoa79peec91g" alt="रोटी और सब्ज़ी" />
+          <p>गरम रोटी और सब्ज़ी</p>
         </article>
       </div>
     </section>
 
-    <section class="section" id="donate">
-      <div class="section-header">
-        <h2>दान, समय और संपर्क</h2>
-        <p>दोपहर और रात्रि के निर्धारित समय पर सेवा उपलब्ध (केंद्र के अनुसार अपडेट करें)।</p>
+    <section class="box" id="devi-section">
+      <h2>3. माँ अन्नपूर्णा देवी</h2>
+      <div class="devi-box">
+        <img class="zoomable" src="https://upload.wikimedia.org/wikipedia/commons/4/44/Annapurna_devi.jpg?utm_source=hi.wikipedia.org&utm_campaign=index&utm_content=original" alt="माँ अन्नपूर्णा देवी" />
+        <p class="note">अन्नपूर्णा भंडारा सेवा का यह सेक्शन माँ अन्नपूर्णा के चित्र के लिए अलग रखा गया है।</p>
       </div>
+    </section>
 
-      <div class="split">
-        <div class="info-panel">
-          <h3>अन्नदान सहयोग (UPI)</h3>
-          <p>अन्न का सम्मान करें, भोजन व्यर्थ न करें और कचरा निर्धारित स्थान पर ही डालें।</p>
-          <div class="upi-row">
-            <span id="upiId">annapurna-sewa@upi</span>
-            <button class="btn btn-secondary" type="button" id="copyUpi">कॉपी करें</button>
-          </div>
-          <p id="upiStatus" class="status-msg"></p>
+    <section class="box donate-grid" id="donate">
+      <div>
+        <h2>4. सहयोग बैनर (सत्यापन आवश्यक)</h2>
+        <img class="zoomable" src="https://bageshwardham.co.in/uploads/1789118920270-195363766.png" alt="अन्नपूर्णा रसोई सेवा सहयोग बैनर" />
+        <p class="note">भुगतान से पहले आधिकारिक पोर्टल से खाता संख्या और बेनिफ़िशियरी नाम ज़रूर जाँचें।</p>
+      </div>
+      <div>
+        <h2>डेमो UPI व संपर्क</h2>
+        <div class="upi-row">
+          <span id="upiVal">annapurna-demo@upi</span>
+          <button class="btn" type="button" id="copyBtn">कॉपी</button>
         </div>
-
-        <form class="info-panel form-grid" id="volunteerForm">
-          <h3>स्वयंसेवक / पूछताछ फ़ॉर्म</h3>
-          <input type="text" name="name" placeholder="आपका नाम" required />
-          <input type="tel" name="phone" placeholder="मोबाइल नंबर" required />
-          <textarea name="message" rows="3" placeholder="संदेश या सेवा का समय"></textarea>
-          <button class="btn btn-primary" type="submit">अनुरोध भेजें</button>
-          <p id="formStatus" class="status-msg"></p>
+        <p class="note" id="upiMsg"></p>
+        <form id="demoForm">
+          <input type="text" placeholder="नाम" required />
+          <textarea rows="3" placeholder="संदेश या सेवा समय"></textarea>
+          <button class="btn" type="submit">भेजें</button>
+          <p class="note" id="formMsg"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <p>अन्नपूर्णा भंडारा सेवा — अपडेटेड स्टैटिक वेब पेज टेम्पलेट</p>
-  </footer>
+  <div class="lightbox" id="lightbox"><img id="lbImg" src="" alt="बड़ा दृश्य" /></div>
+  <footer>अन्नपूर्णा भंडारा सेवा — पूर्ण सिंगल-फ़ाइल HTML टेम्पलेट</footer>
 
   <script>
-    (function () {
-      const box = document.getElementById("bhandaraSlideshow");
-      if (!box) return;
+    const bannerBg = document.getElementById("bannerBgImg");
+    window.addEventListener("scroll", () => {
+      bannerBg.style.setProperty("--parallax", `${Math.min(window.scrollY * 0.18, 60)}px`);
+    }, { passive: true });
 
-      const track = document.getElementById("bhandaraTrack");
-      const slides = Array.from(track.querySelectorAll(".slide"));
-      const caption = document.getElementById("bhandaraCaption");
-      const prevBtn = document.getElementById("prevSlide");
-      const nextBtn = document.getElementById("nextSlide");
-      const playBtn = document.getElementById("togglePlay");
+    const box = document.getElementById("bhandaraSlideshow");
+    const track = document.getElementById("bhandaraTrack");
+    const slides = Array.from(track.querySelectorAll(".slide"));
+    const caption = document.getElementById("bhandaraCaption");
+    let idx = 0, playing = true, timer = null;
+    function render(i) {
+      idx = (i + slides.length) % slides.length;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      caption.textContent = slides[idx].dataset.caption || "";
+    }
+    function start() { stop(); if (playing) timer = setInterval(() => render(idx + 1), 4000); }
+    function stop() { if (timer) clearInterval(timer); }
+    document.getElementById("prevSlide").addEventListener("click", () => { render(idx - 1); start(); });
+    document.getElementById("nextSlide").addEventListener("click", () => { render(idx + 1); start(); });
+    document.getElementById("togglePlay").addEventListener("click", (e) => {
+      playing = !playing; e.target.textContent = playing ? "रोकें" : "चलाएं"; playing ? start() : stop();
+    });
+    box.addEventListener("mouseenter", stop); box.addEventListener("mouseleave", start);
+    start();
 
-      let idx = 0;
-      let playing = true;
-      let timer = null;
-
-      function render(i) {
-        idx = (i + slides.length) % slides.length;
-        track.style.transform = `translateX(-${idx * 100}%)`;
-        caption.textContent = slides[idx].getAttribute("data-caption") || "";
-      }
-
-      function start() {
-        stop();
-        if (!playing) return;
-        timer = setInterval(() => render(idx + 1), 4000);
-      }
-
-      function stop() {
-        if (timer) clearInterval(timer);
-      }
-
-      prevBtn.addEventListener("click", () => { render(idx - 1); start(); });
-      nextBtn.addEventListener("click", () => { render(idx + 1); start(); });
-      playBtn.addEventListener("click", () => {
-        playing = !playing;
-        playBtn.textContent = playing ? "रोकें" : "चलाएं";
-        playing ? start() : stop();
+    const frame = document.getElementById("videoFrame");
+    document.querySelectorAll(".vbtn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".vbtn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        frame.innerHTML = `<iframe src="${btn.dataset.src}" title="भंडारा वीडियो" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
       });
+    });
 
-      box.addEventListener("mouseenter", stop);
-      box.addEventListener("mouseleave", start);
-
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") { render(idx - 1); start(); }
-        if (e.key === "ArrowRight") { render(idx + 1); start(); }
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    document.querySelectorAll(".photo-card, .zoomable").forEach((el) => {
+      el.addEventListener("click", () => {
+        const src = el.dataset.src || el.src;
+        if (!src) return;
+        lbImg.src = src; lb.classList.add("open");
       });
+    });
+    lb.addEventListener("click", () => lb.classList.remove("open"));
 
-      start();
-    })();
-
-    (function () {
-      const frame = document.getElementById("videoFrame");
-      const items = Array.from(document.querySelectorAll(".video-item"));
-      if (!frame || !items.length) return;
-
-      items.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          items.forEach((el) => el.classList.remove("active"));
-          btn.classList.add("active");
-
-          const type = btn.dataset.type;
-          const src = btn.dataset.src;
-          const poster = btn.dataset.poster || "";
-
-          if (type === "youtube") {
-            frame.innerHTML = `<iframe src="${src}" title="भंडारा वीडियो" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-          } else {
-            frame.innerHTML = `<video controls preload="metadata" poster="${poster}"><source src="${src}" type="video/mp4" /></video>`;
-          }
-        });
-      });
-    })();
-
-    (function () {
-      const copyBtn = document.getElementById("copyUpi");
-      const upiId = document.getElementById("upiId");
-      const upiStatus = document.getElementById("upiStatus");
-
-      if (copyBtn && upiId) {
-        copyBtn.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(upiId.textContent.trim());
-            upiStatus.textContent = "UPI ID कॉपी हो गई।";
-          } catch {
-            upiStatus.textContent = "कृपया मैन्युअली कॉपी करें।";
-          }
-        });
-      }
-
-      const form = document.getElementById("volunteerForm");
-      const formStatus = document.getElementById("formStatus");
-      if (form) {
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          formStatus.textContent = "धन्यवाद! आपका अनुरोध दर्ज हो गया है (बैकएंड जोड़ने के लिए फ़ॉर्म एक्शन सेट करें)।";
-          form.reset();
-        });
-      }
-    })();
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const val = document.getElementById("upiVal").textContent.trim();
+      try { await navigator.clipboard.writeText(val); } catch {}
+      document.getElementById("upiMsg").textContent = "डेमो UPI ID कॉपी हो गई।";
+    });
+    document.getElementById("demoForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("formMsg").textContent = "अनुरोध दर्ज हो गया।";
+      e.target.reset();
+    });
   </script>
 </body>
 </html>
