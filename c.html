@@ -50,44 +50,56 @@
             transition: width 0.08s linear;
         }
 
-        /* Tubelight Bar (Scroll par ek-ek segment on hota hai) */
-        .tubelight-bar {
+        /* ट्रेपीजियम लाइट फ़्लैश (बल्ब/ट्यूब नहीं, सिर्फ़ रोशनी की किरणें) */
+        .beam-stage {
             position: fixed;
-            top: 6px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(94%, 980px);
-            height: 16px;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
             display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 2px 10px;
-            border-radius: 999px;
-            background: #2b211a;
-            border: 1px solid rgba(255, 224, 130, 0.35);
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 0 2%;
             pointer-events: none;
-            z-index: 120;
+            z-index: 115;
+            overflow: hidden;
         }
 
-        .tube-segment {
+        .light-beam {
             flex: 1;
-            height: 6px;
-            border-radius: 999px;
-            background: rgba(255, 248, 225, 0.16);
-            transition: background 0.35s ease, box-shadow 0.35s ease;
+            height: 100%;
+            clip-path: polygon(36% 0%, 64% 0%, 100% 100%, 0% 100%);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 248, 220, 0.92) 0%,
+                rgba(255, 193, 7, 0.34) 48%,
+                rgba(255, 143, 0, 0) 100%
+            );
+            opacity: 0;
+            transform: translateY(-10px) scaleY(0.75);
+            transform-origin: top center;
+            filter: blur(5px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+            mix-blend-mode: screen;
         }
 
-        .tube-segment.lit {
-            background: linear-gradient(90deg, #fff8e1, #ffe082, #fff8e1);
-            box-shadow: 0 0 8px #ffe082, 0 0 18px rgba(255, 179, 0, 0.7);
+        .light-beam.lit {
+            opacity: 0.92;
+            transform: translateY(0) scaleY(1);
+            animation: beamFlicker 2.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes beamFlicker {
+            from { opacity: 0.72; }
+            to { opacity: 1; }
         }
 
         header.hero {
             position: relative;
             background: linear-gradient(135deg, #5d1402 0%, var(--primary-deep) 35%, var(--primary) 72%, var(--accent) 100%);
             color: #ffffff;
-            padding: 76px 7% 50px;
+            padding: 78px 7% 52px;
             text-align: center;
             border-bottom: 5px solid var(--gold);
             overflow: hidden;
@@ -117,7 +129,7 @@
 
         nav {
             position: sticky;
-            top: 28px;
+            top: 0;
             z-index: 90;
             background: rgba(93, 20, 2, 0.96);
             backdrop-filter: blur(10px);
@@ -131,19 +143,78 @@
         nav a { color: #fff8e1; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 13px; border-radius: 999px; }
 
         .container { max-width: 1020px; margin: 30px auto 52px; padding: 0 18px; }
-        .section, .unfold-gallery, .stats-strip { scroll-margin-top: 96px; }
+        .section, .unfold-gallery, .stats-strip { scroll-margin-top: 86px; }
 
+        /* 3D Flip Stats Cards */
         .stats-strip {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
             gap: 14px;
             margin: -22px 0 28px;
             position: relative;
             z-index: 10;
         }
-        .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px; text-align: center; box-shadow: var(--shadow-soft); }
-        .stat-card strong { display: block; font-size: 1.55rem; color: var(--primary); line-height: 1.2; }
-        .stat-card span { font-size: 0.88rem; color: var(--ink-soft); font-weight: 600; }
+
+        .flip-card {
+            perspective: 1000px;
+            height: 112px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .flip-card.is-flipped .flip-card-inner,
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .flip-face strong {
+            display: block;
+            font-size: 1.55rem;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .flip-face span {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+            font-weight: 600;
+        }
+
+        .flip-back {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, #fff5e3, #ffe5b8);
+            border-color: rgba(216, 67, 21, 0.35);
+        }
+
+        .flip-back strong {
+            font-size: 1.02rem;
+            color: var(--primary-deep);
+            margin-bottom: 4px;
+        }
 
         .unfold-gallery {
             background: linear-gradient(180deg, #fffcf6 0%, #fae6c8 100%);
@@ -219,6 +290,7 @@
         @media (max-width: 760px) {
             .location-grid { grid-template-columns: 1fr; }
             .slide-img-frame { height: 280px; }
+            .beam-stage { height: 88px; }
         }
     </style>
 </head>
@@ -226,15 +298,16 @@
 
     <div class="progress-bar" id="progressBar"></div>
 
-    <div class="tubelight-bar" id="tubelightBar" aria-hidden="true">
-        <span class="tube-segment lit"></span>
-        <span class="tube-segment"></span>
-        <span class="tube-segment"></span>
-        <span class="tube-segment"></span>
-        <span class="tube-segment"></span>
-        <span class="tube-segment"></span>
-        <span class="tube-segment"></span>
-        <span class="tube-segment"></span>
+    <!-- ट्रेपीजियम लाइट फ़्लैश: शुरुआत में दोनों किनारे जलते हैं, स्क्रॉल पर बीच की ओर बढ़ते हैं -->
+    <div class="beam-stage" id="beamStage" aria-hidden="true">
+        <span class="light-beam" data-order="0"></span>
+        <span class="light-beam" data-order="2"></span>
+        <span class="light-beam" data-order="4"></span>
+        <span class="light-beam" data-order="5"></span>
+        <span class="light-beam" data-order="5"></span>
+        <span class="light-beam" data-order="4"></span>
+        <span class="light-beam" data-order="2"></span>
+        <span class="light-beam" data-order="0"></span>
     </div>
 
     <header class="hero" id="top">
@@ -257,11 +330,31 @@
     </nav>
 
     <main class="container">
-        <section class="stats-strip">
-            <div class="stat-card"><strong>25 एकड़</strong><span>विशाल परिसर क्षेत्र</span></div>
-            <div class="stat-card"><strong>100 बेड</strong><span>प्रथम चरण की क्षमता</span></div>
-            <div class="stat-card"><strong>50 + 50</strong><span>कैंसर एवं जनरल मेडिसिन</span></div>
-            <div class="stat-card"><strong>निशुल्क</strong><span>जरूरतमंद मरीजों की सेवा</span></div>
+        <section class="stats-strip" id="statsStrip">
+            <div class="flip-card" tabindex="0">
+                <div class="flip-card-inner">
+                    <div class="flip-face"><strong>25 एकड़</strong><span>विशाल परिसर क्षेत्र</span></div>
+                    <div class="flip-face flip-back"><strong>ग्राम गढ़ा</strong><span>आधुनिक कैंपस व हरियाली</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0">
+                <div class="flip-card-inner">
+                    <div class="flip-face"><strong>100 बेड</strong><span>प्रथम चरण की क्षमता</span></div>
+                    <div class="flip-face flip-back"><strong>चरणबद्ध विस्तार</strong><span>आगे और सुविधाएँ जुड़ेंगी</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0">
+                <div class="flip-card-inner">
+                    <div class="flip-face"><strong>50 + 50</strong><span>कैंसर एवं जनरल मेडिसिन</span></div>
+                    <div class="flip-face flip-back"><strong>विशेषज्ञ इकाई</strong><span>जाँच, कीमो व देखभाल</span></div>
+                </div>
+            </div>
+            <div class="flip-card" tabindex="0">
+                <div class="flip-card-inner">
+                    <div class="flip-face"><strong>निशुल्क</strong><span>जरूरतमंद मरीजों की सेवा</span></div>
+                    <div class="flip-face flip-back"><strong>जनसेवा संकल्प</strong><span>सहायता व मार्गदर्शन</span></div>
+                </div>
+            </div>
         </section>
 
         <section class="unfold-gallery" id="bhoomi-pojan">
@@ -352,20 +445,44 @@
 
     <script>
         (function () {
-            const segments = Array.from(document.querySelectorAll('.tube-segment'));
+            const beams = Array.from(document.querySelectorAll('.light-beam'));
             const progressBar = document.getElementById('progressBar');
+            const flipCards = Array.from(document.querySelectorAll('.flip-card'));
             const slides = Array.from(document.querySelectorAll('.slide'));
             let slideIndex = 0;
 
-            function updateLights() {
+            function updateBeams() {
                 const scrollTop = window.scrollY || document.documentElement.scrollTop;
                 const docHeight = document.documentElement.scrollHeight - window.innerHeight;
                 const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
 
                 if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
 
-                const litCount = 1 + Math.round(pct * (segments.length - 1));
-                segments.forEach((seg, i) => seg.classList.toggle('lit', i < litCount));
+                // 0 = दोनों किनारे (शुरुआत), बढ़ते स्क्रॉल के साथ बीच की किरणें जलती हैं
+                const threshold = pct * 5;
+                beams.forEach((beam) => {
+                    const order = Number(beam.dataset.order || 0);
+                    beam.classList.toggle('lit', order <= threshold);
+                });
+            }
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const idx = flipCards.indexOf(entry.target);
+                            setTimeout(() => {
+                                entry.target.classList.add('is-flipped');
+                            }, idx * 260);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.45 });
+
+                flipCards.forEach((card) => {
+                    observer.observe(card);
+                    card.addEventListener('click', () => card.classList.toggle('is-flipped'));
+                });
             }
 
             if (slides.length > 1) {
@@ -376,8 +493,8 @@
                 }, 3500);
             }
 
-            window.addEventListener('scroll', updateLights, { passive: true });
-            updateLights();
+            window.addEventListener('scroll', updateBeams, { passive: true });
+            updateBeams();
         })();
     </script>
 </body>
