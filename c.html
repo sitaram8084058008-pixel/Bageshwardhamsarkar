@@ -5,39 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट | Bageshwar Dham Cancer Hospital</title>
     <meta name="description" content="छतरपुर (म.प्र.) स्थित ग्राम गढ़ा (बागेश्वर धाम) में निर्माणाधीन श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट की संपूर्ण जानकारी, भूमि पूजन फ़ोटो गैलरी, वीडियो, प्रमुख सुविधाएं और मार्ग निर्देश।">
-    <meta name="keywords" content="बागेश्वर धाम कैंसर अस्पताल, श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट, Bageshwar Dham Cancer Hospital, छतरपुर, गढ़ा, भूमि पूजन">
     <meta name="theme-color" content="#8d2608">
     <link rel="canonical" href="https://example.com/bageshwar-dham-cancer-hospital/">
 
-    <!-- Open Graph / WhatsApp Preview -->
-    <meta property="og:title" content="श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट | Bageshwar Dham Cancer Hospital">
-    <meta property="og:description" content="दवा और दुआ का अनूठा संगम — गरीब और जरूरतमंद कैंसर मरीजों की सेवा में समर्पित 100 बेड का आधुनिक अस्पताल।">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjtyjjwBtcD3Lr1p4-JnaRQQH1fN6FvPf639tN1SFsQ&s=10">
-
-    <!-- Google Fonts: Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Hospital",
-      "name": "श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट",
-      "alternateName": "Bageshwar Dham Medical & Science Research Institute",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "ग्राम गढ़ा, पोस्ट गंज",
-        "addressLocality": "छतरपुर",
-        "addressRegion": "मध्य प्रदेश",
-        "postalCode": "471105",
-        "addressCountry": "IN"
-      },
-      "medicalSpecialty": "Oncology"
-    }
-    </script>
 
     <style>
         :root {
@@ -59,17 +32,11 @@
         html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Noto Sans Devanagari', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Noto Sans Devanagari', sans-serif;
             color: var(--ink);
             line-height: 1.72;
             overflow-x: hidden;
             background-color: var(--paper);
-            background-image:
-                radial-gradient(circle at 12% 8%, rgba(255, 179, 71, 0.24), transparent 36%),
-                radial-gradient(circle at 88% 18%, rgba(216, 67, 21, 0.14), transparent 34%),
-                radial-gradient(circle at 50% 85%, rgba(255, 143, 0, 0.12), transparent 40%),
-                radial-gradient(rgba(216, 67, 21, 0.05) 1px, transparent 1px);
-            background-size: auto, auto, auto, 28px 28px;
         }
 
         .progress-bar {
@@ -79,40 +46,77 @@
             height: 4px;
             width: 0%;
             background: linear-gradient(90deg, var(--gold), var(--accent), var(--primary));
-            z-index: 100;
+            z-index: 120;
             transition: width 0.08s linear;
         }
 
         header.hero {
             position: relative;
-            background:
-                radial-gradient(ellipse 70% 42% at 50% 0%, rgba(255, 243, 196, 0.52), rgba(255, 213, 79, 0.16) 45%, transparent 75%),
-                linear-gradient(135deg, #5d1402 0%, var(--primary-deep) 35%, var(--primary) 72%, var(--accent) 100%);
+            background: linear-gradient(135deg, #5d1402 0%, var(--primary-deep) 35%, var(--primary) 72%, var(--accent) 100%);
             color: #ffffff;
-            padding: 58px 7% 50px;
+            padding: 68px 7% 50px;
             text-align: center;
             border-bottom: 5px solid var(--gold);
-            box-shadow: 0 14px 36px rgba(93, 20, 2, 0.28);
             overflow: hidden;
         }
 
-        /* टॉप बैकग्राउंड में हल्की लाइट / ग्लो लेयर */
-        header.hero .top-light {
-            position: absolute;
-            top: -54px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(760px, 115%);
-            height: 170px;
-            background: radial-gradient(circle, rgba(255, 248, 220, 0.42) 0%, rgba(255, 193, 77, 0.18) 42%, transparent 72%);
-            filter: blur(18px);
+        /* दिवाली लड़ी (स्क्रॉल करने पर एक-एक करके जलने वाली लाइट्स) */
+        .diwali-string {
+            position: fixed;
+            top: 4px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-evenly;
+            align-items: flex-start;
+            padding: 0 12px;
             pointer-events: none;
-            z-index: 0;
+            z-index: 110;
         }
 
-        header.hero > *:not(.top-light) {
+        .diwali-string::before {
+            content: "";
+            position: absolute;
+            top: 4px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: rgba(255, 224, 130, 0.45);
+        }
+
+        .diwali-bulb {
             position: relative;
-            z-index: 1;
+            width: 14px;
+            height: 22px;
+            margin-top: 4px;
+            border-radius: 50% 50% 42% 42%;
+            background: var(--bulb-color, #ffd54f);
+            opacity: 0.22;
+            transform: translateY(-2px);
+            transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .diwali-bulb::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 4px;
+            width: 6px;
+            height: 5px;
+            background: #3d1c0c;
+            border-radius: 2px;
+        }
+
+        .diwali-bulb.lit {
+            opacity: 1;
+            transform: translateY(0);
+            box-shadow: 0 0 12px var(--bulb-color, #ffd54f), 0 0 26px var(--bulb-color, #ff9800);
+            animation: bulbPulse 1.6s ease-in-out infinite alternate;
+        }
+
+        @keyframes bulbPulse {
+            from { filter: brightness(0.95); }
+            to { filter: brightness(1.25); }
         }
 
         .hero-badge {
@@ -129,51 +133,19 @@
             margin-bottom: 16px;
         }
 
-        header.hero h1 {
-            font-size: clamp(1.75rem, 4vw, 2.75rem);
-            font-weight: 800;
-            margin-bottom: 10px;
-            text-shadow: 0 2px 18px rgba(255, 236, 179, 0.25);
-        }
+        header.hero h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; margin-bottom: 10px; }
+        header.hero .subtitle { font-size: clamp(0.96rem, 1.8vw, 1.15rem); opacity: 0.96; max-width: 720px; margin: 0 auto 24px; }
 
-        header.hero .subtitle {
-            font-size: clamp(0.96rem, 1.8vw, 1.15rem);
-            opacity: 0.96;
-            max-width: 720px;
-            margin: 0 auto 24px;
-        }
-
-        .hero-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 11px 22px;
-            border-radius: 999px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.18s ease, filter 0.2s ease;
-        }
-
-        .btn:hover, .btn:focus-visible { transform: translateY(-2px); outline: none; }
+        .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; }
         .btn-gold { background: linear-gradient(135deg, #ffe082, #ffb300); color: #4a1403; }
         .btn-outline { background: rgba(255, 255, 255, 0.12); color: #fff8e1; border: 1.5px solid rgba(255, 224, 130, 0.72); }
         .btn-primary { background: linear-gradient(135deg, var(--primary-deep), var(--primary)); color: #ffffff; }
 
         nav {
             position: sticky;
-            top: 0;
-            z-index: 50;
+            top: 26px;
+            z-index: 90;
             background: rgba(93, 20, 2, 0.96);
             backdrop-filter: blur(10px);
             padding: 10px 14px;
@@ -183,20 +155,10 @@
             gap: 6px 14px;
             border-bottom: 1px solid rgba(255, 213, 79, 0.35);
         }
-
-        nav a {
-            color: #fff8e1;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.92rem;
-            padding: 6px 13px;
-            border-radius: 999px;
-        }
-
-        nav a:hover, nav a:focus-visible { background: rgba(255, 213, 79, 0.24); color: #ffffff; }
+        nav a { color: #fff8e1; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 13px; border-radius: 999px; }
 
         .container { max-width: 1020px; margin: 30px auto 52px; padding: 0 18px; }
-        .section, .unfold-gallery, .stats-strip { scroll-margin-top: 76px; }
+        .section, .unfold-gallery, .stats-strip { scroll-margin-top: 92px; }
 
         .stats-strip {
             display: grid;
@@ -206,162 +168,34 @@
             position: relative;
             z-index: 10;
         }
-
-        .stat-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 16px 14px;
-            text-align: center;
-            box-shadow: var(--shadow-soft);
-        }
-
+        .stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px; text-align: center; box-shadow: var(--shadow-soft); }
         .stat-card strong { display: block; font-size: 1.55rem; color: var(--primary); line-height: 1.2; }
         .stat-card span { font-size: 0.88rem; color: var(--ink-soft); font-weight: 600; }
 
         .unfold-gallery {
-            --open: 1;
-            position: relative;
             background: linear-gradient(180deg, #fffcf6 0%, #fae6c8 100%);
             border: 1px solid rgba(216, 67, 21, 0.2);
             border-radius: 26px;
             padding: 32px 20px 30px;
             margin-bottom: 28px;
             box-shadow: 0 18px 42px rgba(74, 28, 10, 0.11);
-            overflow: hidden;
         }
-
         .gallery-head { text-align: center; margin-bottom: 20px; }
-        .gallery-head h2 { color: var(--primary-deep); font-size: clamp(1.3rem, 2.5vw, 1.75rem); margin-bottom: 4px; }
-        .drag-hint { font-size: 0.88rem; color: var(--ink-soft); }
+        .gallery-head h2 { color: var(--primary-deep); font-size: clamp(1.3rem, 2.5vw, 1.75rem); }
 
-        .unfold-viewport { position: relative; max-width: 740px; margin: 0 auto; touch-action: pan-y; }
-
-        .unfold-sheet {
-            transform-origin: top center;
-            transform: translateY(calc((1 - var(--open)) * -14px)) scaleY(calc(0.82 + var(--open) * 0.18));
-            opacity: calc(0.55 + var(--open) * 0.45);
-            transition: transform 0.18s ease-out, opacity 0.18s ease-out;
-        }
-
-        .stage-track { position: relative; min-height: 360px; display: flex; align-items: center; justify-content: center; }
-
-        .photo-card {
-            position: absolute;
-            width: min(620px, 94%);
+        .slideshow-box {
+            max-width: 720px;
+            margin: 0 auto;
             background: #ffffff;
             border-radius: 20px;
-            padding: 12px 12px 14px;
+            padding: 12px;
             border: 1px solid rgba(255, 143, 0, 0.35);
             box-shadow: var(--shadow-card);
-            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
-            cursor: pointer;
-            user-select: none;
         }
-
-        .photo-card img {
-            width: 100%;
-            height: auto;
-            max-height: 370px;
-            object-fit: cover;
-            border-radius: 14px;
-            display: block;
-            background: #fbf4ea;
-        }
-
-        .photo-card.is-missing img { display: none; }
-
-        .missing-note {
-            display: none;
-            min-height: 240px;
-            border-radius: 14px;
-            background: #fff6e8;
-            border: 1.5px dashed #e6a85c;
-            color: var(--ink-soft);
-            padding: 20px;
-            text-align: center;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 6px;
-            font-size: 0.92rem;
-        }
-
-        .photo-card.is-missing .missing-note { display: flex; }
-
-        .photo-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-            padding: 8px 12px;
-            border-radius: 12px;
-            background: #fff7eb;
-            border: 1px solid rgba(243, 210, 162, 0.75);
-        }
-
-        .photo-caption { font-weight: 700; color: var(--primary-deep); font-size: 0.96rem; }
-        .photo-actions { display: flex; align-items: center; gap: 8px; }
-
-        .photo-count {
-            font-size: 0.82rem;
-            color: var(--ink-soft);
-            background: #ffffff;
-            padding: 3px 10px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            white-space: nowrap;
-        }
-
-        .zoom-btn {
-            background: var(--primary);
-            color: #ffffff;
-            border: none;
-            border-radius: 999px;
-            padding: 4px 10px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .gallery-controls {
-            margin-top: 20px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .ctrl-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
-            color: #ffffff;
-            font-size: 1.4rem;
-            cursor: pointer;
-        }
-
-        .dots { display: flex; gap: 8px; }
-        .dot { width: 11px; height: 11px; border-radius: 50%; border: none; background: #f0b66f; cursor: pointer; }
-        .dot.active { background: var(--primary); transform: scale(1.3); }
-
-        .quote {
-            background: linear-gradient(120deg, #fff3e0, #ffecd2);
-            border-left: 6px solid var(--primary);
-            border-radius: 18px;
-            padding: 24px 26px;
-            margin-bottom: 26px;
-            text-align: center;
-            font-style: italic;
-            font-weight: 600;
-            color: var(--primary-deep);
-            font-size: clamp(1rem, 2vw, 1.15rem);
-            box-shadow: var(--shadow-soft);
-        }
+        .slide { display: none; }
+        .slide.active { display: block; }
+        .slide img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 14px; display: block; }
+        .slide-caption { text-align: center; font-weight: 700; color: var(--primary-deep); padding: 10px 8px 4px; }
 
         .section {
             background: var(--surface);
@@ -371,317 +205,114 @@
             border: 1px solid #f2dcc6;
             box-shadow: var(--shadow-soft);
         }
-
-        .section-title {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #fff0d8;
-        }
-
+        .section-title { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 2px solid #fff0d8; }
         .section h2 { color: var(--primary-deep); font-size: clamp(1.25rem, 2.3vw, 1.5rem); }
         .section p { color: var(--ink-soft); }
 
-        .video-switcher { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-
-        .video-tab {
-            padding: 7px 14px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: #fff8ee;
-            color: var(--primary-deep);
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-        }
-
-        .video-tab.active {
-            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
-            color: #ffffff;
-            border-color: transparent;
-        }
-
-        .video-wrapper {
-            position: relative;
-            width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid var(--line);
-            background: #22120b;
-            box-shadow: 0 14px 28px rgba(43, 26, 19, 0.14);
-        }
-
-        .video-wrapper iframe, .video-wrapper video {
-            width: 100%;
-            height: 100%;
-            border: 0;
-            display: block;
-            object-fit: cover;
-        }
-
-        .video-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-            margin-top: 16px;
-        }
-
-        .video-card {
-            background: #fffaf2;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 12px;
-        }
-
+        .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 12px; }
+        .video-card { background: #fffaf2; border: 1px solid var(--line); border-radius: 16px; padding: 12px; }
+        .video-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #22120b; }
+        .video-wrapper iframe { width: 100%; height: 100%; border: 0; }
         .video-card h3 { color: var(--primary-deep); font-size: 0.98rem; margin: 10px 4px 4px; }
-        .video-card a { display: inline-block; margin: 0 4px; font-size: 0.85rem; color: var(--primary); font-weight: 700; text-decoration: none; }
+        .video-card a { font-size: 0.85rem; color: var(--primary); font-weight: 700; text-decoration: none; margin-left: 4px; }
 
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin-top: 14px;
-        }
-
-        .feature-box {
-            background: linear-gradient(180deg, #fffaf2, var(--paper-warm));
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 20px;
-        }
-
-        .feature-icon { font-size: 1.5rem; margin-bottom: 8px; display: inline-block; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 14px; }
+        .feature-box { background: linear-gradient(180deg, #fffaf2, var(--paper-warm)); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
         .feature-box h3 { color: var(--primary-deep); font-size: 1.08rem; margin-bottom: 6px; }
 
-        .location-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: stretch; }
+        .location-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
         .info-list { display: flex; flex-direction: column; gap: 12px; }
         .info-item { background: #fff9f0; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 0.94rem; }
-        .info-item strong { color: var(--primary-deep); display: block; margin-bottom: 2px; }
+        .map-frame iframe { width: 100%; min-height: 260px; border: 0; border-radius: 14px; }
 
-        .map-frame { width: 100%; min-height: 260px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
-        .map-frame iframe { width: 100%; height: 100%; min-height: 260px; border: 0; display: block; }
-
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(25, 11, 5, 0.92);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 200;
-            padding: 20px;
-        }
-
-        .lightbox.open { display: flex; }
-        .lightbox-inner { position: relative; max-width: 900px; width: 100%; text-align: center; }
-        .lightbox-inner img { max-width: 100%; max-height: 78vh; border-radius: 14px; }
-        .lightbox-caption { color: #fff8e1; margin-top: 12px; font-weight: 600; font-size: 1rem; }
-
-        .lightbox-close {
-            position: absolute;
-            top: -16px;
-            right: -6px;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            border: none;
-            background: var(--gold);
-            color: #3d1202;
-            font-size: 1.4rem;
-            font-weight: 800;
-            cursor: pointer;
-        }
-
-        .top-btn {
-            position: fixed;
-            right: 18px;
-            bottom: 20px;
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            border: none;
-            background: linear-gradient(135deg, var(--primary-deep), var(--primary));
-            color: #fff;
-            font-size: 1.3rem;
-            cursor: pointer;
-            opacity: 0;
-            pointer-events: none;
-            z-index: 60;
-        }
-
-        .top-btn.show { opacity: 1; pointer-events: auto; }
-
-        footer {
-            background: #23120b;
-            color: #ead8cc;
-            text-align: center;
-            padding: 28px 18px;
-            font-size: 0.92rem;
-            border-top: 4px solid var(--primary);
-        }
-
+        footer { background: #23120b; color: #ead8cc; text-align: center; padding: 28px 18px; border-top: 4px solid var(--primary); }
         @media (max-width: 760px) { .location-grid { grid-template-columns: 1fr; } }
-        @media (max-width: 640px) {
-            header.hero { padding: 42px 16px 38px; }
-            .stage-track { min-height: 295px; }
-            .photo-card img { max-height: 255px; }
-            .section { padding: 20px; }
-        }
     </style>
 </head>
 <body>
 
-    <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- दिवाली लड़ी: शुरुआत में 1 बल्ब जलता है, स्क्रॉल पर बाकी एक-एक करके -->
+    <div class="diwali-string" id="diwaliString" aria-hidden="true">
+        <span class="diwali-bulb lit" style="--bulb-color:#ffd54f;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ff7043;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ffeb3b;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ff4081;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#40c4ff;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#69f0ae;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ffb300;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ff5252;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ffd54f;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ff9800;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#e040fb;"></span>
+        <span class="diwali-bulb" style="--bulb-color:#ffd54f;"></span>
+    </div>
 
     <header class="hero" id="top">
-        <div class="top-light" aria-hidden="true"></div>
         <div class="hero-badge">🛕 जनसेवा एवं चिकित्सा संकल्प • ग्राम गढ़ा</div>
         <h1>श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट</h1>
-        <p class="subtitle">Bageshwar Dham Medical &amp; Science Research Institute, Chhatarpur (M.P.) — आधुनिक कैंसर उपचार और आध्यात्मिक सेवा का पावन केंद्र।</p>
+        <p class="subtitle">Bageshwar Dham Medical &amp; Science Research Institute, Chhatarpur (M.P.)</p>
         <div class="hero-actions">
-            <a href="#bhoomi-pojan" class="btn btn-gold">📸 फ़ोटो गैलरी देखें</a>
+            <a href="#bhoomi-pojan" class="btn btn-gold">📸 फ़ोटो स्लाइड शो</a>
             <a href="#video" class="btn btn-outline">▶ वीडियो देखें</a>
             <a href="#location" class="btn btn-outline">📍 मार्ग निर्देश</a>
         </div>
     </header>
 
-    <nav aria-label="मुख्य नेविगेशन">
-        <a href="#bhoomi-pojan">भूमि पूजन फ़ोटो</a>
+    <nav>
+        <a href="#bhoomi-pojan">फ़ोटो स्लाइड शो</a>
         <a href="#video">वीडियो</a>
         <a href="#about">परियोजना परिचय</a>
-        <a href="#facilities">प्रमुख सुविधाएं</a>
+        <a href="#facilities">सुविधाएं</a>
         <a href="#location">पता और नक्शा</a>
     </nav>
 
     <main class="container">
-
-        <section class="stats-strip" aria-label="मुख्य आंकड़े">
+        <section class="stats-strip">
             <div class="stat-card"><strong>25 एकड़</strong><span>विशाल परिसर क्षेत्र</span></div>
             <div class="stat-card"><strong>100 बेड</strong><span>प्रथम चरण की क्षमता</span></div>
             <div class="stat-card"><strong>50 + 50</strong><span>कैंसर एवं जनरल मेडिसिन</span></div>
             <div class="stat-card"><strong>निशुल्क</strong><span>जरूरतमंद मरीजों की सेवा</span></div>
         </section>
 
-        <section class="unfold-gallery" id="bhoomi-pojan" aria-roledescription="carousel" aria-label="भूमि पूजन फ़ोटो गैलरी">
+        <section class="unfold-gallery" id="bhoomi-pojan">
             <div class="gallery-head">
-                <h2>कैंसर अस्पताल भूमि पूजन फ़ोटो गैलरी</h2>
-                <p class="drag-hint">स्वाइप करें, तीर बटन दबाएँ या फ़ोटो बड़ा देखने के लिए "ज़ूम" पर क्लिक करें</p>
+                <h2>भूमि पूजन फ़ोटो स्लाइड शो</h2>
             </div>
-
-            <div class="unfold-viewport" id="unfoldViewport">
-                <div class="unfold-sheet" id="unfoldSheet">
-                    <div class="stage-track" id="stageTrack">
-                        <article class="photo-card" tabindex="0">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjtyjjwBtcD3Lr1p4-JnaRQQH1fN6FvPf639tN1SFsQ&s=10" alt="बागेश्वर धाम भूमि पूजन झलक 1" loading="lazy" referrerpolicy="no-referrer">
-                            <div class="missing-note"><strong>फ़ोटो लोड नहीं हुई</strong></div>
-                            <div class="photo-meta">
-                                <p class="photo-caption">भूमि पूजन झलक — 1</p>
-                                <div class="photo-actions">
-                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
-                                    <span class="photo-count">1 / 4</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="photo-card" tabindex="-1">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI7V67bm8PrLgos9o-k1glcR4EC3ogLhGu8Tb22CQ0SQ&s=10" alt="बागेश्वर धाम भूमि पूजन झलक 2" loading="lazy" referrerpolicy="no-referrer">
-                            <div class="missing-note"><strong>फ़ोटो लोड नहीं हुई</strong></div>
-                            <div class="photo-meta">
-                                <p class="photo-caption">भूमि पूजन झलक — 2</p>
-                                <div class="photo-actions">
-                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
-                                    <span class="photo-count">2 / 4</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="photo-card" tabindex="-1">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJc4qJa50nzz1kmKRJZ1H5Rzlr630ECC252CbyDg0C6Q&s" alt="बागेश्वर धाम भूमि पूजन झलक 3" loading="lazy" referrerpolicy="no-referrer">
-                            <div class="missing-note"><strong>फ़ोटो लोड नहीं हुई</strong></div>
-                            <div class="photo-meta">
-                                <p class="photo-caption">भूमि पूजन झलक — 3</p>
-                                <div class="photo-actions">
-                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
-                                    <span class="photo-count">3 / 4</span>
-                                </div>
-                            </div>
-                        </article>
-
-                        <article class="photo-card" tabindex="-1">
-                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTisH_Q9Tu2qutZCQBiuWIo4DjIIKCkkozvndc1RzB0yw&s=10" alt="बागेश्वर धाम झलक 4" loading="lazy" referrerpolicy="no-referrer">
-                            <div class="missing-note"><strong>फ़ोटो लोड नहीं हुई</strong></div>
-                            <div class="photo-meta">
-                                <p class="photo-caption">भूमि पूजन झलक — 4</p>
-                                <div class="photo-actions">
-                                    <button type="button" class="zoom-btn" data-zoom>ज़ूम</button>
-                                    <span class="photo-count">4 / 4</span>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
+            <div class="slideshow-box">
+                <div class="slide active">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjtyjjwBtcD3Lr1p4-JnaRQQH1fN6FvPf639tN1SFsQ&s=10" alt="भूमि पूजन झलक 1" referrerpolicy="no-referrer">
+                    <p class="slide-caption">भूमि पूजन झलक — 1</p>
                 </div>
-            </div>
-
-            <div class="gallery-controls">
-                <button type="button" class="ctrl-btn" id="prevBtn" aria-label="पिछली फ़ोटो">&#8249;</button>
-                <div class="dots" id="dots" role="tablist" aria-label="फ़ोटो संकेतक"></div>
-                <button type="button" class="ctrl-btn" id="nextBtn" aria-label="अगली फ़ोटो">&#8250;</button>
+                <div class="slide">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI7V67bm8PrLgos9o-k1glcR4EC3ogLhGu8Tb22CQ0SQ&s=10" alt="भूमि पूजन झलक 2" referrerpolicy="no-referrer">
+                    <p class="slide-caption">भूमि पूजन झलक — 2</p>
+                </div>
+                <div class="slide">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJc4qJa50nzz1kmKRJZ1H5Rzlr630ECC252CbyDg0C6Q&s" alt="भूमि पूजन झलक 3" referrerpolicy="no-referrer">
+                    <p class="slide-caption">भूमि पूजन झलक — 3</p>
+                </div>
+                <div class="slide">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTisH_Q9Tu2qutZCQBiuWIo4DjIIKCkkozvndc1RzB0yw&s=10" alt="भूमि पूजन झलक 4" referrerpolicy="no-referrer">
+                    <p class="slide-caption">भूमि पूजन झलक — 4</p>
+                </div>
             </div>
         </section>
 
-        <blockquote class="quote">
-            "अब तक हमने अस्पतालों में मंदिर देखे हैं, लेकिन अब बागेश्वर धाम में दुनिया मंदिर के अंदर अस्पताल देखेगी — जहाँ दवा और दुआ दोनों मिलेंगी।"
-        </blockquote>
-
         <section class="section" id="video">
-            <div class="section-title">
-                <h2>भूमि पूजन और संकल्प वीडियो</h2>
-            </div>
-
-            <div class="video-switcher" role="tablist" aria-label="मुख्य वीडियो चयन">
-                <button type="button" class="video-tab active" data-video-src="https://www.youtube-nocookie.com/embed/lLAuBDttrqw">वीडियो 1 — कैंसर अस्पताल झलक (PMO)</button>
-                <button type="button" class="video-tab" data-video-src="https://www.youtube-nocookie.com/embed/8haNWneee7E">वीडियो 2 — शिलान्यास व संबोधन</button>
-            </div>
-
-            <div class="video-wrapper" id="videoPlayerBox">
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/lLAuBDttrqw"
-                    title="A state-of-the-art cancer hospital in Bageshwar Dham, Madhya Pradesh"
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen>
-                </iframe>
-            </div>
-
+            <div class="section-title"><h2>भूमि पूजन और संकल्प वीडियो</h2></div>
             <div class="video-grid">
                 <div class="video-card">
                     <div class="video-wrapper">
-                        <iframe
-                            src="https://www.youtube-nocookie.com/embed/lLAuBDttrqw"
-                            title="A state-of-the-art cancer hospital in Bageshwar Dham, Madhya Pradesh"
-                            loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen>
-                        </iframe>
+                        <iframe src="https://www.youtube-nocookie.com/embed/lLAuBDttrqw" title="कैंसर अस्पताल झलक" loading="lazy" allowfullscreen></iframe>
                     </div>
                     <h3>कैंसर अस्पताल झलक (Narendra Modi)</h3>
                     <a href="http://www.youtube.com/watch?v=lLAuBDttrqw" target="_blank" rel="noopener noreferrer">YouTube पर देखें ↗</a>
                 </div>
-
                 <div class="video-card">
                     <div class="video-wrapper">
-                        <iframe
-                            src="https://www.youtube-nocookie.com/embed/8haNWneee7E"
-                            title="बागेश्वर धाम शिलान्यास व मंच संबोधन"
-                            loading="lazy"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen>
-                        </iframe>
+                        <iframe src="https://www.youtube-nocookie.com/embed/8haNWneee7E" title="शिलान्यास व संबोधन" loading="lazy" allowfullscreen></iframe>
                     </div>
                     <h3>शिलान्यास व मंच संबोधन (Republic Bharat)</h3>
                     <a href="http://www.youtube.com/watch?v=8haNWneee7E" target="_blank" rel="noopener noreferrer">YouTube पर देखें ↗</a>
@@ -690,257 +321,70 @@
         </section>
 
         <section class="section" id="about">
-            <div class="section-title">
-                <h2>अस्पताल के बारे में</h2>
-            </div>
-            <p>
-                मध्य प्रदेश के छतरपुर जिले स्थित ग्राम गढ़ा (बागेश्वर धाम) में गरीब और जरूरतमंद कैंसर मरीजों के निशुल्क और आधुनिक उपचार के लिए <strong>बालाजी सरकार कैंसर इंस्टीट्यूट</strong> का निर्माण किया जा रहा है। लगभग 25 एकड़ भूमि पर बन रहा यह संस्थान आधुनिक चिकित्सा विज्ञान और आध्यात्मिक सेवा का अनूठा केंद्र होगा।
-            </p>
+            <div class="section-title"><h2>अस्पताल के बारे में</h2></div>
+            <p>मध्य प्रदेश के छतरपुर जिले स्थित ग्राम गढ़ा (बागेश्वर धाम) में गरीब और जरूरतमंद कैंसर मरीजों के निशुल्क और आधुनिक उपचार के लिए <strong>बालाजी सरकार कैंसर इंस्टीट्यूट</strong> का निर्माण किया जा रहा है।</p>
         </section>
 
         <section class="section" id="facilities">
-            <div class="section-title">
-                <h2>प्रमुख सुविधाएं और विशेषताएं</h2>
-            </div>
+            <div class="section-title"><h2>प्रमुख सुविधाएं</h2></div>
             <div class="features-grid">
-                <div class="feature-box">
-                    <span class="feature-icon" aria-hidden="true">🏥</span>
-                    <h3>100 बेड की क्षमता</h3>
-                    <p>पहले चरण में 100 बेड (50 कैंसर उपचार और 50 जनरल मेडिसिन के लिए) और अत्याधुनिक ऑपरेशन थिएटर।</p>
-                </div>
-                <div class="feature-box">
-                    <span class="feature-icon" aria-hidden="true">🩺</span>
-                    <h3>आधुनिक कैंसर इलाज</h3>
-                    <p>रेडिएशन थेरेपी, कीमोथेरेपी, डायग्नोस्टिक सेंटर और विशेषज्ञ डॉक्टरों की समर्पित टीम।</p>
-                </div>
-                <div class="feature-box">
-                    <span class="feature-icon" aria-hidden="true">🍲</span>
-                    <h3>धर्मशाला और सात्विक भोजन</h3>
-                    <p>मरीजों के परिजनों के ठहरने के लिए विशाल धर्मशाला और शुद्ध सात्विक भोजन की व्यवस्था।</p>
-                </div>
-                <div class="feature-box">
-                    <span class="feature-icon" aria-hidden="true">🔬</span>
-                    <h3>मेडिकल कॉलेज व रिसर्च</h3>
-                    <p>भविष्य में मेडिकल कॉलेज और कैंसर अनुसंधान केंद्र का भी चरणबद्ध विस्तार किया जाएगा।</p>
-                </div>
+                <div class="feature-box"><h3>🏥 100 बेड की क्षमता</h3><p>50 कैंसर और 50 जनरल मेडिसिन बेड।</p></div>
+                <div class="feature-box"><h3>🩺 आधुनिक कैंसर इलाज</h3><p>रेडिएशन, कीमोथेरेपी और डायग्नोस्टिक सेंटर।</p></div>
+                <div class="feature-box"><h3>🍲 धर्मशाला व भोजन</h3><p>परिजनों के लिए ठहरने और सात्विक भोजन की व्यवस्था।</p></div>
+                <div class="feature-box"><h3>🔬 मेडिकल कॉलेज</h3><p>भविष्य में अनुसंधान केंद्र का विस्तार।</p></div>
             </div>
         </section>
 
         <section class="section" id="location">
-            <div class="section-title">
-                <h2>पता और पहुँचने का मार्ग</h2>
-                <a href="https://maps.google.com/?q=Bageshwar+Dham+Gadha+Chhatarpur+Madhya+Pradesh+471105" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.88rem;">Google Maps में खोलें</a>
-            </div>
+            <div class="section-title"><h2>पता और नक्शा</h2></div>
             <div class="location-grid">
                 <div class="info-list">
-                    <div class="info-item"><strong>📍 पूरा पता</strong>ग्राम गढ़ा, पोस्ट गंज, जिला छतरपुर, मध्य प्रदेश - 471105</div>
-                    <div class="info-item"><strong>🚆 नजदीकी रेलवे स्टेशन</strong>छतरपुर (MCSC) एवं खजुराहो (KURJ)</div>
-                    <div class="info-item"><strong>✈️ नजदीकी हवाई अड्डा</strong>खजुराहो एयरपोर्ट (HJR)</div>
-                    <div class="info-item"><strong>🛣️ सड़क मार्ग</strong>राष्ट्रीय राजमार्ग के माध्यम से छतरपुर, खजुराहो और पन्ना से सीधी पहुँच।</div>
+                    <div class="info-item"><strong>📍 पता:</strong> ग्राम गढ़ा, पोस्ट गंज, जिला छतरपुर, म.प्र. - 471105</div>
+                    <div class="info-item"><strong>🚆 रेलवे:</strong> छतरपुर एवं खजुराहो</div>
+                    <div class="info-item"><strong>✈️ हवाई अड्डा:</strong> खजुराहो (HJR)</div>
                 </div>
                 <div class="map-frame">
-                    <iframe
-                        src="https://maps.google.com/maps?q=Bageshwar%20Dham%20Gadha%20Chhatarpur%20Madhya%20Pradesh%20471105&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                        title="बागेश्वर धाम मानचित्र"
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade">
-                    </iframe>
+                    <iframe src="https://maps.google.com/maps?q=Bageshwar%20Dham%20Gadha%20Chhatarpur%20Madhya%20Pradesh%20471105&t=&z=13&ie=UTF8&iwloc=&output=embed" title="बागेश्वर धाम मानचित्र" loading="lazy"></iframe>
                 </div>
             </div>
         </section>
-
     </main>
-
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="बड़ी फ़ोटो दृश्य">
-        <div class="lightbox-inner">
-            <button type="button" class="lightbox-close" id="lightboxClose" aria-label="बंद करें">&times;</button>
-            <img id="lightboxImg" src="" alt="">
-            <p class="lightbox-caption" id="lightboxCaption"></p>
-        </div>
-    </div>
-
-    <button type="button" class="top-btn" id="topBtn" aria-label="ऊपर जाएँ">&#8679;</button>
 
     <footer>
         <p>© 2026 बागेश्वर धाम जनसेवा एवं चिकित्सा संकल्प | ग्राम गढ़ा, छतरपुर (म.प्र.)</p>
-        <p>सेवा • समर्पण • संवेदना</p>
     </footer>
 
     <script>
         (function () {
-            const gallery = document.getElementById('bhoomi-pojan');
-            const viewport = document.getElementById('unfoldViewport');
-            const track = document.getElementById('stageTrack');
-            const cards = Array.from(document.querySelectorAll('.photo-card'));
-            const dotsWrap = document.getElementById('dots');
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
+            const bulbs = Array.from(document.querySelectorAll('.diwali-bulb'));
             const progressBar = document.getElementById('progressBar');
-            const topBtn = document.getElementById('topBtn');
+            const slides = Array.from(document.querySelectorAll('.slide'));
+            let slideIndex = 0;
 
-            const lightbox = document.getElementById('lightbox');
-            const lightboxImg = document.getElementById('lightboxImg');
-            const lightboxCaption = document.getElementById('lightboxCaption');
-            const lightboxClose = document.getElementById('lightboxClose');
-
-            const videoTabs = Array.from(document.querySelectorAll('.video-tab'));
-            const videoPlayerBox = document.getElementById('videoPlayerBox');
-
-            let active = 0;
-            let raf = null;
-            let lastFocusedEl = null;
-
-            function syncCounts() {
-                cards.forEach((card, idx) => {
-                    const count = card.querySelector('.photo-count');
-                    if (count) count.textContent = `${idx + 1} / ${cards.length}`;
-                });
-            }
-
-            function syncStageHeight() {
-                const activeCard = cards[active];
-                if (!activeCard || !track) return;
-                const h = activeCard.offsetHeight;
-                if (h > 0) track.style.height = `${h + 18}px`;
-            }
-
-            function openLightbox(card) {
-                const img = card.querySelector('img');
-                const cap = card.querySelector('.photo-caption');
-                if (!img || card.classList.contains('is-missing')) return;
-                lastFocusedEl = document.activeElement;
-                lightboxImg.src = img.src;
-                lightboxImg.alt = img.alt;
-                lightboxCaption.textContent = cap ? cap.textContent : '';
-                lightbox.classList.add('open');
-                lightboxClose.focus();
-            }
-
-            function closeLightbox() {
-                lightbox.classList.remove('open');
-                lightboxImg.src = '';
-                if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
-            }
-
-            lightboxClose.addEventListener('click', closeLightbox);
-            lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-            document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
-
-            cards.forEach((card, i) => {
-                const img = card.querySelector('img');
-                const zoomBtn = card.querySelector('[data-zoom]');
-
-                if (img) {
-                    if (img.complete && img.naturalWidth === 0) card.classList.add('is-missing');
-                    img.addEventListener('load', () => { card.classList.remove('is-missing'); syncStageHeight(); });
-                    img.addEventListener('error', () => { card.classList.add('is-missing'); syncStageHeight(); }, { once: true });
-                }
-
-                if (zoomBtn) {
-                    zoomBtn.addEventListener('click', (e) => { e.stopPropagation(); openLightbox(card); });
-                }
-
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'dot' + (i === 0 ? ' active' : '');
-                dot.setAttribute('aria-label', `फ़ोटो ${i + 1}`);
-                dot.addEventListener('click', () => { active = i; layoutCards(); });
-                dotsWrap.appendChild(dot);
-
-                card.addEventListener('click', () => {
-                    if (active === i) openLightbox(card);
-                    else { active = i; layoutCards(); }
-                });
-            });
-
-            const dots = Array.from(document.querySelectorAll('.dot'));
-
-            function updateScrollUI() {
+            function updateLights() {
                 const scrollTop = window.scrollY || document.documentElement.scrollTop;
                 const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
-                progressBar.style.width = `${pct.toFixed(1)}%`;
-                topBtn.classList.toggle('show', scrollTop > 360);
+                const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
 
-                const rect = gallery.getBoundingClientRect();
-                const vh = window.innerHeight || 800;
-                const progress = Math.max(0.2, Math.min(1, (vh - rect.top) / (vh * 0.55)));
-                gallery.style.setProperty('--open', progress.toFixed(3));
-            }
+                if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
 
-            function layoutCards() {
-                const total = cards.length;
-                const compact = window.innerWidth <= 640;
-
-                cards.forEach((card, i) => {
-                    let diff = i - active;
-                    if (diff > total / 2) diff -= total;
-                    if (diff < -total / 2) diff += total;
-
-                    const isCurrent = diff === 0;
-                    card.setAttribute('aria-hidden', String(!isCurrent));
-                    card.tabIndex = isCurrent ? 0 : -1;
-
-                    if (diff === 0) {
-                        card.style.transform = 'translate3d(0, 0, 0) scale(1)';
-                        card.style.opacity = '1';
-                        card.style.zIndex = '4';
-                    } else if (Math.abs(diff) === 1) {
-                        const dir = diff > 0 ? 1 : -1;
-                        const x = dir * (compact ? 38 : 88);
-                        card.style.transform = `translate3d(${x}px, 0, 0) scale(0.9)`;
-                        card.style.opacity = '0.45';
-                        card.style.zIndex = '2';
-                    } else {
-                        const dir = diff > 0 ? 1 : -1;
-                        card.style.transform = `translate3d(${dir * 135}px, 0, 0) scale(0.8)`;
-                        card.style.opacity = '0';
-                        card.style.zIndex = '1';
-                    }
+                // शुरुआत में कम से कम 1 बल्ब जलता है, स्क्रॉल पर बाकी क्रम से जलते हैं
+                const litCount = 1 + Math.round(pct * (bulbs.length - 1));
+                bulbs.forEach((bulb, i) => {
+                    bulb.classList.toggle('lit', i < litCount);
                 });
-
-                dots.forEach((dot, i) => dot.classList.toggle('active', i === active));
-                requestAnimationFrame(syncStageHeight);
             }
 
-            videoTabs.forEach((tab) => {
-                tab.addEventListener('click', () => {
-                    videoTabs.forEach((t) => t.classList.remove('active'));
-                    tab.classList.add('active');
-                    videoPlayerBox.innerHTML = `<iframe src="${tab.dataset.videoSrc}" title="बागेश्वर धाम वीडियो" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-                });
-            });
-
-            function scheduleScroll() {
-                if (raf) return;
-                raf = requestAnimationFrame(() => { raf = null; updateScrollUI(); });
+            if (slides.length > 1) {
+                setInterval(() => {
+                    slides[slideIndex].classList.remove('active');
+                    slideIndex = (slideIndex + 1) % slides.length;
+                    slides[slideIndex].classList.add('active');
+                }, 3500);
             }
 
-            prevBtn.addEventListener('click', () => { active = (active - 1 + cards.length) % cards.length; layoutCards(); });
-            nextBtn.addEventListener('click', () => { active = (active + 1) % cards.length; layoutCards(); });
-
-            gallery.addEventListener('keydown', (e) => {
-                if (e.key === 'ArrowLeft') { active = (active - 1 + cards.length) % cards.length; layoutCards(); }
-                else if (e.key === 'ArrowRight') { active = (active + 1) % cards.length; layoutCards(); }
-            });
-
-            let startX = 0;
-            viewport.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-            viewport.addEventListener('touchend', (e) => {
-                const dx = e.changedTouches[0].clientX - startX;
-                if (Math.abs(dx) > 45) {
-                    active = dx < 0 ? (active + 1) % cards.length : (active - 1 + cards.length) % cards.length;
-                    layoutCards();
-                }
-            }, { passive: true });
-
-            topBtn.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
-            window.addEventListener('scroll', scheduleScroll, { passive: true });
-            window.addEventListener('resize', layoutCards);
-
-            syncCounts();
-            updateScrollUI();
-            layoutCards();
+            window.addEventListener('scroll', updateLights, { passive: true });
+            updateLights();
         })();
     </script>
 </body>
