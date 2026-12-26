@@ -50,90 +50,37 @@
             transition: width 0.08s linear;
         }
 
-        /* Standard, Realistic Warm-Golden Diwali Fairy Lights (Wire + Glass Bulb + Soft Halo) */
-        .diwali-string {
+        /* Tubelight Bar (Scroll par ek-ek segment on hota hai) */
+        .tubelight-bar {
             position: fixed;
-            top: 3px;
-            left: 0;
-            width: 100%;
-            height: 34px;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(94%, 980px);
+            height: 16px;
             display: flex;
-            justify-content: space-evenly;
-            align-items: flex-start;
-            padding: 0 8px;
+            align-items: center;
+            gap: 6px;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: #2b211a;
+            border: 1px solid rgba(255, 224, 130, 0.35);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
             pointer-events: none;
             z-index: 120;
-            background: linear-gradient(180deg, rgba(28, 10, 3, 0.55) 0%, rgba(28, 10, 3, 0) 100%);
         }
 
-        /* Subtle dark curved wire across the top */
-        .diwali-string::before {
-            content: "";
-            position: absolute;
-            top: 4px;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #2b1d14, #4a3325, #2b1d14);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+        .tube-segment {
+            flex: 1;
+            height: 6px;
+            border-radius: 999px;
+            background: rgba(255, 248, 225, 0.16);
+            transition: background 0.35s ease, box-shadow 0.35s ease;
         }
 
-        .diwali-bulb {
-            position: relative;
-            width: 10px;
-            height: 15px;
-            margin-top: 7px;
-            border-radius: 50% 50% 45% 45%;
-            background: radial-gradient(circle at 35% 30%, #fffdf5 0%, #f5e6c8 45%, #8f7a58 100%);
-            opacity: 0.35;
-            transform: translateY(-1px);
-            transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
-        }
-
-        /* Metallic holder cap on top of each bulb */
-        .diwali-bulb::before {
-            content: "";
-            position: absolute;
-            top: -5px;
-            left: 2px;
-            width: 6px;
-            height: 5px;
-            background: linear-gradient(180deg, #1f140d, #473223);
-            border-radius: 1px 1px 2px 2px;
-        }
-
-        /* Subtle glass filament highlight */
-        .diwali-bulb::after {
-            content: "";
-            position: absolute;
-            top: 3px;
-            left: 2px;
-            width: 3px;
-            height: 4px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.75);
-        }
-
-        /* Soft realistic hanging pattern */
-        .diwali-bulb:nth-child(even) {
-            margin-top: 10px;
-        }
-
-        /* Lit state: Warm Golden, Amber & Soft Ivory Glow */
-        .diwali-bulb.lit {
-            opacity: 1;
-            transform: translateY(0);
-            background: radial-gradient(circle at 40% 35%, #ffffff 0%, var(--bulb-core, #fff3c4) 40%, var(--bulb-color, #ffb300) 88%);
-            box-shadow:
-                0 0 6px var(--bulb-core, #fff3c4),
-                0 0 14px var(--bulb-color, #ffb300),
-                0 0 28px rgba(255, 160, 0, 0.55);
-            animation: softWarmGlow 2.4s ease-in-out infinite alternate;
-        }
-
-        @keyframes softWarmGlow {
-            from { filter: brightness(0.95); }
-            to { filter: brightness(1.18); }
+        .tube-segment.lit {
+            background: linear-gradient(90deg, #fff8e1, #ffe082, #fff8e1);
+            box-shadow: 0 0 8px #ffe082, 0 0 18px rgba(255, 179, 0, 0.7);
         }
 
         header.hero {
@@ -170,7 +117,7 @@
 
         nav {
             position: sticky;
-            top: 30px;
+            top: 28px;
             z-index: 90;
             background: rgba(93, 20, 2, 0.96);
             backdrop-filter: blur(10px);
@@ -222,7 +169,6 @@
         .slide { display: none; }
         .slide.active { display: block; }
 
-        /* Photo fixed frame: Poori photo bina kate fit hogi */
         .slide-img-frame {
             width: 100%;
             height: 380px;
@@ -280,22 +226,15 @@
 
     <div class="progress-bar" id="progressBar"></div>
 
-    <!-- Standard Warm-Golden Diwali Fairy Lights -->
-    <div class="diwali-string" id="diwaliString" aria-hidden="true">
-        <span class="diwali-bulb lit" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffd54f;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff9800;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffe082;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff8f00;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffd54f;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff9800;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffe082;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff8f00;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
-        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffd54f;"></span>
+    <div class="tubelight-bar" id="tubelightBar" aria-hidden="true">
+        <span class="tube-segment lit"></span>
+        <span class="tube-segment"></span>
+        <span class="tube-segment"></span>
+        <span class="tube-segment"></span>
+        <span class="tube-segment"></span>
+        <span class="tube-segment"></span>
+        <span class="tube-segment"></span>
+        <span class="tube-segment"></span>
     </div>
 
     <header class="hero" id="top">
@@ -413,7 +352,7 @@
 
     <script>
         (function () {
-            const bulbs = Array.from(document.querySelectorAll('.diwali-bulb'));
+            const segments = Array.from(document.querySelectorAll('.tube-segment'));
             const progressBar = document.getElementById('progressBar');
             const slides = Array.from(document.querySelectorAll('.slide'));
             let slideIndex = 0;
@@ -425,11 +364,8 @@
 
                 if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
 
-                // Shuruat mein 1 bulb jalta hai, scroll par baaki ek-ek karke
-                const litCount = 1 + Math.round(pct * (bulbs.length - 1));
-                bulbs.forEach((bulb, i) => {
-                    bulb.classList.toggle('lit', i < litCount);
-                });
+                const litCount = 1 + Math.round(pct * (segments.length - 1));
+                segments.forEach((seg, i) => seg.classList.toggle('lit', i < litCount));
             }
 
             if (slides.length > 1) {
