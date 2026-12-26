@@ -43,37 +43,30 @@
             position: fixed;
             top: 0;
             left: 0;
-            height: 4px;
+            height: 3px;
             width: 0%;
             background: linear-gradient(90deg, var(--gold), var(--accent), var(--primary));
-            z-index: 120;
+            z-index: 130;
             transition: width 0.08s linear;
         }
 
-        header.hero {
-            position: relative;
-            background: linear-gradient(135deg, #5d1402 0%, var(--primary-deep) 35%, var(--primary) 72%, var(--accent) 100%);
-            color: #ffffff;
-            padding: 68px 7% 50px;
-            text-align: center;
-            border-bottom: 5px solid var(--gold);
-            overflow: hidden;
-        }
-
-        /* दिवाली लड़ी (स्क्रॉल करने पर एक-एक करके जलने वाली लाइट्स) */
+        /* Standard, Realistic Warm-Golden Diwali Fairy Lights (Wire + Glass Bulb + Soft Halo) */
         .diwali-string {
             position: fixed;
-            top: 4px;
+            top: 3px;
             left: 0;
             width: 100%;
+            height: 34px;
             display: flex;
             justify-content: space-evenly;
             align-items: flex-start;
-            padding: 0 12px;
+            padding: 0 8px;
             pointer-events: none;
-            z-index: 110;
+            z-index: 120;
+            background: linear-gradient(180deg, rgba(28, 10, 3, 0.55) 0%, rgba(28, 10, 3, 0) 100%);
         }
 
+        /* Subtle dark curved wire across the top */
         .diwali-string::before {
             content: "";
             position: absolute;
@@ -81,42 +74,76 @@
             left: 0;
             right: 0;
             height: 2px;
-            background: rgba(255, 224, 130, 0.45);
+            background: linear-gradient(90deg, #2b1d14, #4a3325, #2b1d14);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
         }
 
         .diwali-bulb {
             position: relative;
-            width: 14px;
-            height: 22px;
-            margin-top: 4px;
-            border-radius: 50% 50% 42% 42%;
-            background: var(--bulb-color, #ffd54f);
-            opacity: 0.22;
-            transform: translateY(-2px);
-            transition: opacity 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+            width: 10px;
+            height: 15px;
+            margin-top: 7px;
+            border-radius: 50% 50% 45% 45%;
+            background: radial-gradient(circle at 35% 30%, #fffdf5 0%, #f5e6c8 45%, #8f7a58 100%);
+            opacity: 0.35;
+            transform: translateY(-1px);
+            transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
         }
 
+        /* Metallic holder cap on top of each bulb */
         .diwali-bulb::before {
             content: "";
             position: absolute;
-            top: -4px;
-            left: 4px;
+            top: -5px;
+            left: 2px;
             width: 6px;
             height: 5px;
-            background: #3d1c0c;
-            border-radius: 2px;
+            background: linear-gradient(180deg, #1f140d, #473223);
+            border-radius: 1px 1px 2px 2px;
         }
 
+        /* Subtle glass filament highlight */
+        .diwali-bulb::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 2px;
+            width: 3px;
+            height: 4px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.75);
+        }
+
+        /* Soft realistic hanging pattern */
+        .diwali-bulb:nth-child(even) {
+            margin-top: 10px;
+        }
+
+        /* Lit state: Warm Golden, Amber & Soft Ivory Glow */
         .diwali-bulb.lit {
             opacity: 1;
             transform: translateY(0);
-            box-shadow: 0 0 12px var(--bulb-color, #ffd54f), 0 0 26px var(--bulb-color, #ff9800);
-            animation: bulbPulse 1.6s ease-in-out infinite alternate;
+            background: radial-gradient(circle at 40% 35%, #ffffff 0%, var(--bulb-core, #fff3c4) 40%, var(--bulb-color, #ffb300) 88%);
+            box-shadow:
+                0 0 6px var(--bulb-core, #fff3c4),
+                0 0 14px var(--bulb-color, #ffb300),
+                0 0 28px rgba(255, 160, 0, 0.55);
+            animation: softWarmGlow 2.4s ease-in-out infinite alternate;
         }
 
-        @keyframes bulbPulse {
+        @keyframes softWarmGlow {
             from { filter: brightness(0.95); }
-            to { filter: brightness(1.25); }
+            to { filter: brightness(1.18); }
+        }
+
+        header.hero {
+            position: relative;
+            background: linear-gradient(135deg, #5d1402 0%, var(--primary-deep) 35%, var(--primary) 72%, var(--accent) 100%);
+            color: #ffffff;
+            padding: 76px 7% 50px;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+            overflow: hidden;
         }
 
         .hero-badge {
@@ -140,11 +167,10 @@
         .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; }
         .btn-gold { background: linear-gradient(135deg, #ffe082, #ffb300); color: #4a1403; }
         .btn-outline { background: rgba(255, 255, 255, 0.12); color: #fff8e1; border: 1.5px solid rgba(255, 224, 130, 0.72); }
-        .btn-primary { background: linear-gradient(135deg, var(--primary-deep), var(--primary)); color: #ffffff; }
 
         nav {
             position: sticky;
-            top: 26px;
+            top: 30px;
             z-index: 90;
             background: rgba(93, 20, 2, 0.96);
             backdrop-filter: blur(10px);
@@ -158,7 +184,7 @@
         nav a { color: #fff8e1; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 13px; border-radius: 999px; }
 
         .container { max-width: 1020px; margin: 30px auto 52px; padding: 0 18px; }
-        .section, .unfold-gallery, .stats-strip { scroll-margin-top: 92px; }
+        .section, .unfold-gallery, .stats-strip { scroll-margin-top: 96px; }
 
         .stats-strip {
             display: grid;
@@ -192,9 +218,27 @@
             border: 1px solid rgba(255, 143, 0, 0.35);
             box-shadow: var(--shadow-card);
         }
+
         .slide { display: none; }
         .slide.active { display: block; }
-        .slide img { width: 100%; max-height: 380px; object-fit: cover; border-radius: 14px; display: block; }
+
+        /* Photo fixed frame: Poori photo bina kate fit hogi */
+        .slide-img-frame {
+            width: 100%;
+            height: 380px;
+            background: #23120b;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .slide-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+        }
         .slide-caption { text-align: center; font-weight: 700; color: var(--primary-deep); padding: 10px 8px 4px; }
 
         .section {
@@ -226,27 +270,32 @@
         .map-frame iframe { width: 100%; min-height: 260px; border: 0; border-radius: 14px; }
 
         footer { background: #23120b; color: #ead8cc; text-align: center; padding: 28px 18px; border-top: 4px solid var(--primary); }
-        @media (max-width: 760px) { .location-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 760px) {
+            .location-grid { grid-template-columns: 1fr; }
+            .slide-img-frame { height: 280px; }
+        }
     </style>
 </head>
 <body>
 
     <div class="progress-bar" id="progressBar"></div>
 
-    <!-- दिवाली लड़ी: शुरुआत में 1 बल्ब जलता है, स्क्रॉल पर बाकी एक-एक करके -->
+    <!-- Standard Warm-Golden Diwali Fairy Lights -->
     <div class="diwali-string" id="diwaliString" aria-hidden="true">
-        <span class="diwali-bulb lit" style="--bulb-color:#ffd54f;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ff7043;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ffeb3b;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ff4081;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#40c4ff;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#69f0ae;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ffb300;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ff5252;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ffd54f;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ff9800;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#e040fb;"></span>
-        <span class="diwali-bulb" style="--bulb-color:#ffd54f;"></span>
+        <span class="diwali-bulb lit" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffd54f;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff9800;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffe082;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff8f00;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffd54f;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff9800;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffe082;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff3e0; --bulb-color:#ff8f00;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fff8e1; --bulb-color:#ffb300;"></span>
+        <span class="diwali-bulb" style="--bulb-core:#fffde7; --bulb-color:#ffd54f;"></span>
     </div>
 
     <header class="hero" id="top">
@@ -282,19 +331,27 @@
             </div>
             <div class="slideshow-box">
                 <div class="slide active">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjtyjjwBtcD3Lr1p4-JnaRQQH1fN6FvPf639tN1SFsQ&s=10" alt="भूमि पूजन झलक 1" referrerpolicy="no-referrer">
+                    <div class="slide-img-frame">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjtyjjwBtcD3Lr1p4-JnaRQQH1fN6FvPf639tN1SFsQ&s=10" alt="भूमि पूजन झलक 1" referrerpolicy="no-referrer">
+                    </div>
                     <p class="slide-caption">भूमि पूजन झलक — 1</p>
                 </div>
                 <div class="slide">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI7V67bm8PrLgos9o-k1glcR4EC3ogLhGu8Tb22CQ0SQ&s=10" alt="भूमि पूजन झलक 2" referrerpolicy="no-referrer">
+                    <div class="slide-img-frame">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI7V67bm8PrLgos9o-k1glcR4EC3ogLhGu8Tb22CQ0SQ&s=10" alt="भूमि पूजन झलक 2" referrerpolicy="no-referrer">
+                    </div>
                     <p class="slide-caption">भूमि पूजन झलक — 2</p>
                 </div>
                 <div class="slide">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJc4qJa50nzz1kmKRJZ1H5Rzlr630ECC252CbyDg0C6Q&s" alt="भूमि पूजन झलक 3" referrerpolicy="no-referrer">
+                    <div class="slide-img-frame">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJc4qJa50nzz1kmKRJZ1H5Rzlr630ECC252CbyDg0C6Q&s" alt="भूमि पूजन झलक 3" referrerpolicy="no-referrer">
+                    </div>
                     <p class="slide-caption">भूमि पूजन झलक — 3</p>
                 </div>
                 <div class="slide">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTisH_Q9Tu2qutZCQBiuWIo4DjIIKCkkozvndc1RzB0yw&s=10" alt="भूमि पूजन झलक 4" referrerpolicy="no-referrer">
+                    <div class="slide-img-frame">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTisH_Q9Tu2qutZCQBiuWIo4DjIIKCkkozvndc1RzB0yw&s=10" alt="भूमि पूजन झलक 4" referrerpolicy="no-referrer">
+                    </div>
                     <p class="slide-caption">भूमि पूजन झलक — 4</p>
                 </div>
             </div>
@@ -368,7 +425,7 @@
 
                 if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
 
-                // शुरुआत में कम से कम 1 बल्ब जलता है, स्क्रॉल पर बाकी क्रम से जलते हैं
+                // Shuruat mein 1 bulb jalta hai, scroll par baaki ek-ek karke
                 const litCount = 1 + Math.round(pct * (bulbs.length - 1));
                 bulbs.forEach((bulb, i) => {
                     bulb.classList.toggle('lit', i < litCount);
