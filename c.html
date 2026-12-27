@@ -39,7 +39,7 @@
             background-color: var(--paper);
         }
 
-        /* Saamne achanak gir kar zameen mein gadne wala Jai Shri Ram jhanda */
+        /* सामने अचानक गिरकर ज़मीन में गड़ने वाला जय श्री राम झंडा */
         .flag-plant-stage {
             position: fixed;
             right: clamp(12px, 3vw, 36px);
@@ -51,7 +51,7 @@
             opacity: 0;
             transform: translateY(-115vh) rotate(-6deg);
             transform-origin: bottom center;
-            filter: drop-shadow(0 18px 26px rgba(35, 18, 11, 0.35));
+            will-change: transform, opacity;
         }
 
         .flag-plant-stage.planted {
@@ -129,7 +129,7 @@
             transition: width 0.08s linear;
         }
 
-        /* ट्रेपीजियम लाइट फ़्लैश (बल्ब/ट्यूब नहीं, सिर्फ़ रोशनी की किरणें) */
+        /* ट्रेपीजियम लाइट फ़्लैश */
         .beam-stage {
             position: fixed;
             top: 0;
@@ -202,9 +202,11 @@
         header.hero .subtitle { font-size: clamp(0.96rem, 1.8vw, 1.15rem); opacity: 0.96; max-width: 720px; margin: 0 auto 24px; }
 
         .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-weight: 700; font-size: 0.95rem; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
         .btn-gold { background: linear-gradient(135deg, #ffe082, #ffb300); color: #4a1403; }
         .btn-outline { background: rgba(255, 255, 255, 0.12); color: #fff8e1; border: 1.5px solid rgba(255, 224, 130, 0.72); }
+        .btn-audio { background: #fff8e1; color: #7f1f05; border: 1.5px solid var(--gold); }
+        .btn-audio.is-playing { background: #ffd54f; color: #4a1403; }
 
         nav {
             position: sticky;
@@ -221,7 +223,7 @@
         }
         nav a { color: #fff8e1; text-decoration: none; font-weight: 600; font-size: 0.92rem; padding: 6px 13px; border-radius: 999px; }
 
-        .container { max-width: 1020px; margin: 30px auto 52px; padding: 0 18px; }
+        .container { max-width: 1060px; margin: 30px auto 52px; padding: 0 18px; }
         .section, .unfold-gallery, .stats-strip { scroll-margin-top: 86px; }
 
         /* 3D Flip Stats Cards */
@@ -295,19 +297,20 @@
             margin-bottom: 4px;
         }
 
+        /* बड़ा स्लाइड शो (बिना कैप्शन टेक्स्ट के) */
         .unfold-gallery {
             background: linear-gradient(180deg, #fffcf6 0%, #fae6c8 100%);
             border: 1px solid rgba(216, 67, 21, 0.2);
             border-radius: 26px;
-            padding: 32px 20px 30px;
+            padding: 26px 18px 26px;
             margin-bottom: 28px;
             box-shadow: 0 18px 42px rgba(74, 28, 10, 0.11);
         }
-        .gallery-head { text-align: center; margin-bottom: 20px; }
+        .gallery-head { text-align: center; margin-bottom: 18px; }
         .gallery-head h2 { color: var(--primary-deep); font-size: clamp(1.3rem, 2.5vw, 1.75rem); }
 
         .slideshow-box {
-            max-width: 720px;
+            max-width: 960px;
             margin: 0 auto;
             background: #ffffff;
             border-radius: 20px;
@@ -321,7 +324,7 @@
 
         .slide-img-frame {
             width: 100%;
-            height: 380px;
+            height: 500px;
             background: #23120b;
             border-radius: 14px;
             display: flex;
@@ -335,7 +338,6 @@
             object-fit: contain;
             display: block;
         }
-        .slide-caption { text-align: center; font-weight: 700; color: var(--primary-deep); padding: 10px 8px 4px; }
 
         .section {
             background: var(--surface);
@@ -368,7 +370,7 @@
         footer { background: #23120b; color: #ead8cc; text-align: center; padding: 28px 18px; border-top: 4px solid var(--primary); }
         @media (max-width: 760px) {
             .location-grid { grid-template-columns: 1fr; }
-            .slide-img-frame { height: 280px; }
+            .slide-img-frame { height: 340px; }
             .beam-stage { height: 88px; }
             .flag-plant-stage {
                 right: 8px;
@@ -382,7 +384,7 @@
 
     <div class="progress-bar" id="progressBar"></div>
 
-    <!-- Saamne achanak gir kar zameen mein gadne wala jhanda -->
+    <!-- सामने अचानक गिरकर ज़मीन में गड़ने वाला झंडा -->
     <div class="flag-plant-stage" id="flagPlantStage" aria-hidden="true">
         <svg class="flag-plant-svg" viewBox="0 0 280 420" preserveAspectRatio="xMidYMax meet">
             <defs>
@@ -398,15 +400,12 @@
                 </linearGradient>
             </defs>
 
-            <!-- Zameen mein gadne ka shockwave & soil mound -->
             <ellipse class="ground-impact-ring" cx="48" cy="404" rx="44" ry="11" fill="none" stroke="#ffd54f" stroke-width="4" />
             <path d="M12,418 Q48,392 84,418 Z" fill="#4e2715" />
 
-            <!-- Jhande ki chhadi -->
             <rect x="43" y="42" width="10" height="368" rx="4" fill="url(#poleGrad)" />
             <circle cx="48" cy="36" r="11" fill="#ffd54f" stroke="#7f1f05" stroke-width="2.5" />
 
-            <!-- Laharata bhagwa kapda -->
             <g class="flag-cloth-wave">
                 <path d="M53,54 C118,32 184,88 264,58 L244,116 L268,176 C188,204 122,146 53,174 Z" fill="url(#bhagwaFlagGrad)" stroke="#ffd54f" stroke-width="3" />
                 <text x="152" y="128" text-anchor="middle" fill="#fff8e1" font-size="25" font-weight="800" font-family="'Noto Sans Devanagari', sans-serif">
@@ -416,7 +415,7 @@
         </svg>
     </div>
 
-    <!-- ट्रेपीजियम लाइट फ़्लैश: शुरुआत में दोनों किनारे जलते हैं, स्क्रॉल पर बीच की ओर बढ़ते हैं -->
+    <!-- ट्रेपीजियम लाइट फ़्लैश -->
     <div class="beam-stage" id="beamStage" aria-hidden="true">
         <span class="light-beam" data-order="0"></span>
         <span class="light-beam" data-order="2"></span>
@@ -436,6 +435,7 @@
             <a href="#bhoomi-pojan" class="btn btn-gold">📸 फ़ोटो स्लाइड शो</a>
             <a href="#video" class="btn btn-outline">▶ वीडियो देखें</a>
             <a href="#location" class="btn btn-outline">📍 मार्ग निर्देश</a>
+            <button type="button" class="btn btn-audio" id="audioBtn">🔊 कैंसर हॉस्पिटल के बारे में सुनें</button>
         </div>
     </header>
 
@@ -482,27 +482,23 @@
             <div class="slideshow-box">
                 <div class="slide active">
                     <div class="slide-img-frame">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjtyjjwBtcD3Lr1p4-JnaRQQH1fN6FvPf639tN1SFsQ&s=10" alt="भूमि पूजन झलक 1" referrerpolicy="no-referrer">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpjtyjjwBtcD3Lr1p4-JnaRQQH1fN6FvPf639tN1SFsQ&s=10" alt="भूमि पूजन 1" referrerpolicy="no-referrer">
                     </div>
-                    <p class="slide-caption">भूमि पूजन झलक — 1</p>
                 </div>
                 <div class="slide">
                     <div class="slide-img-frame">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI7V67bm8PrLgos9o-k1glcR4EC3ogLhGu8Tb22CQ0SQ&s=10" alt="भूमि पूजन झलक 2" referrerpolicy="no-referrer">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSI7V67bm8PrLgos9o-k1glcR4EC3ogLhGu8Tb22CQ0SQ&s=10" alt="भूमि पूजन 2" referrerpolicy="no-referrer">
                     </div>
-                    <p class="slide-caption">भूमि पूजन झलक — 2</p>
                 </div>
                 <div class="slide">
                     <div class="slide-img-frame">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJc4qJa50nzz1kmKRJZ1H5Rzlr630ECC252CbyDg0C6Q&s" alt="भूमि पूजन झलक 3" referrerpolicy="no-referrer">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJc4qJa50nzz1kmKRJZ1H5Rzlr630ECC252CbyDg0C6Q&s" alt="भूमि पूजन 3" referrerpolicy="no-referrer">
                     </div>
-                    <p class="slide-caption">भूमि पूजन झलक — 3</p>
                 </div>
                 <div class="slide">
                     <div class="slide-img-frame">
-                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTisH_Q9Tu2qutZCQBiuWIo4DjIIKCkkozvndc1RzB0yw&s=10" alt="भूमि पूजन झलक 4" referrerpolicy="no-referrer">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTisH_Q9Tu2qutZCQBiuWIo4DjIIKCkkozvndc1RzB0yw&s=10" alt="भूमि पूजन 4" referrerpolicy="no-referrer">
                     </div>
-                    <p class="slide-caption">भूमि पूजन झलक — 4</p>
                 </div>
             </div>
         </section>
@@ -568,8 +564,56 @@
             const flipCards = Array.from(document.querySelectorAll('.flip-card'));
             const slides = Array.from(document.querySelectorAll('.slide'));
             const flagStage = document.getElementById('flagPlantStage');
+            const audioBtn = document.getElementById('audioBtn');
             let slideIndex = 0;
             let hasPlanted = false;
+
+            // वेब ब्राउज़र में हिंदी आवाज़ (Web Speech API)
+            const speechText = "श्री बागेश्वर बालाजी कैंसर इंस्टीट्यूट का निर्माण मध्य प्रदेश के छतरपुर जिले स्थित ग्राम गढ़ा, बागेश्वर धाम में किया जा रहा है। 25 एकड़ में फैले इस विशाल परिसर के प्रथम चरण में 100 बेड की सुविधा होगी, जिसमें 50 कैंसर बेड और 50 जनरल मेडिसिन बेड शामिल हैं। यहाँ गरीब और जरूरतमंद मरीजों को निशुल्क आधुनिक उपचार, रेडिएशन, कीमोथेरेपी, डायग्नोस्टिक जांच और परिजनों के लिए धर्मशाला व सात्विक भोजन की व्यवस्था मिलेगी।";
+            let isSpeaking = false;
+
+            function stopAudio() {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+                isSpeaking = false;
+                if (audioBtn) {
+                    audioBtn.classList.remove('is-playing');
+                    audioBtn.textContent = '🔊 कैंसर हॉस्पिटल के बारे में सुनें';
+                }
+            }
+
+            if (audioBtn) {
+                audioBtn.addEventListener('click', () => {
+                    if (!('speechSynthesis' in window)) {
+                        alert('आपके ब्राउज़र में आवाज़ की सुविधा उपलब्ध नहीं है।');
+                        return;
+                    }
+                    if (isSpeaking) {
+                        stopAudio();
+                        return;
+                    }
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(speechText);
+                    utter.lang = 'hi-IN';
+                    utter.rate = 0.95;
+                    utter.pitch = 1;
+
+                    const voices = window.speechSynthesis.getVoices();
+                    const hiVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes('hi'));
+                    if (hiVoice) utter.voice = hiVoice;
+
+                    utter.onstart = () => {
+                        isSpeaking = true;
+                        audioBtn.classList.add('is-playing');
+                        audioBtn.textContent = '⏹ आवाज़ बंद करें';
+                    };
+                    utter.onend = stopAudio;
+                    utter.onerror = stopAudio;
+
+                    window.speechSynthesis.speak(utter);
+                });
+            }
 
             function updateBeams() {
                 const scrollTop = window.scrollY || document.documentElement.scrollTop;
@@ -578,13 +622,11 @@
 
                 if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
 
-                // Scroll karte hi achanak jhanda zameen mein gadta hai
                 if (flagStage && !hasPlanted && scrollTop > 180) {
                     hasPlanted = true;
                     flagStage.classList.add('planted');
                 }
 
-                // 0 = दोनों किनारे (शुरुआत), बढ़ते स्क्रॉल के साथ बीच की किरणें जलती हैं
                 const threshold = pct * 5;
                 beams.forEach((beam) => {
                     const order = Number(beam.dataset.order || 0);
