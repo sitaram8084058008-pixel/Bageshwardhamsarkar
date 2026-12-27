@@ -41,7 +41,7 @@
             background-color: var(--paper);
         }
 
-        /* Scroll karne par background ke upar aane wala laharta jhanda */
+        /* स्क्रॉल करने पर बैकग्राउंड के ऊपर दिखने वाला पूरा जय श्री राम भगवा झंडा */
         .flag-wave-layer {
             position: fixed;
             inset: 0;
@@ -49,39 +49,29 @@
             z-index: 1;
             opacity: var(--flag-opacity);
             transition: opacity 0.35s ease;
-            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .flag-wave-svg {
-            position: absolute;
-            left: -8%;
-            bottom: -6%;
-            width: 116%;
-            height: 58vh;
+            position: relative;
+            width: min(92vw, 960px);
+            height: auto;
+            aspect-ratio: 3 / 2;
             transform: translateX(var(--flag-shift));
             transition: transform 0.16s ease-out;
-            filter: saturate(0.85) contrast(0.95);
         }
 
-        .flag-band-saffron {
-            animation: flagWaveMove 4.2s ease-in-out infinite alternate;
+        .bhagwa-wave {
+            animation: bhagwaRipples 3.6s ease-in-out infinite alternate;
             transform-origin: center;
         }
 
-        .flag-band-white {
-            animation: flagWaveMove 4.2s ease-in-out -1.1s infinite alternate;
-            transform-origin: center;
-        }
-
-        .flag-band-green {
-            animation: flagWaveMove 4.2s ease-in-out -2.2s infinite alternate;
-            transform-origin: center;
-        }
-
-        @keyframes flagWaveMove {
-            0% { transform: translateY(0px) skewY(-1.4deg); }
-            50% { transform: translateY(-9px) skewY(1.2deg); }
-            100% { transform: translateY(6px) skewY(-1.8deg); }
+        @keyframes bhagwaRipples {
+            0% { transform: translateY(0px) skewY(-1.5deg); }
+            50% { transform: translateY(-10px) skewY(1.4deg); }
+            100% { transform: translateY(8px) skewY(-1.6deg); }
         }
 
         .progress-bar {
@@ -263,7 +253,7 @@
         }
 
         .unfold-gallery {
-            background: linear-gradient(180deg, #fffcf6 0%, #fae6c8 100%);
+            background: linear-gradient(180deg, rgba(255, 252, 246, 0.88) 0%, rgba(250, 230, 200, 0.88) 100%);
             border: 1px solid rgba(216, 67, 21, 0.2);
             border-radius: 26px;
             padding: 32px 20px 30px;
@@ -305,7 +295,7 @@
         .slide-caption { text-align: center; font-weight: 700; color: var(--primary-deep); padding: 10px 8px 4px; }
 
         .section {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.84);
             border-radius: 20px;
             padding: 28px;
             margin-bottom: 24px;
@@ -337,7 +327,6 @@
             .location-grid { grid-template-columns: 1fr; }
             .slide-img-frame { height: 280px; }
             .beam-stage { height: 88px; }
-            .flag-wave-svg { height: 42vh; }
         }
     </style>
 </head>
@@ -345,13 +334,24 @@
 
     <div class="progress-bar" id="progressBar"></div>
 
-    <!-- Scroll karne par background ke upar aane wala laharta jhanda -->
+    <!-- स्क्रॉल करने पर बैकग्राउंड के ऊपर दिखने वाला पूरा जय श्री राम भगवा झंडा -->
     <div class="flag-wave-layer" id="flagWaveLayer" aria-hidden="true">
-        <svg class="flag-wave-svg" viewBox="0 0 1440 520" preserveAspectRatio="none">
-            <path class="flag-band-saffron" fill="#ff9933" fill-opacity="0.34" d="M0,70 C240,15 480,125 720,70 C960,15 1200,125 1440,70 L1440,210 C1200,265 960,155 720,210 C480,265 240,155 0,210 Z"></path>
-            <path class="flag-band-white" fill="#ffffff" fill-opacity="0.45" d="M0,210 C240,155 480,265 720,210 C960,155 1200,265 1440,210 L1440,350 C1200,405 960,295 720,350 C480,405 240,295 0,350 Z"></path>
-            <path class="flag-band-green" fill="#138808" fill-opacity="0.34" d="M0,350 C240,295 480,405 720,350 C960,295 1200,405 1440,350 L1440,520 L0,520 Z"></path>
-            <circle cx="720" cy="280" r="44" fill="none" stroke="#000080" stroke-width="3.5" stroke-opacity="0.38"></circle>
+        <svg class="flag-wave-svg" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet">
+            <defs>
+                <linearGradient id="bhagwaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#ff6d00" stop-opacity="0.46" />
+                    <stop offset="55%" stop-color="#ff8f00" stop-opacity="0.42" />
+                    <stop offset="100%" stop-color="#d84315" stop-opacity="0.48" />
+                </linearGradient>
+            </defs>
+            <g class="bhagwa-wave">
+                <path fill="url(#bhagwaGrad)" d="M40,60 C260,15 480,105 860,55 L860,545 C480,595 260,505 40,545 Z" />
+                <path fill="none" stroke="#ffd54f" stroke-width="6" stroke-opacity="0.55" d="M40,60 C260,15 480,105 860,55 M40,545 C260,505 480,595 860,545" />
+                <path fill="none" stroke="#fff3c4" stroke-width="3" stroke-opacity="0.35" d="M220,48 C290,210 290,390 220,552 M540,68 C610,225 610,375 540,532" />
+                <text x="450" y="330" text-anchor="middle" fill="#fff8e1" fill-opacity="0.68" font-size="88" font-weight="800" font-family="'Noto Sans Devanagari', sans-serif">
+                    जय श्री राम
+                </text>
+            </g>
         </svg>
     </div>
 
@@ -516,13 +516,11 @@
 
                 if (progressBar) progressBar.style.width = `${(pct * 100).toFixed(1)}%`;
 
-                // Scroll ke saath jhande ki laharein background ke upar fade-in aur shift hoti hain
                 const flagOpacity = pct > 0.04 ? Math.min(0.95, (pct - 0.04) * 1.6) : 0;
                 const flagShift = Math.sin(pct * Math.PI * 3) * 28;
                 root.style.setProperty('--flag-opacity', flagOpacity.toFixed(2));
                 root.style.setProperty('--flag-shift', `${flagShift.toFixed(1)}px`);
 
-                // 0 = दोनों किनारे (शुरुआत), बढ़ते स्क्रॉल के साथ बीच की किरणें जलती हैं
                 const threshold = pct * 5;
                 beams.forEach((beam) => {
                     const order = Number(beam.dataset.order || 0);
