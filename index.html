@@ -713,13 +713,8 @@
     }
 
     (function () {
-      const CHANNEL_ID = "CHANNEL_ID"; // यहाँ ऑफ़िशियल चैनल का UC... ID डालें
+      const CHANNEL_ID = "UCD0KlIpwJG4Mt6qPF5NPsyw";
       const grid = document.getElementById("yt-updates-grid");
-
-      if (!CHANNEL_ID || CHANNEL_ID === "CHANNEL_ID") {
-        grid.textContent = "कृपया कोड में CHANNEL_ID डालें।";
-        return;
-      }
 
       const feedUrl = encodeURIComponent(
         `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
